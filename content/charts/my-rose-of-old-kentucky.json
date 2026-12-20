@@ -1,0 +1,25 @@
+{
+  "title": "My Rose of Old Kentucky",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Chorus",
+      "bars": [
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

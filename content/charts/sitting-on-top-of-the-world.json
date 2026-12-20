@@ -1,0 +1,16 @@
+{
+  "title": "Sitting on Top of the World",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "1 4 5 only",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

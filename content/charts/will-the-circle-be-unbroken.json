@@ -1,0 +1,16 @@
+{
+  "title": "Will the Circle Be Unbroken",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Keep on the Sunny Side",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["IV"], ["I"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["V"], ["V"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Chorus",
+      "bars": [
+        ["I"], ["I"], ["IV"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["I"],
+        ["I", "IV"], ["I", "V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

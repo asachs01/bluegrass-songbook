@@ -1,0 +1,861 @@
+/* Bluegrass Songbook: plain CSS, themed by the custom properties below.
+   `:root` is the dark theme and `:root[data-theme="light"]` overrides it.
+   scripts/theme.contrast.test.ts reads this file and gates WCAG AA on the
+   colour pairs, and scripts/touch-targets.test.ts gates the tap sizes. */
+:root {
+  --bg: #0f1115;
+  --surface: #15181e;
+  --code-bg: #1d222b;
+  --border: #2a3040;
+  --text: #8a93a5;
+  --text-h: #e7e9ee;
+  --accent: #ffb020;
+  --accent-ink: #ffb020;
+  --on-accent: #14171d;
+  --accent-bg: rgba(255, 176, 32, 0.12);
+  --accent-border: rgba(255, 176, 32, 0.5);
+  /* A chart chord's box, coloured by its number (I, IV, V, anything else), and
+     the numeral printed on it. The number is always printed too. */
+  --deg-1: #1c212b;
+  --on-deg-1: #aab3c5;
+  --deg-4: #16405c;
+  --on-deg-4: #a9e0ff;
+  --deg-5: #6a4304;
+  --on-deg-5: #ffd27a;
+  --deg-other: #1d5434;
+  --on-deg-other: #a8f0c2;
+  --radius: 12px;
+  --radius-pill: 999px;
+
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: var(--sans);
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  font: 17px/150% var(--sans);
+  letter-spacing: 0.1px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --code-bg: #f3ece0;
+  --border: #e6dcc9;
+  --text: #6f6554;
+  --text-h: #1d1a16;
+  --accent: #e8860c;
+  --accent-ink: #a24a06;
+  --on-accent: #1d1a16;
+  --accent-bg: rgba(232, 134, 12, 0.12);
+  --accent-border: rgba(162, 74, 6, 0.5);
+  --deg-1: #ffffff;
+  --on-deg-1: #6f6554;
+  --deg-4: #d5e9f6;
+  --on-deg-4: #0b4f78;
+  --deg-5: #fbe3bd;
+  --on-deg-5: #7a3a04;
+  --deg-other: #d6efdd;
+  --on-deg-other: #14532d;
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  /* viewport-fit=cover lets the page run under an iPhone's notch in landscape;
+     these keep header, body and footer clear of it. 0 everywhere else. */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+a {
+  color: var(--accent-ink);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  color: var(--text-h);
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+p {
+  margin: 0;
+}
+/* No control is left to the browser's default grey: a bare <button> measured
+   2.4:1 in dark, a pair the contrast gate never rendered. */
+button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--code-bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+/* The app shell: a header and a content column. */
+.shell-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem max(1rem, calc((100% - 960px) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.shell-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.5rem;
+  font-weight: 800;
+  color: var(--text-h);
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* The brand's text clips here: text-overflow does nothing on the flex link. */
+.shell-logo-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shell-logo::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #ffb020, #ff7a1a);
+}
+.shell-nav {
+  display: flex;
+  gap: 0.25rem;
+  order: 3;
+  flex: 1 1 100%;
+  /* Wraps rather than scrolling sideways, so every link is in view. */
+  flex-wrap: wrap;
+}
+.shell-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.shell-nav a[aria-current="page"] {
+  color: var(--accent-ink);
+  background: var(--accent-bg);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+}
+.theme-toggle {
+  flex: none;
+  margin-left: auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.shell-body {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  box-sizing: border-box;
+  flex: 1;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* The Songbook's search box; it shares its look with the setlist's add box. */
+.tune-search {
+  margin-top: 0.75rem;
+}
+/* Phone. */
+@media (max-width: 600px) {
+  /* The header is not pinned on a phone: the page's screen use matters more
+       than a nav always in reach. Desktop stays sticky. */
+  .shell-bar {
+    position: static;
+    gap: 0.25rem 0.5rem;
+    padding-inline: 0.75rem;
+  }
+  /* Brand and theme toggle share one row at 360 px: the brand has a zero flex
+       basis, so it can never be wide enough to wrap the toggle onto a second row;
+       it takes the leftover width and clips as a last resort. */
+  .shell-logo {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 0.95rem;
+    gap: 0.4rem;
+  }
+  .shell-logo::before {
+    flex: none;
+  }
+  /* On a song, glanced at mid-song, the whole header goes: the room is for the
+       chords, and the "‹ Setlist" or "‹ Songbook" button leads back. */
+  .shell-bar[data-route="setlist-song"],
+  .shell-bar[data-route="songbook-song"] {
+    display: none;
+  }
+  /* The two list pages link to each other in their own heading line, so the
+       nav is not repeated above them. The Songbook is the front page, so it
+       keeps the header's brand and theme switch: it is the only place the
+       theme can be changed. */
+  .shell-bar[data-route="setlist"] .shell-nav {
+    display: none;
+  }
+  .shell-bar[data-route="songbook"] .shell-nav {
+    display: none;
+  }
+  body:has(.songbook) .shell-body {
+    padding: 0.5rem 0.75rem;
+  }
+}
+.setlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.setlist-head h1 {
+  margin: 0;
+}
+.setlist-add {
+  margin-top: 0.75rem;
+}
+.setlist-add input,
+.tune-search {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-h);
+  font: inherit;
+}
+.setlist-results {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.setlist-results li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.setlist-result-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  text-align: left;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.setlist-result-add {
+  flex: none;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: var(--radius);
+  font-size: 1.4rem;
+}
+.setlist-inlist {
+  flex: none;
+  min-width: 48px;
+  text-align: center;
+  color: var(--text);
+  font-size: 0.8rem;
+}
+.setlist-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.setlist-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.5rem;
+}
+.setlist-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  color: var(--text-h);
+  text-decoration: none;
+  font-weight: 700;
+}
+.setlist-open:hover .setlist-title {
+  color: var(--accent-ink);
+}
+.setlist-key {
+  flex: none;
+  color: var(--accent-ink);
+  font: 700 1rem var(--mono);
+}
+.setlist-row button {
+  flex: none;
+  min-width: 44px;
+  padding: 0 0.6rem;
+}
+.setlist-browse,
+.setlist-paste {
+  width: 100%;
+  margin-top: 1rem;
+}
+/* The paste pop-up: the box, what was found, then the two ways to use it. */
+.paste-box {
+  box-sizing: border-box;
+  width: 100%;
+  flex: none;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-h);
+  font: inherit;
+  resize: none;
+}
+.paste-note,
+.paste-found {
+  margin: 0;
+  text-align: center;
+}
+.paste-note {
+  font-size: 0.85rem;
+}
+.paste-found {
+  color: var(--text-h);
+  font-weight: 700;
+}
+.paste-songs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.paste-songs li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.1rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-h);
+}
+.paste-use,
+.paste-add {
+  flex: none;
+  min-height: 48px;
+  border-radius: var(--radius);
+}
+.paste-use {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+/* Here the way back is the second choice, so it gives up the accent colour. */
+.sheet-body:has(.paste-box) .sheet-close {
+  color: var(--text-h);
+  background: transparent;
+  border-color: var(--border);
+}
+.setlist-note {
+  color: var(--text);
+  max-width: 60ch;
+}
+/* One song at a jam: where the capo goes, the chords, a pinned bottom bar. */
+.setlist-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.setlist-bar h1 {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.15;
+  text-align: center;
+}
+.setlist-back,
+.setlist-songbook,
+.setlist-pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-h);
+  text-decoration: none;
+  font-weight: 700;
+}
+/* On a list page's heading line: the way to the other list. */
+.setlist-songbook {
+  margin-left: auto;
+}
+.setlist-position {
+  min-width: 3.5rem;
+  text-align: right;
+  color: var(--text);
+  font: 600 0.85rem var(--mono);
+}
+.setlist-top {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0;
+}
+.setlist-jamkey,
+.setlist-capo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin: 0;
+  padding: 0.15rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  line-height: 1.2;
+}
+.setlist-jamkey {
+  flex: none;
+  min-width: 6.5rem;
+}
+.setlist-capo {
+  flex: 1 1 auto;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+.setlist-jamkey span,
+.setlist-capo span {
+  color: var(--text);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.setlist-jamkey strong,
+.setlist-capo strong {
+  color: var(--text-h);
+  font: 800 1.2rem var(--mono);
+}
+.setlist-jamkey strong::after,
+.setlist-capo strong::after {
+  content: " ▾";
+}
+.chart-part {
+  margin: 1rem 0 0.4rem;
+  color: var(--text);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.chart-bars {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+/* The box is the chord, not the bar; a two-chord bar is two boxes. */
+.chart-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  min-width: 0;
+  min-height: 56px;
+}
+/* A plain box: the letter over its number, in the colour of its number. */
+.chart-chord {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-h);
+}
+.chart-letter {
+  font: 800 1.9rem/1.1 var(--mono);
+}
+.chart-numeral {
+  font: 700 0.9rem/1.15 var(--mono);
+}
+.chart-split .chart-letter {
+  font-size: 1.2rem;
+}
+.chart-deg-1 {
+  background: var(--deg-1);
+}
+.chart-deg-4 {
+  background: var(--deg-4);
+}
+.chart-deg-5 {
+  background: var(--deg-5);
+}
+.chart-deg-other {
+  background: var(--deg-other);
+}
+.chart-deg-1 .chart-numeral {
+  color: var(--on-deg-1);
+}
+.chart-deg-4 .chart-numeral {
+  color: var(--on-deg-4);
+}
+.chart-deg-5 .chart-numeral {
+  color: var(--on-deg-5);
+}
+.chart-deg-other .chart-numeral {
+  color: var(--on-deg-other);
+}
+.setlist-pager {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.setlist-pager button,
+.setlist-pager-link {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 0.4rem;
+}
+/* The Songbook: find the song someone just called. Letters, a search box, and
+   titles that are plain links. */
+.songbook-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.songbook-bar h1 {
+  flex: 1 1 0;
+  margin: 0;
+  font-size: 1.1rem;
+}
+.songbook-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.songbook-letters button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: var(--radius);
+  font: 800 1.1rem var(--mono);
+}
+.songbook-letters button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+}
+.songbook-songs {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.songbook-title {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-h);
+  font-weight: 700;
+  text-decoration: none;
+}
+/* The key, capo and paste pop-ups: full screen, over the song. */
+dialog.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.sheet-body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 640px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+}
+.sheet-body h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  text-align: center;
+}
+.sheet-capo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius);
+  background: var(--accent-bg);
+}
+.sheet-capo strong {
+  color: var(--text-h);
+  font-size: 1.5rem;
+}
+.sheet-levels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.4rem;
+}
+.sheet-levels button {
+  min-height: 44px;
+  padding: 0.2rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.sheet-levels button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+}
+/* A short phone: tighter gaps keep the capo pop-up's ways and its way back on
+   screen. After the rules it overrides. */
+@media (max-height: 700px) {
+  .sheet-body {
+    gap: 0.3rem;
+  }
+  .sheet-capo {
+    padding: 0.2rem;
+  }
+  .sheet-capo strong {
+    font-size: 1.25rem;
+  }
+}
+.sheet-close {
+  margin-top: auto;
+  min-height: 56px;
+  flex: none;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.sheet-keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+.sheet-keys button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius);
+  line-height: 1.2;
+}
+.sheet-keys strong {
+  font: 800 1.25rem var(--mono);
+}
+.sheet-keys span {
+  color: var(--text);
+  font-size: 0.75rem;
+}
+.sheet-keys button[aria-pressed="true"],
+.sheet-ways button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+}
+/* Tucked up to what it names: with four ways the pop-up must still fit 640 px. */
+.sheet-sub {
+  margin: 0.1rem 0 -0.2rem;
+  color: var(--text);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sheet-ways {
+  display: grid;
+  gap: 0.4rem;
+}
+.sheet-ways button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius);
+  line-height: 1.2;
+}
+.capo-switch button {
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+.sheet-ways strong {
+  font: 800 1.1rem var(--mono);
+}
+.sheet-ways span {
+  color: var(--text);
+  font-size: 0.75rem;
+}
+.capo-note {
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  line-height: 1.3;
+  text-align: center;
+}
+/* The space between Prev and Next, so they stay at the two edges. The same
+   padding and border as the buttons beside it, because flex shares out what is
+   left after those, so without them the gap is narrower and they shift. */
+.setlist-pager-gap {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 0.4rem;
+  border: 1px solid transparent;
+}
+@media (max-width: 600px) {
+  body:has(.setlist-song) .shell-body {
+    padding: 0.5rem 0.75rem;
+  }
+  .setlist-song {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 1rem);
+  }
+  .setlist-song .chart {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 0;
+    overflow-y: auto;
+    container-type: size;
+  }
+  .setlist-song .chart-section {
+    display: flex;
+    flex: var(--section-rows) 0 auto;
+    flex-direction: column;
+  }
+  .setlist-song .chart-part {
+    margin: 0;
+    line-height: 1.25rem;
+  }
+  .setlist-song .chart-bars {
+    flex: 1 0 auto;
+    grid-auto-rows: minmax(36px, 1fr);
+    gap: 0.25rem;
+  }
+  .setlist-song .chart-bar {
+    min-height: 0;
+  }
+  .setlist-song .chart-chord {
+    --row: calc((100cqh - var(--parts) * 1.75rem) / var(--rows));
+    overflow: hidden;
+  }
+  .setlist-song .chart-letter {
+    font-size: clamp(20px, calc(var(--row) * 0.48), 2.1rem);
+    line-height: 1;
+  }
+  .setlist-song .chart-numeral {
+    font-size: clamp(14px, calc(var(--row) * 0.38), 1.6rem);
+    line-height: 1;
+  }
+  .setlist-song .chart-split .chart-letter {
+    font-size: clamp(16px, min(calc(var(--row) * 0.37), 5.5cqw), 1.4rem);
+  }
+  .setlist-song .chart-split .chart-numeral {
+    font-size: clamp(14px, calc(var(--row) * 0.34), 1.1rem);
+  }
+  .setlist-song .setlist-pager {
+    margin-top: 0.5rem;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

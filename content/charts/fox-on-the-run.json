@@ -1,0 +1,28 @@
+{
+  "title": "Fox on the Run",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Chorus",
+      "bars": [
+        ["I"], ["V"], ["ii"], ["IV"],
+        ["ii"], ["V"], ["IV"], ["I"],
+        ["I"], ["I"], ["V"], ["ii"],
+        ["IV"], ["ii"], ["V"], ["IV"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["IV"], ["IV"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Verse",
+      "bars": [
+        ["IV"], ["I"], ["V"], ["I"],
+        ["IV"], ["I"], ["II7"], ["V"],
+        ["V"], ["IV"], ["I"], ["V"],
+        ["I"], ["IV"], ["I"], ["V"],
+        ["I"], ["I"]
+      ]
+    }
+  ]
+}

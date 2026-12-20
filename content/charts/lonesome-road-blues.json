@@ -1,0 +1,16 @@
+{
+  "title": "Lonesome Road Blues",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

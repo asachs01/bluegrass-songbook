@@ -1,0 +1,16 @@
+{
+  "title": "More Pretty Girls Than One",
+  "defaultKey": "C",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["V"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

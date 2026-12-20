@@ -1,0 +1,9 @@
+{
+  "title": "Angeline the Baker",
+  "defaultKey": "D",
+  "mode": "major",
+  "sections": [
+    { "label": "A Part", "bars": [["I"], ["I"], ["I"], ["IV"], ["I"], ["I"], ["I", "IV"], ["I"]] },
+    { "label": "B Part", "bars": [["I"], ["I"], ["I"], ["IV"], ["I"], ["I"], ["I", "IV"], ["I"]] }
+  ]
+}

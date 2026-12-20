@@ -1,0 +1,16 @@
+{
+  "title": "Dark Hollow",
+  "defaultKey": "C",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["V"], ["I"], ["I"],
+        ["I"], ["IV"], ["I"], ["I"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

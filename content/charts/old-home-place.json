@@ -1,0 +1,25 @@
+{
+  "title": "Old Home Place",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["III7"], ["IV"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["III7"], ["IV"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Chorus",
+      "bars": [
+        ["V"], ["V"], ["I"], ["I"],
+        ["II7"], ["II7"], ["V"], ["V"],
+        ["I"], ["III7"], ["IV"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

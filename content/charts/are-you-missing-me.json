@@ -1,0 +1,25 @@
+{
+  "title": "Are You Missing Me",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["IV"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"],
+        ["I"], ["IV"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Chorus",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"],
+        ["I"], ["I"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

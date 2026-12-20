@@ -1,0 +1,16 @@
+{
+  "title": "Bringing in the Georgia Mail",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

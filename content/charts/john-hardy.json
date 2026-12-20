@@ -1,0 +1,17 @@
+{
+  "title": "John Hardy",
+  "defaultKey": "A",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["V"], ["V"], ["V"], ["V"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

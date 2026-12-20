@@ -1,0 +1,25 @@
+{
+  "title": "Farther Along",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["IV", "I"], ["I"],
+        ["I"], ["II7", "V"], ["V"],
+        ["I"], ["IV", "I"], ["I"],
+        ["I"], ["V", "I"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Chorus",
+      "bars": [
+        ["I"], ["IV", "I"], ["I"],
+        ["I"], ["II7", "V"], ["V"],
+        ["I"], ["IV", "I"], ["I"],
+        ["I"], ["V", "I"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

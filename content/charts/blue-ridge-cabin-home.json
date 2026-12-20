@@ -1,0 +1,16 @@
+{
+  "title": "Blue Ridge Cabin Home",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse/Chorus",
+      "bars": [
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["V"], ["V"], ["I"], ["I"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

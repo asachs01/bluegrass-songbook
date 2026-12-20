@@ -1,0 +1,17 @@
+{
+  "title": "Wabash Cannonball",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["IV"],
+        ["V"], ["V"], ["V"], ["I"],
+        ["I"], ["I"], ["I"], ["IV"],
+        ["V"], ["V"], ["V"], ["I"],
+        ["I"]
+      ]
+    }
+  ]
+}

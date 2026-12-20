@@ -1,0 +1,19 @@
+{
+  "title": "Man of Constant Sorrow",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["IV"], ["IV"], ["V"], ["V"],
+        ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Refrain",
+      "bars": [["V"], ["V"], ["I"], ["I"]]
+    }
+  ]
+}

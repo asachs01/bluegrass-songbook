@@ -1,0 +1,16 @@
+{
+  "title": "Your Love Is Like a Flower",
+  "defaultKey": "C",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

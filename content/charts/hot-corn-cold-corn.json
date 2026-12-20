@@ -1,0 +1,15 @@
+{
+  "title": "Hot Corn, Cold Corn",
+  "defaultKey": "C",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

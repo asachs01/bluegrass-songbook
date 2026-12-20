@@ -1,0 +1,16 @@
+{
+  "title": "Love Please Come Home",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["bVII"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

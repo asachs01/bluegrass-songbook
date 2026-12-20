@@ -1,0 +1,14 @@
+{
+  "title": "Little Maggie",
+  "defaultKey": "A",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["bVII"], ["bVII"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

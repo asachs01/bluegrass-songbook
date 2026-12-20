@@ -1,0 +1,25 @@
+{
+  "title": "Little Girl of Mine in Tennessee",
+  "defaultKey": "A",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["I"], ["IV"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Chorus",
+      "bars": [
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

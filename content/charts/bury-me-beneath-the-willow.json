@@ -1,0 +1,16 @@
+{
+  "title": "Bury Me Beneath the Willow",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

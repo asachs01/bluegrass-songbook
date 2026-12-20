@@ -1,0 +1,16 @@
+{
+  "title": "Sitting Alone in the Moonlight",
+  "defaultKey": "A",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I", "VII"], ["I"], ["IV", "V"], ["I"],
+        ["I", "VII"], ["I"], ["IV", "V"], ["I"],
+        ["IV", "V"], ["I"], ["IV", "V"], ["I", "I7"],
+        ["IV", "V"], ["I"], ["IV", "V"], ["I"]
+      ]
+    }
+  ]
+}

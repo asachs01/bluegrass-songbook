@@ -1,0 +1,15 @@
+{
+  "title": "Raleigh and Spencer",
+  "defaultKey": "D",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Katy Daly",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["V"], ["V"], ["V"], ["V"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

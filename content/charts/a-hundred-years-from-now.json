@@ -1,0 +1,16 @@
+{
+  "title": "A Hundred Years From Now",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["V"], ["V"],
+        ["V"], ["V"], ["I"], ["I"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

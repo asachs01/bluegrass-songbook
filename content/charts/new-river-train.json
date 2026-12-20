@@ -1,0 +1,16 @@
+{
+  "title": "New River Train",
+  "defaultKey": "D",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

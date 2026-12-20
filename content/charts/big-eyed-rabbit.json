@@ -1,0 +1,19 @@
+{
+  "title": "Big Eyed Rabbit",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "A Part",
+      "bars": [
+        ["I"], ["I"], ["I"], ["IV"],
+        ["IV"], ["I"], ["I"], ["V"],
+        ["V"], ["I"]
+      ]
+    },
+    {
+      "label": "B Part",
+      "bars": [["I"], ["V"], ["V"], ["I"]]
+    }
+  ]
+}

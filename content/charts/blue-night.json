@@ -1,0 +1,16 @@
+{
+  "title": "Blue Night",
+  "defaultKey": "B",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["IV"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

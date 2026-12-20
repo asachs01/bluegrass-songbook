@@ -1,0 +1,26 @@
+{
+  "title": "Blue Moon of Kentucky",
+  "defaultKey": "C",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "A Part",
+      "bars": [
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "B Part",
+      "bars": [
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["V"],
+        ["V"], ["I"], ["I"], ["IV"],
+        ["IV"], ["I"], ["V"], ["I"],
+        ["I"]
+      ]
+    }
+  ]
+}

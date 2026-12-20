@@ -1,0 +1,26 @@
+{
+  "title": "Rocky Top",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["I"], ["IV"], ["I"],
+        ["vi"], ["V"], ["I"], ["I"],
+        ["I"], ["I"], ["IV"], ["I"],
+        ["vi"], ["V"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Chorus",
+      "bars": [
+        ["vi"], ["vi"], ["V"], ["V"],
+        ["bVII"], ["bVII"], ["IV"], ["IV"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["I"], ["bVII"], ["I"], ["I"],
+        ["I"], ["bVII"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

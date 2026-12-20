@@ -1,0 +1,21 @@
+{
+  "title": "Whiskey Before Breakfast",
+  "defaultKey": "D",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "A Part",
+      "bars": [
+        ["I"], ["I"], ["IV", "I"], ["V"],
+        ["I"], ["I"], ["IV", "I"], ["V", "I"]
+      ]
+    },
+    {
+      "label": "B Part",
+      "bars": [
+        ["I"], ["I"], ["ii"], ["V"],
+        ["I", "V"], ["IV", "I"], ["IV", "I"], ["V", "I"]
+      ]
+    }
+  ]
+}

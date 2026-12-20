@@ -1,0 +1,21 @@
+{
+  "title": "How Mountain Girls Can Love",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Verse",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    },
+    {
+      "label": "Chorus",
+      "bars": [
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

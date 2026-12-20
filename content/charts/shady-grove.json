@@ -1,0 +1,14 @@
+{
+  "title": "Shady Grove",
+  "defaultKey": "A",
+  "mode": "aeolian",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["i"], ["bVII"], ["i"], ["i"],
+        ["bIII"], ["bVII"], ["v7"], ["i"]
+      ]
+    }
+  ]
+}

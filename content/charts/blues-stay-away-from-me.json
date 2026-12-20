@@ -1,0 +1,15 @@
+{
+  "title": "Blues Stay Away From Me",
+  "defaultKey": "A",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["V"], ["I"], ["I7"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["V7"], ["V7"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

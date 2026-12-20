@@ -1,0 +1,16 @@
+{
+  "title": "Roll in My Sweet Baby's Arms",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["I"], ["V"], ["V"],
+        ["I"], ["I"], ["IV"], ["IV"],
+        ["V"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}

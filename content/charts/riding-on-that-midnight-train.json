@@ -1,0 +1,16 @@
+{
+  "title": "Riding On That Midnight Train",
+  "defaultKey": "A",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        ["I"], ["I"], ["I"], ["I"],
+        ["IV"], ["IV"], ["I"], ["I"],
+        ["I"], ["I"], ["I"], ["I"],
+        ["I"], ["V"], ["I"], ["I"]
+      ]
+    }
+  ]
+}
