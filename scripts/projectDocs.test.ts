@@ -307,6 +307,17 @@ describe("links to the live work", () => {
     expect(section(read("docs/roadmap.md"), "Now").match(new RegExp(`${repo}/issues/\\d+`, "g"))?.length ?? 0).toBeGreaterThanOrEqual(3);
   });
 
+  // The test above only counts links; this one stops a new 'Now' item arriving without one.
+  it("gives every 'Now' bullet its own issue link", () => {
+    const bullets = section(read("docs/roadmap.md"), "Now").split(/^- /m).slice(1);
+    expect(bullets.length).toBeGreaterThan(0);
+    for (const bullet of bullets) {
+      expect(bullet, `a 'Now' item has no issue link: ${bullet.trim().slice(0, 50)}`).toMatch(
+        new RegExp(`${repo}/issues/\\d+`),
+      );
+    }
+  });
+
   it("links the board and the releases page from the tour", () => {
     const tour = links("docs/README.md");
     expect(tour.some((url) => url.startsWith("https://github.com/users/pmconnolly80/projects/"))).toBe(true);
