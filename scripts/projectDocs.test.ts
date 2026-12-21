@@ -210,6 +210,12 @@ describe("release records", () => {
     }
   });
 
+  // The checklist's last step: the record is linked from its GitHub Release, and links back to it.
+  it.each(records)("%s links to the GitHub Release for its tag", (path) => {
+    const tag = path.replace(/^.*\//, "").replace(/\.md$/, "");
+    expect(read(path)).toContain(`https://github.com/pmconnolly80/bluegrass-songbook/releases/tag/${tag}`);
+  });
+
   it("marks the baseline record as reconstructed, not recorded at the time", () => {
     expect(read("docs/releases/2026.12.20.md")).toContain("reconstructed");
   });

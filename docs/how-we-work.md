@@ -43,10 +43,12 @@ updated where affected. The pull request also says whether AI helped and who rev
 
 - `Closes #n`: nothing needs deploying (documentation, process or CI only). Merging closes
   the issue and its card moves to Released.
-- `Refs #n`: the live site will change. Merging leaves the issue open, in Merged, until the
-  release closes it. The board moves the pull request's own card on merge; if it does not
-  also move the issue's card, the maintainer does, at the same time. The issue stays open
-  until the release, so Merged always means "in `main`, not live".
+- `Refs #n`: the live site will change. Merging leaves the issue open until the release
+  closes it. GitHub does not link a pull request to an issue through `Refs`, and pull
+  requests are not on the board, so nothing moves the card by itself: the maintainer moves
+  it by hand, to In review when the pull request opens and to Merged when it merges. The
+  release then closes the issue and the board moves the card to Released. The issue
+  stays open until the release, so Merged always means "in `main`, not live".
 
 ## Releases
 

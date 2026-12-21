@@ -5,7 +5,7 @@ What changes, and why, in a few lines.
 ## Linked issue
 
 - `Closes #n` if nothing needs deploying (documentation, process or CI only): merging closes the issue and its card moves to Released.
-- `Refs #n` if the live site will change: merging leaves the issue open, in Merged, until the release closes it.
+- `Refs #n` if the live site will change: merging leaves the issue open until the release closes it. The board cannot see a `Refs` link, so move the issue's card by hand: In review when this pull request opens, Merged when it merges.
 
 Label this pull request (bug, enhancement, song-request, documentation, process or dependencies) so the release notes can group it.
 
