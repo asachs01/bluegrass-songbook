@@ -197,6 +197,14 @@ describe("pull-request template", () => {
     expect(template).toMatch(/leaves the issue open/i);
   });
 
+  // Seen in the 2026.12.21 release: a Refs pull request is not linked to its issue and pull
+  // requests are not on the board, so nothing moved the card. The template says who does.
+  it("says the card of a Refs issue is moved by hand", () => {
+    const refs = template.split("\n").find((line) => line.includes("`Refs #n`")) ?? "";
+    expect(refs).toMatch(/by hand/i);
+    expect(refs).not.toMatch(/in Merged, until/i);
+  });
+
   it("carries the Definition of Done as unticked boxes", () => {
     const boxes = template.split("\n").filter((line) => line.startsWith("- [ ]"));
     expect(boxes.length).toBeGreaterThanOrEqual(4);
@@ -241,6 +249,16 @@ describe("how we work, contributing and the README", () => {
 
   it("says the issue stays open after a Refs merge", () => {
     expect(howWeWork).toMatch(/stays open/i);
+  });
+
+  it("says who moves the card of a Refs issue, and when", () => {
+    const refs = howWeWork.slice(howWeWork.indexOf("## Closes and Refs"), howWeWork.indexOf("## Releases"));
+    expect(refs).toMatch(/by hand/i);
+    expect(refs).toMatch(/In review/);
+    expect(refs).toMatch(/Merged/);
+    expect(refs, "pull requests are not on the board, so the board cannot move their cards").not.toMatch(
+      /board moves the pull request/i,
+    );
   });
 
   // The page asks the browser to block the usual ways of sending data out; it
