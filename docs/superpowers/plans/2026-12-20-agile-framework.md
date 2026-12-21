@@ -150,7 +150,7 @@ Failure modes the spec implies; each is pinned by a test in the task named.
 ### Task 5: Ship pull request 1 (owner gates)
 
 - [ ] **Step 1:** `npm test && npm run build`; both pass. Draft the pull-request body in the scratchpad (not the repo): what changed, that it changes no app file, the Done boxes ticked, the AI-assisted line.
-- [ ] **Step 2: Hand to the owner for the word-scan** over tracked files, `git log main..HEAD --format=%B` and the drafted body. Stop until the owner says it is clean.
+- [ ] **Step 2: Hand to the owner for the word-scan** over tracked files, `git log main..HEAD --format=%B` and the drafted body, **and for a re-read of `CONTRIBUTING.md` and the README line** (the owner was unsure about the outside-input stance, so it stands provisionally until they have read the wording). Stop until the owner says both are fine.
 - [ ] **Step 3: With the owner's go-ahead:** `git push -u origin docs/agile-framework`, `gh pr create`, wait for `check` green (`gh pr checks --watch`).
 - [ ] **Step 4: With the owner's go-ahead:** `gh pr merge --merge --delete-branch`; then `git checkout main && git pull`. Confirm the live site is untouched (the merge deploys nothing).
 
@@ -173,7 +173,7 @@ Failure modes the spec implies; each is pinned by a test in the task named.
   - `it("names nobody with an @mention")`: over the same files after `withoutCode`, no match of `/(^|\s)@[A-Za-z0-9_-]+/`.
   - `describe("charter")`: headings `## Why`, `## Goals`, `## Guardrails`, `## Success measures`, `## Roles`, `## Running costs` appear in that order; contains `jam leader` and `AI`.
 - [ ] **Step 2: Run `npx vitest run scripts/projectDocs.test.ts`.** Expect FAIL (charter missing).
-- [ ] **Step 3: Write `docs/charter.md`.** Why (chord charts for a bluegrass jam, one screen per song, any key); Goals (the product's, from README); Guardrails (no lyrics or melody, no accounts, no network calls, noncommercial licence); Success measures (the four from design section 5); Roles (maintainer; stakeholders the jam leader and jam players, consulted informally in the group chat; contributors none yet, three kinds possible; the work is AI-assisted and the maintainer approves every merge and deploy); Running costs (`hosting plan: to be confirmed`; `domain: shared with the maintainer's other sites; cost not published`).
+- [ ] **Step 3: Write `docs/charter.md`.** Why (chord charts for a bluegrass jam, one screen per song, any key); Goals (the product's, from README); Guardrails (no lyrics or melody, no accounts, no network calls, noncommercial licence); Success measures (the four from design section 5); Roles (maintainer; stakeholders the jam leader and jam players, consulted informally in the group chat; contributors none yet, three kinds possible; the work is AI-assisted and the maintainer approves every merge and deploy); Running costs (one short paragraph: no cost is charged to the project; hosting and the domain are the maintainer's personal arrangements and their cost is not published; state no figure and no plan name).
 - [ ] **Step 4: Run it.** Expect PASS. **Step 5: Commit** `Add the docs guard and the charter`.
 
 ### Task 7: Decision records
@@ -224,7 +224,7 @@ Failure modes the spec implies; each is pinned by a test in the task named.
 | Contributor friction or weak contributions | Low | Low | Accepted | forms require why and acceptance; CONTRIBUTING sets the stance |
 | Process overhead outgrows the project | Medium | Low | Open | each doc under a page; unused docs deleted at the next release and the deletion recorded |
 
-- [ ] **Step 4: Write `suppliers.md`.** GitHub (repo, CI, board; move: any git host, CI is one file); Vercel (static hosting, headers in `vercel.json`; move: `dist/` works on any static host, headers need re-creating); Domain registrar (determine it read-only with `vercel domains ls`; if it cannot be determined write `to be confirmed`). Costs: `hosting plan: to be confirmed`; GitHub: free tier; domain: `shared with the maintainer's other sites; cost not published`.
+- [ ] **Step 4: Write `suppliers.md`.** GitHub (repo, CI, board; move: any git host, CI is one file); Vercel (static hosting, headers in `vercel.json`; move: `dist/` works on any static host, headers need re-creating); Domain registrar (the maintainer's personal domain with `songbook.` and `setlist.` subdomains pointing at Vercel; name the registrar only if the read-only `vercel domains ls` shows it, otherwise say it is the maintainer's own). `Cost:` lines: GitHub `free tier`; Vercel and the domain `the maintainer's personal arrangement; not published`. No figure, no plan name.
 - [ ] **Step 5: Run it.** Expect PASS. **Step 6: Commit** `Add the risk register and suppliers`.
 
 ### Task 9: Roadmap, kickoff note, case-study stub
@@ -293,7 +293,7 @@ Failure modes the spec implies; each is pinned by a test in the task named.
 ### Task 13: Ship pull request 2 (owner gates)
 
 - [ ] **Step 1:** `npm test && npm run build`. Draft the pull-request body with the new template filled in (this is the first change through it: `Closes #n` does not apply yet, there is no issue; say so).
-- [ ] **Step 2: Hand to the owner:** the word-scan (files, commit messages, body) **and** a read-through of `docs/notes/2026-12-20-seed-backlog.md` as the single approval of the seed batch. Stop until both are clear. Ask the owner for the hosting plan and registrar facts that are `to be confirmed`; fill them in only if given.
+- [ ] **Step 2: Hand to the owner:** the word-scan (files, commit messages, body) **and** a read-through of `docs/notes/2026-12-20-seed-backlog.md` as the single approval of the seed batch. Stop until both are clear.
 - [ ] **Step 3:** With go-ahead: push, `gh pr create`, `gh pr checks --watch`, then (separate go-ahead) `gh pr merge --merge --delete-branch`.
 
 ---

@@ -2,9 +2,9 @@
 
 Date: 2026-12-20
 Status: **approved by the owner on 2026-12-20**, after a builder read-through.
-The owner answered "yes" to the closing question, which listed the five open
-questions below each with the author's default; the defaults therefore stand,
-except the one fact only the owner has (the hosting plan, below).
+The owner then answered the five open questions one by one (see "The owner's
+answers"): three as proposed, one changed (costs are not published at all), and
+one unsure (outside input), which stands provisionally on the cautious default.
 Nothing in this document has been built yet.
 
 ## Why this exists
@@ -251,8 +251,9 @@ Dependabot cooldown); one-person dependency; host lock-in; a manual deploy
 done wrongly (mitigated: release checklist); a stricter CSP breaking a deploy
 (mitigated: tests); contributor friction; process overhead outgrowing the project.
 
-**Suppliers:** GitHub, Vercel, the domain registrar. Costs: the owner supplies
-the figures (see open questions).
+**Suppliers:** GitHub, Vercel, the domain registrar. Costs: GitHub is on its
+free tier; hosting and the domain are the maintainer's personal arrangements
+and are not published (see "The owner's answers").
 
 **Seed backlog** (a dozen issues, each through the new forms): README
 "Contributions" line and a short `CONTRIBUTING.md`; review Dependabot's open
@@ -381,21 +382,28 @@ guard tests.
 
 ## The owner's answers
 
-Put to the owner in one message after the builder check. The owner replied "yes"
-to the closing question without changing any default, so these are the answers:
+Put to the owner in one message after the builder check. The owner's replies,
+in the owner's words where quoted:
 
-1. **Roadmap and success measures:** as drafted in section 5. They stay marked
-   as a draft the owner can edit at any time; the roadmap is revisited at each
-   release.
-2. **Outside input:** the stance and contribution terms proposed in section 5.
-3. **AI assistance:** stated openly in the public repository, as designed.
-4. **Costs:** the domain's yearly cost is not published; the charter says only
-   that the domain is shared with the owner's other sites. **Still open: which
-   hosting plan the project is on.** The owner did not state it, so the charter
-   and suppliers pages write "hosting plan: to be confirmed" until the owner
-   gives it. Nobody guesses it.
-5. **Board setup:** a live, guided session with the owner; the seed backlog is
-   approved once, as a single file, before any issue is created. The date of
+1. **Roadmap and success measures:** "i agree." As drafted in section 5. They
+   stay marked as a draft the owner can edit at any time; the roadmap is
+   revisited at each release.
+2. **Outside input:** "not sure." The stance proposed in section 5 stands
+   **provisionally**, as the cautious option: it only invites issues and chart
+   requests, accepts pull requests without soliciting them, and promises nothing.
+   It is one file (`CONTRIBUTING.md`) and one line of the README, and either can
+   be changed in a later pull request. The owner re-reads it at the review of the
+   first pull request, where the wording is in front of them.
+3. **AI assistance:** "yes." Stated openly in the public repository, as
+   designed.
+4. **Costs:** the owner keeps cost personal and does not want others involved in
+   it. **Nothing about cost is published, and no figure or plan is stated.** The
+   charter's running-costs section says only that none is charged to the project
+   and that hosting and the domain are the maintainer's personal arrangements.
+   This replaces the earlier plan to ask for the hosting plan; nothing is left
+   "to be confirmed" about cost.
+5. **Board setup:** "ok." A live, guided session with the owner; the seed backlog
+   is approved once, as a single file, before any issue is created. The date of
    that session is not fixed and is agreed when phase 1 is done.
 
 ## Settled by the builder check (author's calls, listed for the owner to check)
