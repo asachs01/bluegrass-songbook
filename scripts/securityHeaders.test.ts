@@ -40,22 +40,37 @@ const policy = () => Object.fromEntries(directiveList(headerValue("Content-Secur
 
 /** The bodies of the inline scripts in a page, however the tag is written; scripts with a src are not inline. */
 function inlineScripts(page: string): string[] {
-  return [...page.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  return [...page.matchAll(/<script\b(?![^>]*\ssrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
 }
 
 /** True if the source calls a way of sending data out of the page. */
 function callsNetwork(source: string): boolean {
-  return /\bfetch\s*\(|\b(?:XMLHttpRequest|WebSocket|EventSource|sendBeacon|RTCPeerConnection)\b/.test(source);
+  // No leading \b on RTCPeerConnection, so the prefixed webkitRTCPeerConnection is caught too.
+  // WebRTC is the one channel a Content-Security-Policy does not block.
+  return /\bfetch\s*\(|\b(?:XMLHttpRequest|WebSocket|EventSource|sendBeacon|WebTransport)\b|RTCPeerConnection/.test(
+    source,
+  );
 }
 
-describe("Content-Security-Policy (vercel.json)", () => {
-  it("is set by exactly one rule, the one for every path", () => {
-    const setters = config.headers.filter((r) =>
-      r.headers.some((h) => h.key.toLowerCase() === "content-security-policy"),
-    );
-    expect(setters.map((r) => r.source)).toEqual([ALL_PATHS]);
-  });
+/** The rule (source) of every place a header is set, across all rules, repeats included. */
+const settersOf = (key: string): string[] =>
+  config.headers.flatMap((r) =>
+    r.headers.filter((h) => h.key.toLowerCase() === key.toLowerCase()).map(() => r.source),
+  );
 
+// The host serves one value per header, and which of two competing values wins is
+// not something to lean on: a second setting, in another rule or in the same one,
+// could quietly replace the value the tests below check.
+describe("each security header is set exactly once, by the rule for every path", () => {
+  it.each(["Content-Security-Policy", "Permissions-Policy", "X-Content-Type-Options", "Referrer-Policy"])(
+    "%s",
+    (key) => {
+      expect(settersOf(key)).toEqual([ALL_PATHS]);
+    },
+  );
+});
+
+describe("Content-Security-Policy (vercel.json)", () => {
   it("repeats no directive, since a browser obeys only the first of a repeat", () => {
     const names = directiveList(headerValue("Content-Security-Policy") ?? "").map(([name]) => name);
     expect(names.length).toBeGreaterThan(0);
@@ -131,6 +146,11 @@ describe("inlineScripts (the finder these tests rely on)", () => {
     expect(inlineScripts('<script src="x.js"></script>')).toEqual([]);
     expect(inlineScripts('<script type="module" crossorigin src="./a.js"></script>')).toEqual([]);
   });
+
+  // data-src is not src: this script is inline, and must not slip past as a file.
+  it("does not mistake data-src for src", () => {
+    expect(inlineScripts('<script data-src="x">evil()</script>')).toEqual(["evil()"]);
+  });
 });
 
 describe("callsNetwork (the detector the scan below relies on)", () => {
@@ -146,6 +166,8 @@ describe("callsNetwork (the detector the scan below relies on)", () => {
     "new EventSource(u)",
     "navigator.sendBeacon(u, d)",
     "new RTCPeerConnection()",
+    "new webkitRTCPeerConnection()",
+    "new WebTransport(u)",
   ])("catches %s", (source) => {
     expect(callsNetwork(source)).toBe(true);
   });
@@ -158,17 +180,38 @@ describe("callsNetwork (the detector the scan below relies on)", () => {
   );
 });
 
+/** A file of the app's own code (any JavaScript or TypeScript flavour), not a test. */
+function isAppSource(file: string): boolean {
+  return /\.[cm]?[jt]sx?$/.test(file) && !/\.test\.[cm]?[jt]sx?$/.test(file);
+}
+
+describe("isAppSource (the file filter the scan below relies on)", () => {
+  it.each(["a.ts", "a.tsx", "a.js", "a.jsx", "a.mjs", "a.mts", "a.cjs", "a.cts", "lib/deep/a.ts"])(
+    "scans %s",
+    (file) => {
+      expect(isAppSource(file)).toBe(true);
+    },
+  );
+
+  it.each(["a.test.ts", "a.test.tsx", "a.test.cjs", "index.css", "notes.md", "a.json"])(
+    "skips %s",
+    (file) => {
+      expect(isAppSource(file)).toBe(false);
+    },
+  );
+});
+
 describe("no network calls", () => {
   const SRC = fileURLToPath(new URL("../src/", import.meta.url));
   const sources = readdirSync(SRC, { recursive: true, encoding: "utf8" })
-    .filter((f) => /\.(m?[jt]sx?)$/.test(f) && !/\.test\.[jt]sx?$/.test(f))
+    .filter(isAppSource)
     .map((f) => ({ file: f, text: readFileSync(join(SRC, f), "utf8") }));
 
   it("finds the app's source files, so the checks below are not vacuous", () => {
     expect(sources.length).toBeGreaterThan(20);
   });
 
-  it("uses no fetch, XMLHttpRequest, WebSocket, EventSource, sendBeacon or WebRTC", () => {
+  it("uses no fetch, XMLHttpRequest, WebSocket, EventSource, sendBeacon, WebTransport or WebRTC", () => {
     expect(sources.filter((s) => callsNetwork(s.text)).map((s) => s.file)).toEqual([]);
   });
 
