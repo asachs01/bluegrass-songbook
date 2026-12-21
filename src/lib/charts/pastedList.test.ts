@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { CHARTS } from "../charts";
 import { ANGELINE } from "./fixtures";
-import { readPastedList } from "./pastedList";
+import { looksLikeList, readPastedList } from "./pastedList";
 import type { Chart } from "./types";
 
 const chart = (title: string, slug: string): Chart => ({ ...ANGELINE, title, slug });
@@ -140,5 +140,43 @@ describe("odd pastes", () => {
     const { songs, missing } = read(lines.join("\n"));
     expect(songs).toHaveLength(1);
     expect(missing).toHaveLength(667);
+  });
+});
+
+// Only a paste is asked, never typed text: a pasted list opens the preview, anything else is a search.
+describe("looksLikeList", () => {
+  it("takes the leader's whole post, message first, as a list", () => {
+    expect(looksLikeList(POST)).toBe(true);
+  });
+
+  it("takes more than one line with something on it as a list, with or without keys", () => {
+    expect(looksLikeList("Old Home Place\nBig Eyed Rabbit")).toBe(true);
+    expect(looksLikeList("See you Tuesday\nBring a capo")).toBe(true);
+    expect(looksLikeList("Old Home Place — G\r\nBig Eyed Rabbit — A")).toBe(true);
+  });
+
+  it("takes one line that reads 'Title — Key' as a list, whatever the dash", () => {
+    expect(looksLikeList("Old Home Place — G")).toBe(true);
+    expect(looksLikeList("Old Home Place – G")).toBe(true);
+    expect(looksLikeList("Old Home Place - G")).toBe(true);
+    expect(looksLikeList("**Old Home Place** — G")).toBe(true);
+  });
+
+  it("leaves a title being searched for alone, hyphenated or not", () => {
+    for (const title of ["Old Home", "Big-Eyed Rabbit", "Hot Corn, Cold Corn", "The Old Home Place", "o"]) {
+      expect(looksLikeList(title), title).toBe(false);
+    }
+  });
+
+  it("leaves one line with a dash but no key alone", () => {
+    expect(looksLikeList("Angeline — Dobro tune")).toBe(false);
+    expect(looksLikeList("Old Home Place — ")).toBe(false);
+  });
+
+  it("counts a line only if something is on it", () => {
+    expect(looksLikeList("")).toBe(false);
+    expect(looksLikeList("  \n \n")).toBe(false);
+    expect(looksLikeList("Old Home Place\n\n  \n")).toBe(false);
+    expect(looksLikeList("Old Home Place\r\n")).toBe(false);
   });
 });

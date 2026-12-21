@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AddResults, SetlistPage, SetlistRows } from "./SetlistPage";
+import { AddBox, AddResults, SetlistPage, SetlistRows } from "./SetlistPage";
 import { ANGELINE, MINOR_SONG } from "../lib/charts/fixtures";
 import type { Chart } from "../lib/charts/types";
 import type { Setlist } from "../lib/setlist";
@@ -40,10 +40,14 @@ describe("SetlistPage", () => {
     expect(out).toMatch(/Angeline the Baker<\/span><span class="setlist-key">D</);
   });
 
-  it("offers to paste this week's list, with the box closed until asked", () => {
+  // One box does both: no separate button, no second screen, and the box says so.
+  it("takes the pasted list in the Add a song box, with no paste button or second screen", () => {
     const out = page(list(...TWO));
-    expect(out).toContain('<button type="button" class="setlist-paste">Paste this week’s list</button>');
+    expect(out).toContain('placeholder="Type a title, or paste the list"');
+    expect(out).not.toContain("setlist-paste");
+    expect(out).not.toContain("Paste this week");
     expect(out).not.toContain("<textarea");
+    expect(out).not.toContain("<dialog");
   });
 
   it("skips an entry whose chart is gone, without crashing", () => {
@@ -105,6 +109,56 @@ describe("SetlistRows while editing", () => {
     expect(up[1][0]).not.toContain("disabled");
     expect(down[0][0]).not.toContain("disabled");
     expect(down[1][0]).toContain("disabled");
+  });
+});
+
+describe("AddBox", () => {
+  const box = (pasted: string | null, setlist: Setlist = list()) =>
+    renderToStaticMarkup(
+      <AddBox
+        query=""
+        pasted={pasted}
+        charts={CHARTS}
+        setlist={setlist}
+        onQuery={noop}
+        onPasted={noop}
+        onClear={noop}
+        onUse={noop}
+      />,
+    );
+  const buttons = (html: string) => [...html.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1]);
+  // A post shaped like the leader's: a short message, a blank line, then "Title — Key".
+  const POST = "Here is the list for tonight. Tell me which ones you want to sing.\n\nShady Grove — A\nAngeline the Baker — D\n";
+
+  it("is just the box until something is pasted", () => {
+    const out = box(null);
+    expect(out).toContain('type="search"');
+    expect(out).toContain('aria-label="Add a song"');
+    expect(buttons(out)).toEqual([]);
+  });
+
+  it("shows what a pasted post holds, in its order and keys, with both ways to use it and a way to clear it", () => {
+    const out = box(POST);
+    expect(out).toContain("2 songs found, all in the app.");
+    expect(out).toMatch(/Shady Grove<\/span><span class="setlist-key">Am</);
+    expect(out.indexOf("Shady Grove")).toBeLessThan(out.indexOf("Angeline the Baker"));
+    expect(buttons(out)).toEqual(["Make this my list", "Add to my list", "Clear"]);
+  });
+
+  it("hides the leader's message and shows only the songs", () => {
+    const out = box(POST);
+    expect(out).not.toContain("Tell me which ones");
+    expect(out).not.toContain("Here is the list");
+  });
+
+  it("says plainly when a pasted list holds no song, and still offers a way to clear it", () => {
+    const out = box("See you Tuesday\nBring a capo");
+    expect(out).toContain("No songs found in that text.");
+    expect(buttons(out)).toEqual(["Clear"]);
+  });
+
+  it("warns what making it your list will replace", () => {
+    expect(box(POST, list(...TWO))).toContain("replaces the 2 songs you have now");
   });
 });
 

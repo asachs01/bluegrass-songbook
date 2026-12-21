@@ -9,8 +9,9 @@ import { chartId, findCharts } from "../lib/charts";
 import { chartKeyLabel } from "../lib/charts/inKey";
 import type { Chart } from "../lib/charts/types";
 import { formatRoute } from "../lib/route";
+import { looksLikeList } from "../lib/charts/pastedList";
 import type { PastedSong, Setlist, SetlistEntry } from "../lib/setlist";
-import { PasteSheet, type PasteHow } from "./PasteSheet";
+import { PastePreview, type PasteHow } from "./PastePreview";
 
 /**
  * The songs matching `query`, each a button that opens it, and a + that adds it
@@ -58,6 +59,53 @@ export function AddResults({
         );
       })}
     </ul>
+  );
+}
+
+/**
+ * The Add a song box. Typing a title searches. Pasting the leader's post is
+ * caught here, because a one-line box would flatten its line breaks: if it
+ * reads as the week's list it is shown under the box with the two ways to use
+ * it. Only a paste does this, never typed text.
+ */
+export function AddBox({
+  query, pasted, charts, setlist, onQuery, onPasted, onClear, onUse,
+}: {
+  query: string;
+  pasted: string | null;
+  charts: readonly Chart[];
+  setlist: Setlist;
+  onQuery(value: string): void;
+  onPasted(text: string): void;
+  onClear(): void;
+  onUse(songs: PastedSong[], how: PasteHow): void;
+}) {
+  return (
+    <>
+      <input
+        type="search"
+        aria-label="Add a song"
+        placeholder="Type a title, or paste the list"
+        autoComplete="off"
+        autoCapitalize="none"
+        value={query}
+        onChange={(e) => onQuery(e.target.value)}
+        onPaste={(e) => {
+          const text = e.clipboardData.getData("text");
+          if (!looksLikeList(text)) return;
+          e.preventDefault();
+          onPasted(text);
+        }}
+      />
+      {pasted !== null && (
+        <div className="paste-inline">
+          <PastePreview text={pasted} charts={charts} setlist={setlist} onUse={onUse} />
+          <button type="button" className="paste-clear" onClick={onClear}>
+            Clear
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -120,7 +168,7 @@ export function SetlistPage({
   const [query, setQuery] = useState("");
   const [browsing, setBrowsing] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [pasting, setPasting] = useState(false);
+  const [pasted, setPasted] = useState<string | null>(null);
   const byId = new Map(charts.map((c) => [chartId(c.slug), c]));
   // An entry whose chart has left the manifest is skipped, not an error: the
   // saved list outlives content changes.
@@ -159,37 +207,32 @@ export function SetlistPage({
       </div>
 
       <div className="setlist-add">
-        <input
-          type="search"
-          aria-label="Add a song"
-          placeholder="Add a song: type a title"
-          autoComplete="off"
-          autoCapitalize="none"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
+        <AddBox
+          query={query}
+          pasted={pasted}
+          charts={charts}
+          setlist={setlist}
+          onQuery={(value) => {
+            setPasted(null);
+            setQuery(value);
+          }}
+          onPasted={(text) => {
+            setQuery("");
+            setPasted(text);
+          }}
+          onClear={() => setPasted(null)}
+          onUse={(songs, how) => {
+            onPaste(songs, how);
+            setPasted(null);
+          }}
         />
-        {searching && results}
+        {pasted === null && searching && results}
       </div>
 
       {rows.length === 0 ? (
         <p className="setlist-note">No songs yet. Add the songs you expect to play.</p>
       ) : (
         <SetlistRows rows={rows} editing={editing} onRemove={onRemove} onMove={onMove} />
-      )}
-
-      <button type="button" className="setlist-paste" onClick={() => setPasting(true)}>
-        Paste this week’s list
-      </button>
-      {pasting && (
-        <PasteSheet
-          charts={charts}
-          setlist={setlist}
-          onUse={(songs, how) => {
-            onPaste(songs, how);
-            setPasting(false);
-          }}
-          onClose={() => setPasting(false)}
-        />
       )}
 
       <button
@@ -200,7 +243,7 @@ export function SetlistPage({
       >
         Browse all songs
       </button>
-      {browsing && !searching && results}
+      {browsing && !searching && pasted === null && results}
     </section>
   );
 }
