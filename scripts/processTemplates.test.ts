@@ -42,7 +42,7 @@ describe("labels.json", () => {
 describe("issue forms", () => {
   it("finds the forms it guards", () => {
     const names = filesIn(".github/ISSUE_TEMPLATE", ".yml").map(baseName);
-    for (const name of ["bug.yml", "config.yml", "idea.yml", "song-request.yml"]) {
+    for (const name of ["bug.yml", "config.yml", "idea.yml", "release.yml", "song-request.yml"]) {
       expect(names, `${name} is missing from .github/ISSUE_TEMPLATE`).toContain(name);
     }
   });
@@ -83,5 +83,86 @@ describe("issue forms", () => {
     const config = read(".github/ISSUE_TEMPLATE/config.yml");
     expect(config).toContain("blank_issues_enabled: false");
     expect(config).toContain("/security/advisories/new");
+  });
+});
+
+// Every list item under a `labels:` key (indented deeper than the key itself).
+const listedLabels = (yaml: string): string[] => {
+  const found: string[] = [];
+  let keyIndent = -1;
+  for (const line of yaml.split("\n")) {
+    const indent = line.length - line.trimStart().length;
+    if (/^\s*labels:\s*$/.test(line)) {
+      keyIndent = indent;
+      continue;
+    }
+    const item = /^\s*-\s+(.+?)\s*$/.exec(line);
+    if (keyIndent >= 0 && item !== null && indent > keyIndent) {
+      found.push((item[1] ?? "").replace(/^["']|["']$/g, ""));
+      continue;
+    }
+    keyIndent = -1;
+  }
+  return found;
+};
+
+describe("release checklist and release notes", () => {
+  const checklist = read(formPath("release"));
+
+  it("is a form whose checklist steps are all required", () => {
+    expect(formItems(checklist).find((item) => item.id === "checklist")?.required).toBe(true);
+    expect(formLabels(checklist)).toEqual(["release"]);
+  });
+
+  it("covers the deploy, the live check, the phone check, closing the issues and the record", () => {
+    expect(checklist).toContain("vercel deploy --prod");
+    expect(checklist).toContain("curl -I");
+    expect(checklist).toMatch(/phone/i);
+    expect(checklist).toMatch(/close the issues/i);
+    expect(checklist).toContain("docs/releases/");
+  });
+
+  it("groups the generated release notes by labels that exist", () => {
+    const notes = read(".github/release.yml");
+    expect(notes).toContain("changelog:");
+    expect(notes).toContain("categories:");
+    const used = listedLabels(notes);
+    for (const label of used) expect(labelNames, `release.yml uses a label that does not exist: ${label}`).toContain(label);
+    for (const label of ["bug", "enhancement", "song-request", "documentation", "process", "dependencies"]) {
+      expect(used, `release notes would not group ${label}`).toContain(label);
+    }
+  });
+});
+
+describe("listedLabels", () => {
+  it("reads items under a labels key and stops at the next category", () => {
+    const yaml = "changelog:\n  categories:\n    - title: A\n      labels:\n        - bug\n        - \"x\"\n    - title: B\n      labels:\n        - y\n";
+    expect(listedLabels(yaml)).toEqual(["bug", "x", "y"]);
+  });
+});
+
+describe("pull-request template", () => {
+  const template = read(".github/PULL_REQUEST_TEMPLATE.md");
+
+  it("says when to write Closes and when Refs", () => {
+    expect(template).toMatch(/Closes #/);
+    expect(template).toMatch(/Refs #/);
+    expect(template).toMatch(/release closes/i);
+  });
+
+  it("carries the Definition of Done as unticked boxes", () => {
+    const boxes = template.split("\n").filter((line) => line.startsWith("- [ ]"));
+    expect(boxes.length).toBeGreaterThanOrEqual(4);
+    const boxText = boxes.join("\n");
+    expect(boxText).toMatch(/CI/);
+    expect(boxText).toMatch(/360×640/);
+    expect(boxText).toMatch(/network/i);
+    expect(boxText).toMatch(/lyrics/i);
+    expect(boxText).toMatch(/docs|decision/i);
+  });
+
+  it("says whether AI helped and who reviewed", () => {
+    expect(template).toContain("AI-assisted");
+    expect(template).toContain("Reviewed by");
   });
 });

@@ -1,0 +1,21 @@
+changelog:
+  exclude:
+    labels:
+      - release
+  categories:
+    - title: Fixes
+      labels:
+        - bug
+    - title: Features
+      labels:
+        - enhancement
+    - title: Charts
+      labels:
+        - song-request
+    - title: Documentation and process
+      labels:
+        - documentation
+        - process
+    - title: Dependencies
+      labels:
+        - dependencies
