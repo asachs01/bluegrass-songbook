@@ -212,3 +212,61 @@ describe("release records", () => {
     expect(read("docs/releases/2026.12.20.md")).toContain("reconstructed");
   });
 });
+
+// The seed backlog is staged here, reviewed once, and only then turned into issues
+// (so public issue text is checked like everything else). The 90-line cap does not
+// apply to this file; every other guard in this file still does.
+describe("seed backlog", () => {
+  const titles = [
+    "Review Dependabot's major-version bump of `@types/node`",
+    "Replace the stock favicon (the maintainer chooses)",
+    "Make disabled Prev and Next buttons look disabled",
+    "Keep the browser bar light in light mode",
+    "Remember the key picked from the Songbook",
+    "Keep open tabs in sync on the setlist and capo choice",
+    "Bring accent backgrounds into the contrast check",
+    "Stop a lowercase word after a hyphen being read as a key",
+    "Make pasting a very long run of spaces fast",
+    "Add a home-screen icon and web app manifest",
+    "Add `npm run new-chart` for the three-step chart intake",
+  ];
+  const path = "docs/notes/2026-12-20-seed-backlog.md";
+  const labelNames = (): string[] => (JSON.parse(read(".github/labels.json")) as { name: string }[]).map((l) => l.name);
+
+  const items = (): { number: number; title: string; body: string }[] => {
+    const parts = read(path).split(/^## (?=\d+\. )/m).slice(1);
+    return parts.map((part) => {
+      const [heading = "", ...rest] = part.split("\n");
+      const m = /^(\d+)\. (.*)$/.exec(heading);
+      return { number: Number(m?.[1]), title: m?.[2] ?? "", body: rest.join("\n") };
+    });
+  };
+  const field = (body: string, label: string): string => new RegExp(`^${label}: (\\S.*)$`, "m").exec(body)?.[1] ?? "";
+
+  it("holds exactly the eleven agreed items, numbered in order", () => {
+    expect(items().map((i) => i.title)).toEqual(titles);
+    expect(items().map((i) => i.number)).toEqual(titles.map((_, i) => i + 1));
+  });
+
+  it("keeps every title within 70 characters", () => {
+    for (const item of items()) expect(item.title.length, item.title).toBeLessThanOrEqual(70);
+  });
+
+  it("gives every item a reason, acceptance criteria and a guardrail check", () => {
+    for (const item of items()) {
+      for (const label of ["Why", "Acceptance", "Guardrail check"]) {
+        expect(field(item.body, label), `item ${item.number} lacks "${label}:"`).not.toBe("");
+      }
+    }
+  });
+
+  it("labels every item with labels that exist, and exactly one size", () => {
+    const known = labelNames();
+    for (const item of items()) {
+      const given = field(item.body, "Labels").split(",").map((s) => s.trim().replace(/`/g, ""));
+      expect(given.length, `item ${item.number} has no labels`).toBeGreaterThan(0);
+      for (const name of given) expect(known, `item ${item.number}: no such label "${name}"`).toContain(name);
+      expect(given.filter((name) => name.startsWith("size:")), `item ${item.number} needs exactly one size`).toHaveLength(1);
+    }
+  });
+});
