@@ -1,0 +1,36 @@
+name: Idea or task
+description: Suggest a change to the songbook, or a piece of work to do.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The songbook shows chords for one song per phone screen. It has no lyrics, no melody,
+        no accounts and makes no network calls, and an idea that would change one of those
+        needs a conversation first. Say why you want this and how we will know it is done.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What problem does this solve, and for whom (a player at the jam, the jam leader, someone adding a chart)?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know it is done? A short list of things that must be true.
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: guardrail
+    attributes:
+      label: Guardrail check
+      description: Would this add lyrics or melody, a network call or an account?
+      options:
+        - "No: it adds none of these"
+        - "Yes, or I am not sure: let's talk first"
+    validations:
+      required: true

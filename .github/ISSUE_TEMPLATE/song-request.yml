@@ -1,0 +1,46 @@
+name: Song request
+description: Ask for a chart to be added.
+labels: ["song-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A chart is chords only, written as numerals so it works in any key. It has no lyrics and
+        no melody. The chart rules are in the README, under "How a chart is written".
+  - type: input
+    id: title
+    attributes:
+      label: Song title
+    validations:
+      required: true
+  - type: input
+    id: key
+    attributes:
+      label: Usual key
+      description: The key the jam usually plays it in, if you know.
+    validations:
+      required: false
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this song
+      description: Does the jam play it? How often?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: The chart passes `npm run validate:charts`, fits one phone screen, and has the right chords in the usual key.
+      value: |
+        - [ ] The chart passes `npm run validate:charts`
+        - [ ] It fits one screen at 360 by 640
+    validations:
+      required: true
+  - type: checkboxes
+    id: guardrail
+    attributes:
+      label: Guardrail check
+      options:
+        - label: I am asking for chords only, with no lyrics and no melody.
+          required: true

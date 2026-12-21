@@ -1,0 +1,48 @@
+name: Bug or test report
+description: Something did not work, or you tried the app on a phone and want to report how it went.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A test report is welcome even when everything worked: say what you tried and on what.
+        To report a security problem, do not use this form. Use "Report a security vulnerability"
+        on the page that lists the forms.
+  - type: textarea
+    id: why
+    attributes:
+      label: What went wrong, and who it affects
+      description: What did you expect, what happened instead, and does it get in the way of playing?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What you did, in order, starting from opening the app.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and browser
+      description: For example, an iPhone with Safari, or an Android phone with Chrome.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: What would fixing it look like
+      description: How will we know it is fixed?
+    validations:
+      required: true
+  - type: dropdown
+    id: guardrail
+    attributes:
+      label: Guardrail check
+      description: Would fixing this mean adding lyrics or melody, a network call or an account?
+      options:
+        - "No, or I do not know of any"
+        - "Yes, or I am not sure: let's talk first"
+    validations:
+      required: true

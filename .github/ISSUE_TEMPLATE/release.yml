@@ -1,0 +1,31 @@
+name: Release checklist
+description: Open this when the live site is about to change, then tick the steps off as you go.
+labels: ["release"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A release means the live site changed. Documentation-only, process-only and CI-only merges
+        are not releases. The tag is the date, `YYYY.MM.DD`; a second release on the same day adds `.2`.
+  - type: input
+    id: tag
+    attributes:
+      label: Tag
+      description: For example 2026.12.21
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Checklist
+      description: Tick each step in the issue once it is done.
+      value: |
+        - [ ] CI is green on main.
+        - [ ] The tag is on the merge commit, and the GitHub Release has generated notes.
+        - [ ] `vercel deploy --prod --yes` was run from a clean checkout of main.
+        - [ ] `curl -I` on the live address shows the Content-Security-Policy and the page loads.
+        - [ ] The phone check passed on the live site.
+        - [ ] Close the issues this release delivered; this moves their cards to Released.
+        - [ ] The release record is written in docs/releases/ (snapshot and five-line retro).
+    validations:
+      required: true

@@ -1,0 +1,13 @@
+[
+  { "name": "bug", "color": "d73a4a", "description": "Something isn't working" },
+  { "name": "enhancement", "color": "a2eeef", "description": "New feature or request" },
+  { "name": "documentation", "color": "0075ca", "description": "Improvements or additions to documentation" },
+  { "name": "dependencies", "color": "0366d6", "description": "Pull requests that update a dependency file" },
+  { "name": "song-request", "color": "fbca04", "description": "A chart someone would like added" },
+  { "name": "process", "color": "5319e7", "description": "How the project is run: templates, board, working agreements" },
+  { "name": "release", "color": "0e8a16", "description": "A release checklist" },
+  { "name": "from-the-jam", "color": "c5def5", "description": "Raised by the jam, filed by the maintainer on their behalf" },
+  { "name": "size:S", "color": "ededed", "description": "About an hour or less" },
+  { "name": "size:M", "color": "cccccc", "description": "An afternoon" },
+  { "name": "size:L", "color": "999999", "description": "More than a day; consider splitting" }
+]
