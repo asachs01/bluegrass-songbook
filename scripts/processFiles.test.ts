@@ -1,9 +1,11 @@
 import { describe, it, expect } from "vitest";
 import {
+  allDocs,
   exists,
   filesIn,
   formItems,
   formLabels,
+  mentions,
   normalise,
   publicDocs,
   read,
@@ -101,5 +103,28 @@ describe("process file helpers", () => {
     expect(docs).toContain("README.md");
     expect(docs).toContain("SECURITY.md");
     expect(docs.some((p) => p.startsWith("docs/superpowers/") || p.startsWith("docs/probes/"))).toBe(false);
+  });
+
+  it("lists every public text file for the personal-detail scan, working papers included", () => {
+    const docs = allDocs();
+    expect(docs).toContain("README.md");
+    expect(docs.some((p) => p.startsWith("docs/superpowers/"))).toBe(true);
+    expect(docs.some((p) => p.startsWith("docs/probes/"))).toBe(true);
+    expect(docs).toContain(".github/PULL_REQUEST_TEMPLATE.md");
+    expect(docs).toContain(".github/release.yml");
+    expect(docs).toContain(".github/ISSUE_TEMPLATE/idea.yml");
+    // Not only Markdown: a probe script, label list, dependency config and workflow are public too.
+    expect(docs).toContain("docs/probes/one-screen-probe.js");
+    expect(docs).toContain(".github/labels.json");
+    expect(docs).toContain(".github/dependabot.yml");
+    expect(docs).toContain(".github/workflows/ci.yml");
+    expect(new Set(docs).size).toBe(docs.length);
+    expect(docs.every(exists)).toBe(true);
+  });
+
+  it("finds an @mention after punctuation as well as after a space, and nothing that is not one", () => {
+    expect(mentions("ask @alice, (@bob) and \"@carol\"\n@dave")).toEqual(["@alice", "@bob", "@carol", "@dave"]);
+    expect(mentions("mail a@b.co, uses actions/checkout@3d3c42e, path node_modules/@types/node")).toEqual([]);
+    expect(mentions("code `@x` and\n```\n@y\n```")).toEqual([]);
   });
 });

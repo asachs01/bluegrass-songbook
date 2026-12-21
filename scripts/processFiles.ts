@@ -70,6 +70,23 @@ export const relativeLinks = (markdown: string): string[] => {
   return targets;
 };
 
+/** Every file with one of these extensions under a folder, at any depth, sorted. A missing folder has none. */
+const filesUnder = (repoDir: string, exts: readonly string[]): string[] => {
+  if (!exists(repoDir)) return [];
+  return readdirSync(absolute(repoDir), { withFileTypes: true })
+    .flatMap((entry) =>
+      entry.isDirectory()
+        ? filesUnder(`${repoDir}/${entry.name}`, exts)
+        : exts.some((ext) => entry.name.endsWith(ext))
+          ? [`${repoDir}/${entry.name}`]
+          : [],
+    )
+    .sort();
+};
+
+/** The text formats this repository keeps under docs/ and .github/. */
+const textExtensions = [".md", ".txt", ".yml", ".yaml", ".json", ".js"] as const;
+
 /** The documents a visitor reads: not the working papers under docs/superpowers or docs/probes. */
 export const publicDocs = (): string[] =>
   [
@@ -79,3 +96,23 @@ export const publicDocs = (): string[] =>
     ...filesIn("docs", ".md"),
     ...["decisions", "releases", "notes"].flatMap((folder) => filesIn(`docs/${folder}`, ".md")),
   ].filter(exists);
+
+/**
+ * Every public text file the personal-detail scan covers: the visitor-facing docs
+ * plus every text file under docs/ and .github/ at any depth. The working papers
+ * (docs/superpowers, docs/probes) hold the most context, so they are scanned too,
+ * and so are the workflow and dependency files: nothing in them looks like an
+ * address or an @name, and a file added later is covered without anyone remembering to list it.
+ */
+export const allDocs = (): string[] =>
+  [...new Set([...publicDocs(), ...filesUnder("docs", textExtensions), ...filesUnder(".github", textExtensions)])]
+    .filter(exists)
+    .sort();
+
+/**
+ * The @names in Markdown outside code, which is where GitHub would notify their owner.
+ * An @ counts after a space, a line start or punctuation such as ( " or a comma, but not
+ * inside an address (a@b.co), after an action's name (checkout@sha) or in a path (/@types).
+ */
+export const mentions = (markdown: string): string[] =>
+  [...withoutCode(markdown).matchAll(/(?:^|[^\w@/.+-])(@[A-Za-z0-9][A-Za-z0-9-]*)/g)].map((m) => m[1] ?? "");
