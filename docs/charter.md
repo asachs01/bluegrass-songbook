@@ -22,7 +22,8 @@ capo helper and a setlist. It is a small product meant to be dependable, not cle
   builds on it need, as long as it stays inside the guardrails. A change that would
   cross one starts with a conversation, not a pull request.
 - **Visibly well run.** How work is chosen, shipped and checked is written down and
-  enforced by the templates and tests, so a stranger can see it without asking.
+  built into the templates and checked by tests wherever a test can check it, so a
+  stranger can see it without asking.
 
 Not goals: accounts, analytics, advertising, a social feature, a commercial product, or
 recruiting a community. If people join, the flow already serves them; the project does
@@ -34,7 +35,7 @@ These are the lines the project does not cross. A change that touches one needs 
 recorded decision first.
 
 - **Chords only.** No lyrics and no melody, because of copyright. The chart format
-  rejects any field it does not know, so words cannot be written into a chart.
+  rejects any field it does not know, so lyrics and melody have no field to go in.
 - **No accounts.** Nothing to sign up for or sign in to.
 - **No network calls from the page.** The Content-Security-Policy blocks the usual ways a
   page sends data out, and a test checks that it does.

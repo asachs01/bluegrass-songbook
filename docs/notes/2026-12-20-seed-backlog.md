@@ -40,7 +40,7 @@ Guardrail check: Reads the theme the page already stores in the browser. Nothing
 ## 5. Remember the key picked from the Songbook
 
 Labels: `enhancement`, `size:M`
-Why: A player picks the key the leader called and opens a song. When they go back to the list and open another, the pick is gone and has to be made again, song after song, at a jam.
+Why: A player picks the key the leader called on a song opened from the Songbook. When they move to the next song, the pick is lost and has to be made again, song after song, at a jam.
 Acceptance: The key stays picked while the player moves between songs and the list until they change it; the maintainer decides whether it lasts for the visit or is remembered in the browser, and records the choice; the setlist and the capo choices are unaffected; tests cover it; if a new value is stored, the README's list of what the page remembers says so.
 Guardrail check: At most one more value kept in the player's own browser. Nothing leaves the device and there are no accounts.
 
@@ -68,14 +68,14 @@ Guardrail check: Parses pasted text on the device only. No network call and no n
 ## 9. Make pasting a very long run of spaces fast
 
 Labels: `bug`, `size:S`
-Why: Pasting text with tens of thousands of spaces in a row makes the paste parser stall for over a second on a laptop (about 1.3 seconds for 40,000 spaces), because of how its pattern backtracks. A phone is likely to be slower.
-Acceptance: A test pastes 40,000 spaces and finishes in well under a tenth of a second; ordinary pastes read exactly as they did before.
+Why: Pasting text with tens of thousands of spaces in a row, with text on both sides, makes the paste parser slow: about half a second at 40,000 spaces and about four times that at 80,000, because its pattern backtracks and the time grows with the square of the run. A phone is likely to be slower.
+Acceptance: A test pastes 40,000 spaces between two words and finishes in well under a tenth of a second; ordinary pastes read exactly as they did before.
 Guardrail check: Parses pasted text on the device only. No network call and no new dependency.
 
 ## 10. Add a home-screen icon and web app manifest
 
 Labels: `enhancement`, `size:M`
-Why: Players are asked to save the songbook to their phone's home screen. Without an app icon and a web app manifest the tile is a generic one and the page opens in the browser, not full screen like an app.
+Why: Players can save the songbook to their phone's home screen, and the jam was shown how. Without an app icon and a web app manifest the tile is a generic one and the page opens in the browser, not full screen like an app.
 Acceptance: The saved tile has the songbook's name and icon and opens full screen on iPhone and Android, or the check on a kind of phone not available is recorded as untested; the security policy gains the one allowance a manifest needs, and its test says so; the page still makes no network calls.
 Guardrail check: Same-site static files only. It touches the security policy, so the pull request says so and the policy's test changes in the same pull request.
 

@@ -16,6 +16,6 @@ risk is understood and left as it is).
 | One-person dependency | High | Medium | How the project is run lives in the repository and the templates would serve others (see [how we work](how-we-work.md)) | Maintainer | Accepted |
 | Host lock-in | Low | Low | The build is a static folder that runs on any host; the steps to move are in [suppliers](suppliers.md) | Maintainer | Accepted |
 | A manual deploy done wrongly | Medium | Medium | The release checklist, a header check on the live address, and the previous deployment kept to roll back to | Maintainer | Mitigated |
-| A header change breaks a deploy | Low | Medium | `scripts/securityHeaders.test.ts` checks the policy, and the headers are checked locally before a release | Maintainer | Mitigated |
+| A header change breaks a deploy | Low | Medium | `scripts/securityHeaders.test.ts` pins the policy in CI, and the release checklist checks the live headers with `curl -I` right after each deploy | Maintainer | Mitigated |
 | Contributor friction or weak contributions | Low | Low | The forms ask why and how we will know it is done, and CONTRIBUTING sets the stance | Maintainer | Accepted |
 | Process overhead outgrows the project | Medium | Low | Each document fits on a page, and a document nobody used by the next release is deleted and the deletion recorded | Maintainer | Open |
