@@ -5,8 +5,10 @@ Nobody is obliged to contribute, and nothing here is a promise to reply by a dat
 
 ## What is welcome
 
-- **Issues and song requests.** Use the forms: they ask why you want it and how we will
-  know it is done.
+- **Issues, ideas and song requests.** Use the forms: they ask why you want it and how we
+  will know it is done. The songbook is meant to adapt: anything that adds to what it can
+  do, or makes it easier to use, is fair game. The exception is the guardrails below;
+  changing one starts with a conversation in an issue, not a pull request.
 - **Pull requests** are welcome but not solicited. For anything bigger than a typo or a
   chart, open an issue first so we can agree what "done" means before you write it.
 

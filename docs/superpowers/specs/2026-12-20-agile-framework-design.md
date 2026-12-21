@@ -4,7 +4,8 @@ Date: 2026-12-20
 Status: **approved by the owner on 2026-12-20**, after a builder read-through.
 The owner then answered the five open questions one by one (see "The owner's
 answers"): three as proposed, one changed (costs are not published at all), and
-one unsure (outside input), which stands provisionally on the cautious default.
+one first unsure (outside input) and then confirmed after the owner read the
+wording, with a request that the project stay adaptable.
 Nothing in this document has been built yet.
 
 ## Why this exists
@@ -390,12 +391,16 @@ in the owner's words where quoted:
 1. **Roadmap and success measures:** "i agree." As drafted in section 5. They
    stay marked as a draft the owner can edit at any time; the roadmap is
    revisited at each release.
-2. **Outside input:** "not sure." The stance proposed in section 5 stands
-   **provisionally**, as the cautious option: it only invites issues and chart
-   requests, accepts pull requests without soliciting them, and promises nothing.
-   It is one file (`CONTRIBUTING.md`) and one line of the README, and either can
-   be changed in a later pull request. The owner re-reads it at the review of the
-   first pull request, where the wording is in front of them.
+2. **Outside input:** first "not sure", then, after reading `CONTRIBUTING.md`,
+   "i am alright with it", adding that the project should be **adaptable**: adding
+   to its functionality and usability is "fair game", with "no reservations going
+   where our users and builders take us". So the stance stands (issues, ideas and
+   song requests welcome; pull requests welcome but not solicited; no promised
+   reply time; chords only; contributions under the project's licence), and
+   `CONTRIBUTING.md` now says the songbook is meant to adapt, with the guardrails
+   (no lyrics or melody, no accounts, no network calls) as the one place a
+   conversation comes first. The direction is not fixed by the author: the roadmap's
+   "Later" is whatever the jam and any builders ask for.
 3. **AI assistance:** "yes." Stated openly in the public repository, as
    designed.
 4. **Costs:** the owner keeps cost personal and does not want others involved in

@@ -245,6 +245,14 @@ describe("how we work, contributing and the README", () => {
     expect(contributing).not.toMatch(/block them/i);
   });
 
+  // The owner wants the project to adapt to what its users and builders need, with
+  // the guardrails as the one place a conversation comes first.
+  it("welcomes ideas that add to what it can do, and keeps the guardrails for a conversation", () => {
+    expect(contributing).toMatch(/meant to adapt/i);
+    expect(contributing).toMatch(/guardrails/i);
+    expect(contributing).toMatch(/conversation/i);
+  });
+
   it("states the outside-input rules", () => {
     expect(contributing).toMatch(/chords only/i);
     expect(contributing).toMatch(/licence/i);
