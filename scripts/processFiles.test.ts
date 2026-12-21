@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  allDocs,
   exists,
   filesIn,
   formItems,
@@ -101,5 +102,17 @@ describe("process file helpers", () => {
     expect(docs).toContain("README.md");
     expect(docs).toContain("SECURITY.md");
     expect(docs.some((p) => p.startsWith("docs/superpowers/") || p.startsWith("docs/probes/"))).toBe(false);
+  });
+
+  it("lists every public text file for the personal-detail scan, working papers included", () => {
+    const docs = allDocs();
+    expect(docs).toContain("README.md");
+    expect(docs.some((p) => p.startsWith("docs/superpowers/"))).toBe(true);
+    expect(docs.some((p) => p.startsWith("docs/probes/"))).toBe(true);
+    expect(docs).toContain(".github/PULL_REQUEST_TEMPLATE.md");
+    expect(docs).toContain(".github/release.yml");
+    expect(docs).toContain(".github/ISSUE_TEMPLATE/idea.yml");
+    expect(new Set(docs).size).toBe(docs.length);
+    expect(docs.every(exists)).toBe(true);
   });
 });

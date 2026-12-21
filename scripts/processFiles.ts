@@ -70,6 +70,20 @@ export const relativeLinks = (markdown: string): string[] => {
   return targets;
 };
 
+/** Every file with this extension under a folder, at any depth, sorted. A missing folder has none. */
+const filesUnder = (repoDir: string, ext: string): string[] => {
+  if (!exists(repoDir)) return [];
+  return readdirSync(absolute(repoDir), { withFileTypes: true })
+    .flatMap((entry) =>
+      entry.isDirectory()
+        ? filesUnder(`${repoDir}/${entry.name}`, ext)
+        : entry.name.endsWith(ext)
+          ? [`${repoDir}/${entry.name}`]
+          : [],
+    )
+    .sort();
+};
+
 /** The documents a visitor reads: not the working papers under docs/superpowers or docs/probes. */
 export const publicDocs = (): string[] =>
   [
@@ -79,3 +93,22 @@ export const publicDocs = (): string[] =>
     ...filesIn("docs", ".md"),
     ...["decisions", "releases", "notes"].flatMap((folder) => filesIn(`docs/${folder}`, ".md")),
   ].filter(exists);
+
+/**
+ * Every public text file the personal-detail scan covers: the visitor-facing docs
+ * plus every Markdown file under docs/ at any depth (the working papers hold the
+ * most context, so they are scanned too) and the GitHub templates. Not the
+ * workflow files: `actions/checkout@<sha>` is not an address and is not ours to police.
+ */
+export const allDocs = (): string[] =>
+  [
+    ...new Set([
+      ...publicDocs(),
+      ...filesUnder("docs", ".md"),
+      ...filesIn(".github/ISSUE_TEMPLATE", ".yml"),
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      ".github/release.yml",
+    ]),
+  ]
+    .filter(exists)
+    .sort();
