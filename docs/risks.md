@@ -1,0 +1,21 @@
+# Risks
+
+What could go wrong, how likely, how bad, and what is already done about it. It is
+reviewed at each release: a risk that has changed is changed here in the same pull
+request, and a closed one is marked, not deleted.
+
+Likelihood and impact are Low, Medium or High, judged by the maintainer. Status is
+Open (more to do), Mitigated (the mitigation is in place and checked) or Accepted (the
+risk is understood and left as it is).
+
+| Risk | Likelihood | Impact | Mitigation | Owner | Status |
+| --- | --- | --- | --- | --- | --- |
+| Copyright exposure in charts | Low | High | The chart format rejects lyrics and melody, [CONTRIBUTING.md](../CONTRIBUTING.md) says chords only, and the maintainer reviews every chart | Maintainer | Mitigated |
+| Takeover of the GitHub or Vercel account | Low | High | Secret scanning and push protection are on. To do: the maintainer confirms two-factor sign-in on GitHub, Vercel and the domain registrar, then marks this Mitigated | Maintainer | Open |
+| Compromised dependency or Action | Medium | High | Actions are pinned to exact commits, Dependabot checks weekly with a 7-day cooldown on new releases, and the page's security policy blocks outbound requests | Maintainer | Mitigated |
+| One-person dependency | High | Medium | How the project is run lives in the repository and the templates would serve others (see [how we work](how-we-work.md)) | Maintainer | Accepted |
+| Host lock-in | Low | Low | The build is a static folder that runs on any host; the steps to move are in [suppliers](suppliers.md) | Maintainer | Accepted |
+| A manual deploy done wrongly | Medium | Medium | The release checklist, a header check on the live address, and the previous deployment kept to roll back to | Maintainer | Mitigated |
+| A header change breaks a deploy | Low | Medium | `scripts/securityHeaders.test.ts` checks the policy, and the headers are checked locally before a release | Maintainer | Mitigated |
+| Contributor friction or weak contributions | Low | Low | The forms ask why and how we will know it is done, and CONTRIBUTING sets the stance | Maintainer | Accepted |
+| Process overhead outgrows the project | Medium | Low | Each document fits on a page, and a document nobody used by the next release is deleted and the deletion recorded | Maintainer | Open |

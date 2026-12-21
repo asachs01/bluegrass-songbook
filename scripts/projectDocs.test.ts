@@ -9,7 +9,7 @@ import { allDocs, exists, filesIn, mentions, publicDocs, read, relativeLinks } f
 // list cannot make a guard pass for the wrong reason.
 
 // Later tasks add their pages to this list.
-const requiredDocs = ["docs/charter.md"];
+const requiredDocs = ["docs/charter.md", "docs/risks.md", "docs/suppliers.md"];
 
 const lineCount = (text: string): number => text.replace(/\n$/, "").split("\n").length;
 
@@ -96,5 +96,68 @@ describe("decision records", () => {
     expect(at.every((p) => p >= 0), `a section is missing: ${at.join(",")}`).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
     expect(lineCount(text)).toBeLessThanOrEqual(90);
+  });
+});
+
+// The text of a `## Heading` section, up to the next `## ` heading.
+const section = (text: string, heading: string): string => {
+  const start = text.indexOf(`\n## ${heading}\n`);
+  if (start < 0) return "";
+  const rest = text.slice(start + heading.length + 5);
+  const end = rest.search(/^## /m);
+  return end < 0 ? rest : rest.slice(0, end);
+};
+
+describe("risk register", () => {
+  const lines = (): string[] => read("docs/risks.md").split("\n");
+  const header = "| Risk | Likelihood | Impact | Mitigation | Owner | Status |";
+  const rows = (): string[][] => {
+    const all = lines();
+    const at = all.indexOf(header);
+    if (at < 0) return [];
+    return all
+      .slice(at + 2)
+      .filter((line) => line.startsWith("|"))
+      .map((line) => line.replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim()));
+  };
+
+  it("has the register table, with its columns in order", () => {
+    expect(lines()).toContain(header);
+  });
+
+  it("holds at least nine risks, each with every cell filled", () => {
+    expect(rows().length).toBeGreaterThanOrEqual(9);
+    for (const row of rows()) {
+      expect(row, `a row has the wrong number of cells: ${row.join(" | ")}`).toHaveLength(6);
+      expect(row.every((cell) => cell !== ""), `an empty cell in: ${row[0]}`).toBe(true);
+    }
+  });
+
+  it("rates likelihood and impact Low, Medium or High and gives each risk a status", () => {
+    for (const [risk, likelihood, impact, , , status] of rows()) {
+      expect(["Low", "Medium", "High"], `likelihood of: ${risk}`).toContain(likelihood);
+      expect(["Low", "Medium", "High"], `impact of: ${risk}`).toContain(impact);
+      expect(["Open", "Mitigated", "Accepted"], `status of: ${risk}`).toContain(status);
+    }
+  });
+});
+
+describe("suppliers", () => {
+  const text = (): string => read("docs/suppliers.md");
+
+  it.each(["GitHub", "Vercel", "Domain registrar"])("%s says what it does, what happens without it, how to move and what it costs", (name) => {
+    const body = section(text(), name);
+    expect(body, `no "## ${name}" section`).not.toBe("");
+    for (const label of ["What it does:", "If it goes away:", "How to move:", "Cost:"]) {
+      expect(body, `${name} lacks "${label}"`).toMatch(new RegExp(`^${label} \\S`, "m"));
+    }
+  });
+
+  // The owner keeps hosting and domain costs personal: say so, never a figure.
+  it("states no cost figure for any supplier, or for the project", () => {
+    const costLines = text().split("\n").filter((line) => line.startsWith("Cost:"));
+    expect(costLines.length).toBe(3);
+    for (const line of costLines) expect(line, "a cost line must hold no figure").not.toMatch(/[$£€\d]/);
+    expect(section(read("docs/charter.md"), "Running costs")).not.toMatch(/[$£€\d]/);
   });
 });
