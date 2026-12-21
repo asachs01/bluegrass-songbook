@@ -68,7 +68,8 @@ data under its own privacy policy. To report a vulnerability, see
 
 Issues and song requests are welcome, and so are pull requests, though none are
 solicited. Start with [CONTRIBUTING.md](CONTRIBUTING.md); how the project is run
-is in [docs/how-we-work.md](docs/how-we-work.md).
+is in [docs/how-we-work.md](docs/how-we-work.md). For the whole picture in five minutes
+(why, goals, decisions, risks, releases), take the tour in [docs/README.md](docs/README.md).
 
 ## Licence
 

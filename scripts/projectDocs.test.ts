@@ -15,6 +15,7 @@ const requiredDocs = [
   "docs/suppliers.md",
   "docs/roadmap.md",
   "docs/case-study.md",
+  "docs/README.md",
 ];
 
 const lineCount = (text: string): number => text.replace(/\n$/, "").split("\n").length;
@@ -268,5 +269,27 @@ describe("seed backlog", () => {
       for (const name of given) expect(known, `item ${item.number}: no such label "${name}"`).toContain(name);
       expect(given.filter((name) => name.startsWith("size:")), `item ${item.number} needs exactly one size`).toHaveLength(1);
     }
+  });
+});
+
+describe("docs tour", () => {
+  const tour = ["charter.md", "how-we-work.md", "roadmap.md", "decisions/", "risks.md", "suppliers.md", "releases/", "notes/", "case-study.md"];
+
+  it("opens with a start-here sentence and links the nine pages in reading order", () => {
+    const text = read("docs/README.md");
+    expect(text).toMatch(/start here/i);
+    expect(relativeLinks(text).slice(0, tour.length)).toEqual(tour);
+  });
+
+  it("describes each page in a line of its own", () => {
+    const lines = read("docs/README.md").split("\n");
+    for (const target of tour) {
+      const line = lines.find((l) => l.includes(`](${target})`)) ?? "";
+      expect(line.slice(line.indexOf(`](${target})`) + target.length + 3).trim().length, `no description for ${target}`).toBeGreaterThan(15);
+    }
+  });
+
+  it("is linked from the top-level README", () => {
+    expect(read("README.md")).toContain("](docs/README.md)");
   });
 });
