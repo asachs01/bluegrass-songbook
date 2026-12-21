@@ -56,12 +56,13 @@ each chart as a grid in its own key so a slip is visible, and rebuilds the manif
 
 ## Privacy and security
 
-No accounts, cookies, analytics or third-party scripts, and no network calls:
-the page's Content-Security-Policy (in `vercel.json`) tells the browser to block
-them, and a test keeps it that way. Your setlist, capo choices and theme stay in
-your own browser's local storage. The host (Vercel) serves the files and handles
-ordinary web request data under its own privacy policy. To report a
-vulnerability, see [SECURITY.md](SECURITY.md).
+No accounts, cookies, analytics or third-party scripts. Nothing is sent anywhere
+in the background: the page's Content-Security-Policy (in `vercel.json`) tells
+the browser to block the usual ways a page sends data out, and tests check for
+it. Your setlist, capo choices and theme stay in your own browser's local
+storage. The host (Vercel) serves the files and handles ordinary web request
+data under its own privacy policy. To report a vulnerability, see
+[SECURITY.md](SECURITY.md).
 
 ## Contributions
 

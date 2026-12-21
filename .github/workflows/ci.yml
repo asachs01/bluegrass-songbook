@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run lint
@@ -29,5 +29,9 @@ jobs:
       # A chart added without rebuilding the manifest would not show in the app.
       - run: npm run validate:charts
       - name: The committed chart manifest is current
-        run: git diff --exit-code -- content/charts/index.json
+        run: |
+          git diff --exit-code -- content/charts/index.json || {
+            echo "::error::The chart manifest is out of date. Run 'npm run validate:charts' and commit content/charts/index.json."
+            exit 1
+          }
       - run: npm run build

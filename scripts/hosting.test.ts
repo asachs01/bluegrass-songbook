@@ -31,6 +31,14 @@ describe("hosting (vercel.json)", () => {
     expect(ignored).toContain("docs");
   });
 
+  // The project is deployed from this folder, not from GitHub, so anything not
+  // named here is uploaded to Vercel: tool state and local secrets included.
+  it("keeps tool state and local secrets out of what a deploy uploads", () => {
+    for (const name of [".omc", ".remember", ".playwright-mcp", ".env*"]) {
+      expect(ignored, `${name} is uploaded by a deploy`).toContain(name);
+    }
+  });
+
   it("builds the static Vite app into dist", () => {
     expect(config.framework).toBe("vite");
     expect(config.outputDirectory).toBe("dist");
@@ -41,10 +49,10 @@ describe("hosting (vercel.json)", () => {
     expect(value("/favicon.svg", "Cache-Control")).toBe("public, max-age=604800");
   });
 
-  it("serves the page fresh, with nosniff and a strict referrer policy", () => {
+  // nosniff, the referrer policy and the page's security policy go out with
+  // every path, not just "/": see scripts/securityHeaders.test.ts.
+  it("serves the page fresh", () => {
     expect(value("/", "Cache-Control")).toBe("public, max-age=0, must-revalidate");
-    expect(value("/", "X-Content-Type-Options")).toBe("nosniff");
-    expect(value("/", "Referrer-Policy")).toBe("strict-origin-when-cross-origin");
   });
 
   // A site that wants to show the songbook in a frame must be able to: nothing

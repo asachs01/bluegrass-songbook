@@ -3,13 +3,16 @@
 ## What the app does with your data
 
 - **No accounts, cookies, analytics, ads or third-party scripts.**
-- **No network calls.** Once the page has loaded, the app talks to nobody. The
-  page's Content-Security-Policy (set in [`vercel.json`](vercel.json)) tells the
-  browser to refuse any attempt, so a modern browser enforces this and not only
-  the code.
+- **Nothing is sent anywhere in the background.** Once the page has loaded, the
+  app contacts no server. The page's Content-Security-Policy (set in
+  [`vercel.json`](vercel.json)) tells the browser to block the usual ways a page
+  sends data out (`fetch`, `XMLHttpRequest`, WebSocket, beacons) and to refuse
+  scripts, styles and images from other sites. So the browser holds that line,
+  not only the code.
 - **Three things are kept, in your own browser's local storage:** your setlist,
-  your capo choice for each key, and light or dark. They never leave your
-  device. Clearing the site's data in your browser deletes them.
+  your capo choices (including the "no capo" switch), and light or dark. They
+  never leave your device. Clearing the site's data in your browser deletes
+  them. Text you paste to build a setlist is read on the spot and not stored.
 - **The host.** The files are served by Vercel, which, like any web host,
   handles ordinary request data such as IP addresses under its own privacy
   policy. The app adds no tracking of its own.
@@ -22,15 +25,21 @@ Please report it privately, not in a public Issue: open the repository's
 
 This is a hobby project run by one person, so replies may take a few days.
 
+## Hosting your own copy
+
+The policy above, and the other security headers, are sent by the host from
+[`vercel.json`](vercel.json). If you put a copy on another host, send the same
+headers there, or the browser has nothing to enforce.
+
 ## For contributors
 
-The privacy promise above is kept by tests, so a change that breaks it fails
-the checks:
+The promises above are watched by tests, so a change that breaks one fails the
+checks:
 
 - Do not add network calls (`fetch`, `XMLHttpRequest`, `WebSocket` and so on),
   trackers or scripts from another site.
 - The one inline script in `index.html` (it sets the theme before the first
   paint) is allowed by a hash in `vercel.json`. If you edit that script, the
-  test in `scripts/securityHeaders.test.ts` fails until the new hash is put in
-  the Content-Security-Policy.
+  test in `scripts/securityHeaders.test.ts` fails and tells you the new hash to
+  put in the policy.
 - If a change genuinely needs a looser policy, say why in the pull request.

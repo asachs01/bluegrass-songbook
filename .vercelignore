@@ -1,2 +1,6 @@
 .superpowers
 docs
+.omc
+.remember
+.playwright-mcp
+.env*
