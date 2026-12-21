@@ -293,3 +293,26 @@ describe("docs tour", () => {
     expect(read("README.md")).toContain("](docs/README.md)");
   });
 });
+
+// The docs point at the live work (board, issues, release), so a reader can follow
+// roadmap item -> issue -> pull request -> release -> release record.
+describe("links to the live work", () => {
+  const repo = "https://github.com/pmconnolly80/bluegrass-songbook";
+  const links = (path: string): string[] => [...read(path).matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map((m) => m[1] ?? "");
+
+  it("links each 'Now' roadmap item to its issue, and more of the roadmap besides", () => {
+    const issues = links("docs/roadmap.md").filter((url) => url.startsWith(`${repo}/issues/`));
+    expect(issues.length).toBeGreaterThanOrEqual(3);
+    expect(section(read("docs/roadmap.md"), "Now").match(new RegExp(`${repo}/issues/\\d+`, "g"))?.length ?? 0).toBeGreaterThanOrEqual(3);
+  });
+
+  it("links the board and the releases page from the tour", () => {
+    const tour = links("docs/README.md");
+    expect(tour.some((url) => url.startsWith("https://github.com/users/pmconnolly80/projects/"))).toBe(true);
+    expect(tour).toContain(`${repo}/releases`);
+  });
+
+  it("links the baseline record to its GitHub Release", () => {
+    expect(links("docs/releases/2026.12.20.md")).toContain(`${repo}/releases/tag/2026.12.20`);
+  });
+});
