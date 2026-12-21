@@ -360,23 +360,16 @@ button {
   min-width: 44px;
   padding: 0 0.6rem;
 }
-.setlist-browse,
-.setlist-paste {
+.setlist-browse {
   width: 100%;
   margin-top: 1rem;
 }
-/* The paste pop-up: the box, what was found, then the two ways to use it. */
-.paste-box {
-  box-sizing: border-box;
-  width: 100%;
-  flex: none;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text-h);
-  font: inherit;
-  resize: none;
+/* A pasted list, under the Add a song box: what was found, then the ways to use it. */
+.paste-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
 }
 .paste-note,
 .paste-found {
@@ -405,7 +398,8 @@ button {
   color: var(--text-h);
 }
 .paste-use,
-.paste-add {
+.paste-add,
+.paste-clear {
   flex: none;
   min-height: 48px;
   border-radius: var(--radius);
@@ -415,12 +409,6 @@ button {
   background: var(--accent);
   border-color: var(--accent);
   font-weight: 700;
-}
-/* Here the way back is the second choice, so it gives up the accent colour. */
-.sheet-body:has(.paste-box) .sheet-close {
-  color: var(--text-h);
-  background: transparent;
-  border-color: var(--border);
 }
 .setlist-note {
   color: var(--text);
@@ -641,7 +629,7 @@ button {
   font-weight: 700;
   text-decoration: none;
 }
-/* The key, capo and paste pop-ups: full screen, over the song. */
+/* The key and capo pop-ups: full screen, over the song. */
 dialog.sheet {
   box-sizing: border-box;
   width: 100%;

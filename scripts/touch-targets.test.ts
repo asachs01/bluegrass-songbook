@@ -53,7 +53,7 @@ describe("touch targets", () => {
     ".sheet-levels button",
     // Opened on purpose, not mid-song, and four of them must fit a 640 px screen.
     ".sheet-ways button",
-    ".paste-use,\n.paste-add",
+    ".paste-use,\n.paste-add,\n.paste-clear",
   ])("setlist control %j is at least 44 px high", (selector) => {
     expect(px(rule(selector), "min-height"), selector).toBeGreaterThanOrEqual(44);
   });

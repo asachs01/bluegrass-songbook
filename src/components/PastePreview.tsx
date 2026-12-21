@@ -1,14 +1,13 @@
 /**
- * "Paste this week's list": a box for the jam leader's post, what was found in
- * it, and the two ways to use it. Nothing leaves the phone.
+ * What was found in the jam leader's pasted post, and the two ways to use it.
+ * Shown under the Add a song box once a list is pasted. The post's message is
+ * not shown, only the songs read from it. Nothing leaves the phone.
  */
-import { useState } from "react";
 import { chartId } from "../lib/charts";
 import { chartKeyLabel } from "../lib/charts/inKey";
 import { readPastedList } from "../lib/charts/pastedList";
 import type { Chart } from "../lib/charts/types";
 import { pastedKey, type PastedSong, type Setlist } from "../lib/setlist";
-import { Sheet } from "./Sheet";
 
 export type PasteHow = "replace" | "add";
 
@@ -20,9 +19,6 @@ export function PastePreview({
   setlist: Setlist;
   onUse(songs: PastedSong[], how: PasteHow): void;
 }) {
-  if (text.trim() === "") {
-    return <p className="paste-note">Copy the leader&rsquo;s post in Discord, then long-press the box and paste.</p>;
-  }
   const { songs, missing } = readPastedList(text, charts);
   const rows = songs.map(({ chart, key }) => ({
     chart,
@@ -60,29 +56,5 @@ export function PastePreview({
         </>
       )}
     </>
-  );
-}
-
-export function PasteSheet({
-  charts, setlist, onUse, onClose,
-}: {
-  charts: readonly Chart[];
-  setlist: Setlist;
-  onUse(songs: PastedSong[], how: PasteHow): void;
-  onClose(): void;
-}) {
-  const [text, setText] = useState("");
-  return (
-    <Sheet title="This week’s list" close="Back to the setlist" onClose={onClose}>
-      <textarea
-        className="paste-box"
-        aria-label="Paste the post here"
-        placeholder="Paste the post here"
-        rows={2}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
-      <PastePreview text={text} charts={charts} setlist={setlist} onUse={onUse} />
-    </Sheet>
   );
 }
