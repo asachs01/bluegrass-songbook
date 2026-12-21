@@ -1,0 +1,4 @@
+# The inline theme script in index.html is allowed by a hash of its exact bytes
+# (see vercel.json). Keep its line endings the same on every machine, or a
+# Windows checkout changes the hash and the test fails with nothing edited.
+index.html text eol=lf
