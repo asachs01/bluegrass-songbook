@@ -11,7 +11,7 @@ risk is understood and left as it is).
 | Risk | Likelihood | Impact | Mitigation | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
 | Copyright exposure in charts | Low | High | The chart format rejects lyrics and melody, [CONTRIBUTING.md](../CONTRIBUTING.md) says chords only, and the maintainer reviews every chart | Maintainer | Mitigated |
-| Takeover of the GitHub or Vercel account | Low | High | Secret scanning and push protection are on. To do: the maintainer confirms two-factor sign-in on GitHub, Vercel and the domain registrar, then marks this Mitigated | Maintainer | Open |
+| Takeover of the GitHub or Vercel account | Low | High | Secret scanning and push protection are on, and the maintainer has confirmed two-factor sign-in on Vercel. To do: confirm it on GitHub and the domain registrar, then mark this Mitigated | Maintainer | Open |
 | Compromised dependency or Action | Medium | High | Actions are pinned to exact commits, Dependabot checks weekly with a 7-day cooldown on new releases, and the page's security policy blocks outbound requests | Maintainer | Mitigated |
 | One-person dependency | High | Medium | How the project is run lives in the repository and the templates would serve others (see [how we work](how-we-work.md)) | Maintainer | Accepted |
 | Host lock-in | Low | Low | The build is a static folder that runs on any host; the steps to move are in [suppliers](suppliers.md) | Maintainer | Accepted |
