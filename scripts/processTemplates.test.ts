@@ -99,10 +99,13 @@ describe("issue forms", () => {
     expect(formItems(read(formPath("song-request"))).find((item) => item.id === "title")?.required).toBe(true);
   });
 
-  it("switches blank issues off and links the private vulnerability form", () => {
+  // GitHub adds its own "Report a vulnerability" entry to the chooser while private reporting is
+  // on, so a contact link of ours would list it twice. SECURITY.md still names the form.
+  it("switches blank issues off and leaves the vulnerability entry to GitHub", () => {
     const config = read(".github/ISSUE_TEMPLATE/config.yml");
     expect(config).toContain("blank_issues_enabled: false");
-    expect(config).toContain("/security/advisories/new");
+    expect(config).not.toContain("contact_links");
+    expect(read("SECURITY.md")).toContain("/security/advisories/new");
   });
 });
 
@@ -147,6 +150,8 @@ describe("release checklist and release notes", () => {
     expect(checklist).toMatch(/phone/i);
     expect(checklist).toMatch(/close the issues/i);
     expect(checklist).toContain("docs/releases/");
+    // A reader on the GitHub Release must be able to reach the record.
+    expect(checklist).toMatch(/linked from the GitHub Release/i);
   });
 
   it("groups the generated release notes by labels that exist", () => {

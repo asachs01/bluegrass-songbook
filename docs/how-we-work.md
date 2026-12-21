@@ -60,7 +60,7 @@ generated notes), the deploy, checking the live headers and page, the phone chec
 the delivered issues, and writing `docs/releases/<tag>.md`.
 
 After each release, by hand from `gh` and git: a snapshot (lead time of the pull request,
-releases to date, CI pass rate, open risks) and a five-line retro (shipped, went well, did
+merge to live, releases to date, CI pass rate, open risks) and a five-line retro (shipped, went well, did
 not, change, measure). A script is worth writing at the third release, not before.
 
 ## Labels

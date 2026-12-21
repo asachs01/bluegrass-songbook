@@ -58,7 +58,8 @@ describe("links and personal details in public files", () => {
 
   it("names nobody with an @mention", () => {
     const found: string[] = [];
-    for (const file of allDocs()) {
+    // @names matter where GitHub renders Markdown (a .json or .js file is not text anyone is notified from).
+    for (const file of allDocs().filter((f) => /\.(md|yml)$/.test(f))) {
       for (const name of mentions(read(file))) found.push(`${file}: ${name}`);
     }
     expect(found, `@mentions found:\n${found.join("\n")}`).toEqual([]);
@@ -201,7 +202,7 @@ describe("release records", () => {
     const text = read(path);
     const snapshot = section(text, "Snapshot");
     const retro = section(text, "Retro");
-    for (const label of ["Lead time:", "Releases to date:", "CI pass rate:", "Open risks:"]) {
+    for (const label of ["Lead time:", "Merge to live:", "Releases to date:", "CI pass rate:", "Open risks:"]) {
       expect(snapshot, `the snapshot lacks "${label}"`).toMatch(new RegExp(`^${label} \\S`, "m"));
     }
     for (const label of ["Shipped:", "Went well:", "Did not:", "Change:", "Measure:"]) {

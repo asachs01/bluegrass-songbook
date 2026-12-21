@@ -47,7 +47,7 @@ One file per song in `content/charts/`, in numerals, so it works in every key:
 - Numerals are written as in the key's own scale (`I`, `bVII`, `iv`, with a `7` for a
   dominant seventh). `mode` is `major`, `dorian`, `aeolian` or `mixolydian`.
 - **No lyrics and no melody.** The format rejects any field it does not know, so
-  words cannot be written into a chart.
+  lyrics and melody have no field to go in.
 - A title must be in `content/titles.txt`.
 
 After editing a chart, run `npm run validate:charts`. It checks every file, prints

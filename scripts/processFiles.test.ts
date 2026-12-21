@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import {
   allDocs,
@@ -118,6 +120,12 @@ describe("process file helpers", () => {
     expect(docs).toContain(".github/labels.json");
     expect(docs).toContain(".github/dependabot.yml");
     expect(docs).toContain(".github/workflows/ci.yml");
+    // Every Markdown file at the top of the repository, not a fixed few: a later CODE_OF_CONDUCT.md is covered unlisted.
+    const top = readdirSync(fileURLToPath(new URL("../", import.meta.url))).filter((name) => name.endsWith(".md"));
+    expect(top.length).toBeGreaterThanOrEqual(3);
+    for (const name of top) expect(docs, name).toContain(name);
+    expect(docs).toContain("package.json");
+    expect(docs).toContain("index.html");
     expect(new Set(docs).size).toBe(docs.length);
     expect(docs.every(exists)).toBe(true);
   });
@@ -126,5 +134,7 @@ describe("process file helpers", () => {
     expect(mentions("ask @alice, (@bob) and \"@carol\"\n@dave")).toEqual(["@alice", "@bob", "@carol", "@dave"]);
     expect(mentions("mail a@b.co, uses actions/checkout@3d3c42e, path node_modules/@types/node")).toEqual([]);
     expect(mentions("code `@x` and\n```\n@y\n```")).toEqual([]);
+    // Emphasis with underscores still notifies the person it names.
+    expect(mentions("thanks _@alice_ and *@bob*")).toEqual(["@alice", "@bob"]);
   });
 });

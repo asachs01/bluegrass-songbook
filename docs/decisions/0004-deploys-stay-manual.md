@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date recorded: 2026-12-20
-Carried by: [PR #1](https://github.com/pmconnolly80/bluegrass-songbook/pull/1), the first change released this way (the setting itself is the Vercel project's)
+Carried by: [commit `1d72eea`](https://github.com/pmconnolly80/bluegrass-songbook/commit/1d72eea), deployed by hand the same day, and [PR #1](https://github.com/pmconnolly80/bluegrass-songbook/pull/1), the first change released through this flow (the setting itself is the Vercel project's)
 
 ## Context
 

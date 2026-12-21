@@ -17,8 +17,8 @@ a player meets:
   ([#7](https://github.com/pmconnolly80/bluegrass-songbook/issues/7)).
 - The browser bar staying dark when the page is in light mode
   ([#8](https://github.com/pmconnolly80/bluegrass-songbook/issues/8)).
-- The key picked in the Songbook not being kept when the song opens
-  ([#9](https://github.com/pmconnolly80/bluegrass-songbook/issues/9)).
+- The key a player picks on a song opened from the Songbook being lost when they move
+  to the next song ([#9](https://github.com/pmconnolly80/bluegrass-songbook/issues/9)).
 
 ## Next
 

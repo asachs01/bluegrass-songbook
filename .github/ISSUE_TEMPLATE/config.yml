@@ -1,5 +1,1 @@
 blank_issues_enabled: false
-contact_links:
-  - name: Report a security vulnerability
-    url: https://github.com/pmconnolly80/bluegrass-songbook/security/advisories/new
-    about: Private report; see SECURITY.md.

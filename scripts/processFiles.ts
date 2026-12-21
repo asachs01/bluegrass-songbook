@@ -87,6 +87,13 @@ const filesUnder = (repoDir: string, exts: readonly string[]): string[] => {
 /** The text formats this repository keeps under docs/ and .github/. */
 const textExtensions = [".md", ".txt", ".yml", ".yaml", ".json", ".js"] as const;
 
+/** Every Markdown file at the top of the repository, so a later CODE_OF_CONDUCT.md is covered without being listed. */
+const rootMarkdown = (): string[] =>
+  readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+    .map((entry) => entry.name)
+    .sort();
+
 /** The documents a visitor reads: not the working papers under docs/superpowers or docs/probes. */
 export const publicDocs = (): string[] =>
   [
@@ -101,11 +108,21 @@ export const publicDocs = (): string[] =>
  * Every public text file the personal-detail scan covers: the visitor-facing docs
  * plus every text file under docs/ and .github/ at any depth. The working papers
  * (docs/superpowers, docs/probes) hold the most context, so they are scanned too,
- * and so are the workflow and dependency files: nothing in them looks like an
- * address or an @name, and a file added later is covered without anyone remembering to list it.
+ * and so are the workflow and dependency files, every other top-level Markdown file,
+ * package.json and index.html: nothing in them looks like an address, and a file added
+ * later is covered without anyone remembering to list it.
  */
 export const allDocs = (): string[] =>
-  [...new Set([...publicDocs(), ...filesUnder("docs", textExtensions), ...filesUnder(".github", textExtensions)])]
+  [
+    ...new Set([
+      ...publicDocs(),
+      ...rootMarkdown(),
+      "package.json",
+      "index.html",
+      ...filesUnder("docs", textExtensions),
+      ...filesUnder(".github", textExtensions),
+    ]),
+  ]
     .filter(exists)
     .sort();
 
@@ -113,6 +130,7 @@ export const allDocs = (): string[] =>
  * The @names in Markdown outside code, which is where GitHub would notify their owner.
  * An @ counts after a space, a line start or punctuation such as ( " or a comma, but not
  * inside an address (a@b.co), after an action's name (checkout@sha) or in a path (/@types).
+ * Underscores count as spaces, because `_@name_` is italic text and still notifies.
  */
 export const mentions = (markdown: string): string[] =>
-  [...withoutCode(markdown).matchAll(/(?:^|[^\w@/.+-])(@[A-Za-z0-9][A-Za-z0-9-]*)/g)].map((m) => m[1] ?? "");
+  [...withoutCode(markdown).replace(/_/g, " ").matchAll(/(?:^|[^\w@/.+-])(@[A-Za-z0-9][A-Za-z0-9-]*)/g)].map((m) => m[1] ?? "");

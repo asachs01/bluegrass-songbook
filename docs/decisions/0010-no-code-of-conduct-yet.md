@@ -16,7 +16,8 @@ detail out of its public files, so there is no address to name.
 
 Do not add a code of conduct in this work. Outside input is welcome, but there is
 nobody to apply one to yet, and a promise with no way of keeping it is the wrong start.
-[CONTRIBUTING.md](../../CONTRIBUTING.md) asks for plain courtesy and says nothing more.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) sets out what a contribution must follow and says
+nothing about conduct.
 
 ## Consequences
 
