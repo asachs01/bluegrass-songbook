@@ -66,7 +66,9 @@ data under its own privacy policy. To report a vulnerability, see
 
 ## Contributions
 
-Not open yet.
+Issues and song requests are welcome, and so are pull requests, though none are
+solicited. Start with [CONTRIBUTING.md](CONTRIBUTING.md); how the project is run
+is in [docs/how-we-work.md](docs/how-we-work.md).
 
 ## Licence
 

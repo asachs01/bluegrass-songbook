@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { filesIn, formItems, formLabels, read } from "./processFiles.ts";
+import { exists, filesIn, formItems, formLabels, read, relativeLinks } from "./processFiles.ts";
 
 // How work flows through this project is enforced here, not only described:
 // the issue forms must keep their required fields, and every label they or the
@@ -164,5 +164,54 @@ describe("pull-request template", () => {
   it("says whether AI helped and who reviewed", () => {
     expect(template).toContain("AI-assisted");
     expect(template).toContain("Reviewed by");
+  });
+});
+
+describe("how we work, contributing and the README", () => {
+  const howWeWork = read("docs/how-we-work.md");
+  const contributing = read("CONTRIBUTING.md");
+  const readme = read("README.md");
+  const lines = (text: string): number => text.split("\n").length;
+
+  it("names the six columns, in order, once spelled out", () => {
+    expect(howWeWork).toContain("Backlog → Ready → In progress → In review → Merged → Released");
+  });
+
+  it("defines Ready and Done and the Closes and Refs rule", () => {
+    for (const phrase of ["Definition of Ready", "Definition of Done", "Closes", "Refs"]) {
+      expect(howWeWork, `how-we-work.md lacks "${phrase}"`).toContain(phrase);
+    }
+  });
+
+  it("says docs, process and CI changes are not releases", () => {
+    expect(howWeWork).toMatch(/not releases/i);
+    expect(howWeWork).toContain("CI-only");
+  });
+
+  it("explains every label in labels.json", () => {
+    for (const name of labelNames) expect(howWeWork, `how-we-work.md does not explain ${name}`).toContain(`\`${name}\``);
+  });
+
+  it("states the outside-input rules", () => {
+    expect(contributing).toMatch(/chords only/i);
+    expect(contributing).toMatch(/licence/i);
+    expect(relativeLinks(contributing)).toEqual(expect.arrayContaining(["SECURITY.md", "docs/how-we-work.md"]));
+  });
+
+  it("links the README to the contributing rules and no longer says contributions are closed", () => {
+    expect(readme).not.toContain("Not open yet");
+    expect(relativeLinks(readme)).toEqual(expect.arrayContaining(["CONTRIBUTING.md", "docs/how-we-work.md"]));
+  });
+
+  it("keeps every relative link in these pages pointing at something", () => {
+    for (const [page, text] of [["docs/how-we-work.md", howWeWork], ["CONTRIBUTING.md", contributing], ["README.md", readme]] as const) {
+      const base = page.includes("/") ? page.slice(0, page.lastIndexOf("/") + 1) : "";
+      for (const target of relativeLinks(text)) expect(exists(base + target), `${page} links to ${target}, which does not exist`).toBe(true);
+    }
+  });
+
+  it("keeps each of the new pages under a page", () => {
+    expect(lines(howWeWork)).toBeLessThanOrEqual(90);
+    expect(lines(contributing)).toBeLessThanOrEqual(90);
   });
 });
