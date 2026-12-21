@@ -9,7 +9,13 @@ import { allDocs, exists, filesIn, mentions, publicDocs, read, relativeLinks } f
 // list cannot make a guard pass for the wrong reason.
 
 // Later tasks add their pages to this list.
-const requiredDocs = ["docs/charter.md", "docs/risks.md", "docs/suppliers.md"];
+const requiredDocs = [
+  "docs/charter.md",
+  "docs/risks.md",
+  "docs/suppliers.md",
+  "docs/roadmap.md",
+  "docs/case-study.md",
+];
 
 const lineCount = (text: string): number => text.replace(/\n$/, "").split("\n").length;
 
@@ -159,5 +165,25 @@ describe("suppliers", () => {
     expect(costLines.length).toBe(3);
     for (const line of costLines) expect(line, "a cost line must hold no figure").not.toMatch(/[$£€\d]/);
     expect(section(read("docs/charter.md"), "Running costs")).not.toMatch(/[$£€\d]/);
+  });
+});
+
+describe("roadmap, notes and case study", () => {
+  it("has Now, Next and Later in order, and promises no dates", () => {
+    const text = read("docs/roadmap.md");
+    const at = ["## Now", "## Next", "## Later"].map((h) => text.indexOf(`\n${h}\n`));
+    expect(at.every((p) => p >= 0), `a roadmap heading is missing: ${at.join(",")}`).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(text, "a roadmap of outcomes carries no dates").not.toMatch(/\d{4}-\d{2}-\d{2}/);
+  });
+
+  it("keeps dated working notes, each named YYYY-MM-DD-slug.md", () => {
+    const notes = filesIn("docs/notes", ".md");
+    expect(notes.length).toBeGreaterThanOrEqual(1);
+    for (const note of notes) expect(note, "a note is named for its date").toMatch(/\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/);
+  });
+
+  it("says the case study is still to be written", () => {
+    expect(read("docs/case-study.md")).toContain("to be written after the first release");
   });
 });
