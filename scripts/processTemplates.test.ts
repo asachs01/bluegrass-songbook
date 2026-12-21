@@ -68,6 +68,26 @@ describe("issue forms", () => {
     expect(formLabels(read(formPath(name)))).toContain(label);
   });
 
+  // The check is a question, not a pledge: someone whose idea would change a
+  // guardrail needs a way to say so instead of ticking a false box or leaving.
+  it.each([
+    ["idea", "dropdown"],
+    ["bug", "dropdown"],
+    ["song-request", "checkboxes"],
+  ])("%s asks the guardrail check as a required %s", (name, type) => {
+    const item = formItems(read(formPath(name))).find((entry) => entry.id === "guardrail");
+    expect(item?.type, `${name}: guardrail must be a ${type}`).toBe(type);
+    expect(item?.required, `${name}: guardrail must be required`).toBe(true);
+  });
+
+  it("lets an idea or bug reporter answer yes or not sure", () => {
+    for (const name of ["idea", "bug"]) expect(read(formPath(name)), name).toMatch(/let's talk first/i);
+  });
+
+  it("asks a song requester only for what they control", () => {
+    expect(read(formPath("song-request"))).toContain("I am asking for chords only");
+  });
+
   it("asks a bug reporter for the steps and the device", () => {
     const items = formItems(read(formPath("bug")));
     for (const id of ["steps", "device"]) {
@@ -109,8 +129,15 @@ const listedLabels = (yaml: string): string[] => {
 describe("release checklist and release notes", () => {
   const checklist = read(formPath("release"));
 
-  it("is a form whose checklist steps are all required", () => {
-    expect(formItems(checklist).find((item) => item.id === "checklist")?.required).toBe(true);
+  // GitHub will not submit a form until every required checkbox is ticked, so a
+  // checklist of required boxes could not be opened before the release and worked
+  // down. It is a task list in a text box instead, opened unticked.
+  it("opens as an unticked task list, with the tag required", () => {
+    const items = formItems(checklist);
+    expect(items.find((item) => item.id === "tag")?.required, "release: tag must exist and be required").toBe(true);
+    const list = items.find((item) => item.id === "checklist");
+    expect(list?.type, "release: checklist must be a textarea holding a task list").toBe("textarea");
+    expect(checklist.split("\n").filter((line) => line.trim().startsWith("- [ ]")).length).toBeGreaterThanOrEqual(7);
     expect(formLabels(checklist)).toEqual(["release"]);
   });
 
@@ -127,10 +154,19 @@ describe("release checklist and release notes", () => {
     expect(notes).toContain("changelog:");
     expect(notes).toContain("categories:");
     const used = listedLabels(notes);
-    for (const label of used) expect(labelNames, `release.yml uses a label that does not exist: ${label}`).toContain(label);
+    for (const label of used.filter((label) => label !== "*")) {
+      expect(labelNames, `release.yml uses a label that does not exist: ${label}`).toContain(label);
+    }
     for (const label of ["bug", "enhancement", "song-request", "documentation", "process", "dependencies"]) {
       expect(used, `release notes would not group ${label}`).toContain(label);
     }
+  });
+
+  // A pull request does not inherit its issue's labels, and an unlabelled one
+  // (the security release's was) must still appear in the notes.
+  it("has a catch-all category, and the pull-request template asks for a label", () => {
+    expect(listedLabels(read(".github/release.yml"))).toContain("*");
+    expect(read(".github/PULL_REQUEST_TEMPLATE.md")).toMatch(/label this pull request/i);
   });
 });
 
@@ -148,6 +184,12 @@ describe("pull-request template", () => {
     expect(template).toMatch(/Closes #/);
     expect(template).toMatch(/Refs #/);
     expect(template).toMatch(/release closes/i);
+  });
+
+  // GitHub's own rule moves the merged pull request's card, not the card of the
+  // issue it references, so the template must not promise more than "left open".
+  it("says a Refs merge leaves the issue open until the release", () => {
+    expect(template).toMatch(/leaves the issue open/i);
   });
 
   it("carries the Definition of Done as unticked boxes", () => {
@@ -190,6 +232,17 @@ describe("how we work, contributing and the README", () => {
 
   it("explains every label in labels.json", () => {
     for (const name of labelNames) expect(howWeWork, `how-we-work.md does not explain ${name}`).toContain(`\`${name}\``);
+  });
+
+  it("says the issue stays open after a Refs merge", () => {
+    expect(howWeWork).toMatch(/stays open/i);
+  });
+
+  // The page asks the browser to block the usual ways of sending data out; it
+  // cannot stop a link being followed, so the claim is no wider than that.
+  it("does not claim the page blocks every network call", () => {
+    expect(contributing).toMatch(/usual ways/i);
+    expect(contributing).not.toMatch(/block them/i);
   });
 
   it("states the outside-input rules", () => {

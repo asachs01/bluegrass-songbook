@@ -24,10 +24,13 @@ body:
         - [ ] ...
     validations:
       required: true
-  - type: checkboxes
+  - type: dropdown
     id: guardrail
     attributes:
       label: Guardrail check
+      description: Would this add lyrics or melody, a network call or an account?
       options:
-        - label: This adds no lyrics or melody, no network call and no account.
-          required: true
+        - "No: it adds none of these"
+        - "Yes, or I am not sure: let's talk first"
+    validations:
+      required: true

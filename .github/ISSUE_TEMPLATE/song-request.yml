@@ -42,5 +42,5 @@ body:
     attributes:
       label: Guardrail check
       options:
-        - label: No lyrics or melody, and the chords are an original arrangement.
+        - label: I am asking for chords only, with no lyrics and no melody.
           required: true

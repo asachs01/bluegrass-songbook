@@ -36,10 +36,13 @@ body:
       description: How will we know it is fixed?
     validations:
       required: true
-  - type: checkboxes
+  - type: dropdown
     id: guardrail
     attributes:
       label: Guardrail check
+      description: Would fixing this mean adding lyrics or melody, a network call or an account?
       options:
-        - label: The fix needs no lyrics or melody, no network call and no account.
-          required: true
+        - "No, or I do not know of any"
+        - "Yes, or I am not sure: let's talk first"
+    validations:
+      required: true

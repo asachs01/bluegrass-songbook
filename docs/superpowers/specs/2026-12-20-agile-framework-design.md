@@ -112,9 +112,8 @@ Anti-goals (would make this a failure even if every file exists):
 - **Free tier.** GitHub (public repo, Issues, Projects) and Vercel as they are.
   No paid tools, no new third-party services.
 - **Licence.** PolyForm Noncommercial 1.0.0; templates and docs fall under it.
-- **GitHub CLI scope and the board.** The owner's `gh` token has `gist`,
-  `read:org` and `repo` only. Creating a Projects (v2) board from the command
-  line needs the `project` scope (`gh auth refresh -s project`, an interactive
+- **GitHub CLI scope and the board.** Creating a Projects (v2) board from the
+  command line needs the `project` scope, which the owner's `gh` login lacks (`gh auth refresh -s project`, an interactive
   browser step only the owner can do). The board's built-in workflows (the rules
   that move cards) are, to the author's knowledge, set only in the web interface
   whichever way the board was created; the builder verifies this first. So board
@@ -184,11 +183,14 @@ Board columns, in order:
 - **How a card reaches Released, with no secret and no new Action.** A pull
   request says `Closes #n` when nothing needs deploying, so the merge closes the
   issue and the board's built-in "item closed" rule moves the card to *Released*.
-  It says `Refs #n` when the live site will change: the merge only moves the card
-  to *Merged* (built-in "pull request merged" rule) and the issue stays open until
-  the release checklist closes it. The pull-request template carries this
-  instruction. This keeps "merged" and "live" visibly different. *(Author's
-  call, replacing an earlier assumption that automation alone would do it.)*
+  It says `Refs #n` when the live site will change: the merge leaves the issue open,
+  in *Merged*, until the release checklist closes it. The pull-request template
+  carries this instruction. This keeps "merged" and "live" visibly different.
+  GitHub's built-in "pull request merged" rule sets the status of the merged pull
+  request's own card, not of the issue it references, so whether the issue's card
+  moves by rule or by the maintainer's hand is settled when the board is set up
+  and verified then. *(Author's call, replacing an earlier assumption that
+  automation alone would do it; corrected after the phase 1 review.)*
 - **Nothing needs a meeting.** The board is the standup.
 - **Per release:** a one-page snapshot (lead time, releases to date, CI pass
   rate, open risks) and a five-line retrospective, in `docs/releases/`.

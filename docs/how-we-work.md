@@ -43,8 +43,10 @@ updated where affected. The pull request also says whether AI helped and who rev
 
 - `Closes #n`: nothing needs deploying (documentation, process or CI only). Merging closes
   the issue and its card moves to Released.
-- `Refs #n`: the live site will change. Merging moves the card to Merged, and the release
-  closes the issue.
+- `Refs #n`: the live site will change. Merging leaves the issue open, in Merged, until the
+  release closes it. The board moves the pull request's own card on merge; if it does not
+  also move the issue's card, the maintainer does, at the same time. The issue stays open
+  until the release, so Merged always means "in `main`, not live".
 
 ## Releases
 

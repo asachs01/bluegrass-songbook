@@ -37,6 +37,16 @@ Failure modes the spec implies; each is pinned by a test in the task named.
 4. A CRLF checkout changes what a regex sees. Expected: no difference (Task 1, `normalise`).
 5. A form field is made optional or renamed, or a label is used that does not exist. Expected: CI fails (Task 1).
 
+## Amendments after the phase 1 review (2026-12-20)
+
+Tasks 1–4 were built, then reviewed by a fresh reviewer; these changes were made and are now the plan:
+- The guardrail check is a required **dropdown** on the idea and bug forms ("No…" / "Yes, or I am not sure: let's talk first"), not a checkbox that could only say no; the song-request form keeps a checkbox worded as something the requester controls. (Task 1)
+- The release checklist is a **textarea holding seven `- [ ]` lines**, not required checkboxes, because GitHub refuses to submit a form with an unticked required box; `tag` is required. (Task 3)
+- `.github/release.yml` gains a catch-all `"*"` category ("Other changes"), and the pull-request template asks for a label. (Task 3)
+- The `Refs #n` wording says the merge **leaves the issue open, in Merged**, and no longer promises an automatic card move; Task 14 verifies what the board's rules do. (Tasks 2, 4, 14)
+- Labels are created right after pull request 1 merges (Task 5 Step 5), not only in Task 14.
+- The email and `@name` scan in Task 6 covers all public Markdown, including `docs/superpowers/` and `docs/probes/`.
+
 ## File Structure
 
 | Path | Responsibility |
@@ -153,6 +163,7 @@ Failure modes the spec implies; each is pinned by a test in the task named.
 - [ ] **Step 2: Hand to the owner for the word-scan** over tracked files, `git log main..HEAD --format=%B` and the drafted body, **and for a re-read of `CONTRIBUTING.md` and the README line** (the owner was unsure about the outside-input stance, so it stands provisionally until they have read the wording). Stop until the owner says both are fine.
 - [ ] **Step 3: With the owner's go-ahead:** `git push -u origin docs/agile-framework`, `gh pr create`, wait for `check` green (`gh pr checks --watch`).
 - [ ] **Step 4: With the owner's go-ahead:** `gh pr merge --merge --delete-branch`; then `git checkout main && git pull`. Confirm the live site is untouched (the merge deploys nothing).
+- [ ] **Step 5: With the owner's go-ahead, right after the merge:** create the labels (Task 14 Step 2's command), because GitHub silently drops a form label that does not exist and song requests filed before then would arrive unlabelled. Also ask the owner what to do with the labels already on the repository that `labels.json` omits (`accessibility`, `javascript`, and GitHub's defaults including `good first issue` and `help wanted`, which invite contributors): adopt, keep or delete each.
 
 ---
 
@@ -169,7 +180,7 @@ Failure modes the spec implies; each is pinned by a test in the task named.
 - [ ] **Step 1: Write `scripts/projectDocs.test.ts` (failing):**
   - `const requiredDocs = ["docs/charter.md"]`; `it.each(requiredDocs)("%s exists and is under a page")` (≤ 90 lines).
   - `it("resolves every relative link in the public docs")`: for each of `publicDocs()`, every `relativeLinks` target exists relative to that file's folder; failure names file and target. Also asserts `publicDocs()` has at least 5 entries (guards against an empty list).
-  - `it("holds no email address in any public file")`: over `publicDocs()` plus the files this plan adds under `.github/` (`ISSUE_TEMPLATE/*`, `PULL_REQUEST_TEMPLATE.md`, `release.yml`), no match of `/[\w.+-]+@[\w-]+\.[\w.]+/`. (Not the workflow files: `actions/checkout@<sha>` is not an address and is not ours to police.)
+  - `it("holds no email address in any public file")`: over **every public Markdown file**, not only `publicDocs()`: add `allDocs(): string[]` to `scripts/processFiles.ts` (with a test) returning `publicDocs()` plus every `.md` under `docs/` at any depth, so `docs/superpowers/` and `docs/probes/` are scanned too (they are public and hold the most context), plus the files this plan adds under `.github/` (`ISSUE_TEMPLATE/*`, `PULL_REQUEST_TEMPLATE.md`, `release.yml`). No match of `/[\w.+-]+@[\w-]+\.[\w.]+/` except the one allowed address `noreply@anthropic.com` (the commit trailer). (Not the workflow files: `actions/checkout@<sha>` is not an address and is not ours to police.) The link check stays on `publicDocs()`.
   - `it("names nobody with an @mention")`: over the same files after `withoutCode`, no match of `/(^|\s)@[A-Za-z0-9_-]+/`.
   - `describe("charter")`: headings `## Why`, `## Goals`, `## Guardrails`, `## Success measures`, `## Roles`, `## Running costs` appear in that order; contains `jam leader` and `AI`.
 - [ ] **Step 2: Run `npx vitest run scripts/projectDocs.test.ts`.** Expect FAIL (charter missing).
@@ -304,7 +315,7 @@ Failure modes the spec implies; each is pinned by a test in the task named.
 
 No code; verify each step by reading the result back.
 
-- [ ] **Step 1: Verify the web-only claim first.** Read GitHub's current Projects documentation (built-in workflows) and report whether workflows can be set through the API. If they can, say so and change Step 4 accordingly.
+- [ ] **Step 1: Verify the web-only claim first.** Read GitHub's current Projects documentation (built-in workflows) and report whether workflows can be set through the API. If they can, say so and change Step 4 accordingly. Also verify **what each rule acts on**: GitHub's "pull request merged" rule sets the status of the merged pull request's own card, not of the issue it references, and the docs are silent on whether "item closed" fires for a merged pull request. If issue cards do not move on merge, the board holds issues only (do not auto-add pull requests, which would give every change two cards), the maintainer moves the issue's card to Merged at merge, and "item closed" is filtered to issues; `docs/how-we-work.md` already says the maintainer does it if the board does not.
 - [ ] **Step 2: Labels (owner go-ahead).** For each object in `.github/labels.json`: `gh label create "<name>" --color <color> --description "<description>" --force`. Check with `gh label list`.
 - [ ] **Step 3: Board.** Owner runs `gh auth refresh -s project` in their own terminal. Then (go-ahead) `gh project create --owner pmconnolly80 --title "Bluegrass Songbook"`, make it public (`gh project edit <number> --owner pmconnolly80 --visibility PUBLIC`), link it to the repo (`gh project link <number> --owner pmconnolly80 --repo pmconnolly80/bluegrass-songbook`). Replace the Status options with the six columns, in order (web interface if the CLI cannot).
 - [ ] **Step 4: Automations (web, guided click by click).** Item added → `Backlog`; pull request merged → `Merged`; item closed → `Released`; item reopened → `Backlog`; auto-add new issues and pull requests from this repository. Note any free-plan limit hit and what was done instead.
@@ -315,7 +326,7 @@ No code; verify each step by reading the result back.
 
 - [ ] **Step 1:** Re-read Task 10's evidence; if the live deployment is not confirmed to come from `a394469`, stop and tell the owner instead.
 - [ ] **Step 2:** With go-ahead: `git tag -a 2026.12.20 a394469 -m "Security hardening (reconstructed baseline)"` and `git push origin 2026.12.20`.
-- [ ] **Step 3:** With go-ahead: `gh release create 2026.12.20 --verify-tag --generate-notes --title "2026.12.20 (reconstructed baseline)"`. Check the notes list PR #1 under a category, and the release is visible logged out.
+- [ ] **Step 3:** With go-ahead: `gh release create 2026.12.20 --verify-tag --generate-notes --title "2026.12.20 (reconstructed baseline)"`. Check the notes list PR #1 (it is unlabelled, so under "Other changes" is correct), and the release is visible logged out.
 
 ### Task 16: Pull request 3, link the board, issues and release
 

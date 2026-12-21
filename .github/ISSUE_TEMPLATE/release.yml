@@ -1,5 +1,5 @@
 name: Release checklist
-description: Work through this when the live site is about to change. Open one per release.
+description: Open this when the live site is about to change, then tick the steps off as you go.
 labels: ["release"]
 body:
   - type: markdown
@@ -14,22 +14,18 @@ body:
       description: For example 2026.12.21
     validations:
       required: true
-  - type: checkboxes
+  - type: textarea
     id: checklist
     attributes:
       label: Checklist
-      options:
-        - label: CI is green on main.
-          required: true
-        - label: The tag is on the merge commit, and the GitHub Release has generated notes.
-          required: true
-        - label: "`vercel deploy --prod --yes` was run from a clean checkout of main."
-          required: true
-        - label: "`curl -I` on the live address shows the Content-Security-Policy and the page loads."
-          required: true
-        - label: The phone check passed on the live site.
-          required: true
-        - label: Close the issues this release delivered; this moves their cards to Released.
-          required: true
-        - label: The release record is written in docs/releases/ (snapshot and five-line retro).
-          required: true
+      description: Tick each step in the issue once it is done.
+      value: |
+        - [ ] CI is green on main.
+        - [ ] The tag is on the merge commit, and the GitHub Release has generated notes.
+        - [ ] `vercel deploy --prod --yes` was run from a clean checkout of main.
+        - [ ] `curl -I` on the live address shows the Content-Security-Policy and the page loads.
+        - [ ] The phone check passed on the live site.
+        - [ ] Close the issues this release delivered; this moves their cards to Released.
+        - [ ] The release record is written in docs/releases/ (snapshot and five-line retro).
+    validations:
+      required: true
