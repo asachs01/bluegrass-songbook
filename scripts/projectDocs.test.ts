@@ -187,3 +187,28 @@ describe("roadmap, notes and case study", () => {
     expect(read("docs/case-study.md")).toContain("to be written after the first release");
   });
 });
+
+describe("release records", () => {
+  const records = filesIn("docs/releases", ".md");
+
+  it("holds at least one, named for its tag as YYYY.MM.DD.md or YYYY.MM.DD.n.md", () => {
+    expect(records.length).toBeGreaterThanOrEqual(1);
+    for (const record of records) expect(record).toMatch(/\/\d{4}\.\d{2}\.\d{2}(\.\d+)?\.md$/);
+  });
+
+  it.each(records)("%s has a snapshot and a retro, every line filled", (path) => {
+    const text = read(path);
+    const snapshot = section(text, "Snapshot");
+    const retro = section(text, "Retro");
+    for (const label of ["Lead time:", "Releases to date:", "CI pass rate:", "Open risks:"]) {
+      expect(snapshot, `the snapshot lacks "${label}"`).toMatch(new RegExp(`^${label} \\S`, "m"));
+    }
+    for (const label of ["Shipped:", "Went well:", "Did not:", "Change:", "Measure:"]) {
+      expect(retro, `the retro lacks "${label}"`).toMatch(new RegExp(`^${label} \\S`, "m"));
+    }
+  });
+
+  it("marks the baseline record as reconstructed, not recorded at the time", () => {
+    expect(read("docs/releases/2026.12.20.md")).toContain("reconstructed");
+  });
+});
