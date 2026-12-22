@@ -12,6 +12,17 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # Two packages cannot take a new major version yet, so Dependabot skips them
+    # instead of opening a pull request that cannot be merged. Minor and patch
+    # updates still arrive.
+    ignore:
+      # The Node types follow the Node version in .nvmrc (issue 5). Move both together.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint does not support TypeScript 7 yet (issue 43). Remove this
+      # entry in the pull request that moves to TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
