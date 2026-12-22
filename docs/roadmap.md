@@ -10,12 +10,6 @@ item below is an outcome that one or more issues deliver.
 
 ## Now
 
-**Getting this week's list into the app takes one step.** First priority:
-
-- Pasting the leader's post straight into the setlist's "Add a song" box, with no second
-  screen to open first
-  ([#35](https://github.com/pmconnolly80/bluegrass-songbook/issues/35)).
-
 **A player is never fooled by the screen on a phone at the jam.** Remove the rough edges
 a player meets:
 
