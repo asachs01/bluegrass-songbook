@@ -313,7 +313,9 @@ describe("links to the live work", () => {
   it("links each 'Now' roadmap item to its issue, and more of the roadmap besides", () => {
     const issues = links("docs/roadmap.md").filter((url) => url.startsWith(`${repo}/issues/`));
     expect(issues.length).toBeGreaterThanOrEqual(3);
-    expect(section(read("docs/roadmap.md"), "Now").match(new RegExp(`${repo}/issues/\\d+`, "g"))?.length ?? 0).toBeGreaterThanOrEqual(3);
+    // 'Now' shrinks as work ships, so this is a floor of "more than one", not a target.
+    // The test below is what makes every 'Now' bullet carry its own link.
+    expect(section(read("docs/roadmap.md"), "Now").match(new RegExp(`${repo}/issues/\\d+`, "g"))?.length ?? 0).toBeGreaterThanOrEqual(2);
   });
 
   // The test above only counts links; this one stops a new 'Now' item arriving without one.
