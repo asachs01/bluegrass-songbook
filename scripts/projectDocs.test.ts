@@ -60,7 +60,10 @@ describe("links and personal details in public files", () => {
     const found: string[] = [];
     // @names matter where GitHub renders Markdown (a .json or .js file is not text anyone is notified from).
     for (const file of allDocs().filter((f) => /\.(md|yml)$/.test(f))) {
-      for (const name of mentions(read(file))) found.push(`${file}: ${name}`);
+      // Dependabot's ignore list must quote npm package names such as "@types/node". They are
+      // names, not people, so only in that one file are quoted scoped names set aside.
+      const text = file === ".github/dependabot.yml" ? read(file).replace(/"@[\w-]+\/[\w.-]+"/g, '""') : read(file);
+      for (const name of mentions(text)) found.push(`${file}: ${name}`);
     }
     expect(found, `@mentions found:\n${found.join("\n")}`).toEqual([]);
   });
