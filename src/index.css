@@ -123,6 +123,13 @@ button {
   font-size: 0.9rem;
   cursor: pointer;
 }
+/* A control with nowhere to go (Prev on the first song, a row's up arrow at the
+   top) looks it. The only opacity the contrast gate allows, because WCAG exempts
+   a disabled control from the contrast minimum. */
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 /* The app shell: a header and a content column. */
 .shell-bar {
   position: sticky;

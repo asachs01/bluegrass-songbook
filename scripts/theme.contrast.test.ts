@@ -49,10 +49,18 @@ describe("the stylesheet cannot dim text out of the measured colors", () => {
     // label would blend it toward the background and drop it below AA while
     // every pair still passed, which is a failure this test cannot see in a
     // pair. So the hazard is made unwritable: the only opacity allowed is 0.45,
-    // for a disabled control (exempt from WCAG contrast). The stylesheet has no
-    // such rule today, so any opacity at all needs a deliberate change here.
+    // for a disabled control (exempt from WCAG contrast). The one rule that uses
+    // it is `button:disabled`, below; any other opacity needs a deliberate change here.
     const values = [...css.matchAll(/(?:^|[^-\w])opacity:\s*([\d.]+)/g)].map((m) => m[1]);
     expect(values.every((v) => v === "0.45")).toBe(true);
+  });
+
+  it("dims a disabled button, so Prev and Next at the ends of the list do not look live", () => {
+    // Without this a disabled <button> is painted by the bare `button` rule and looks
+    // the same as a working one, so a player taps it and nothing happens.
+    const body = /(?:^|\})\s*button:disabled\s*\{([^}]*)\}/m.exec(css)?.[1] ?? "";
+    expect(body).toMatch(/opacity:\s*0\.45/);
+    expect(body).toMatch(/cursor:\s*not-allowed/);
   });
 });
 
