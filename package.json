@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:charts": "tsx scripts/validate-charts.ts"
+    "validate:charts": "tsx scripts/validate-charts.ts",
+    "setlist": "tsx scripts/set-setlist.ts"
   },
   "dependencies": {
     "react": "^19.2.8",
