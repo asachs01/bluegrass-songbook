@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date recorded: 2026-12-23
-Carried by: the maintainer's decision of 2026-12-23, on a jam member's offer of about 275 charts
+Carried by: [pull request #59](https://github.com/pmconnolly80/bluegrass-songbook/pull/59), recording the maintainer's decision of 2026-12-23 on a jam member's offer of about 275 charts
 
 ## Context
 
