@@ -33,7 +33,7 @@ describe("touch targets", () => {
     ".shell-nav a",
     ".theme-toggle",
     ".shell-logo",
-    ".setlist-find input,\n.tune-search",
+    ".tune-search",
     // The songbook is used in the seconds before a song starts.
     ".songbook-letters button",
     ".songbook-title",

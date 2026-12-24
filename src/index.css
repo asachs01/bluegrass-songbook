@@ -223,7 +223,7 @@ button:disabled {
     animation: none !important;
   }
 }
-/* The Songbook's search box; it shares its look with the setlist's add box. */
+/* The Songbook's search box. */
 .tune-search {
   margin-top: 0.75rem;
 }
@@ -283,10 +283,6 @@ button:disabled {
   color: var(--text);
   font-size: 0.9rem;
 }
-.setlist-find {
-  margin-top: 0.75rem;
-}
-.setlist-find input,
 .tune-search {
   box-sizing: border-box;
   width: 100%;

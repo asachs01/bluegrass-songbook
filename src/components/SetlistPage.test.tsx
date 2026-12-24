@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FindResults, SetlistPage, SetlistRows } from "./SetlistPage";
+import { AllSongs, SetlistPage, SetlistRows } from "./SetlistPage";
 import { ANGELINE, MINOR_SONG } from "../lib/charts/fixtures";
 import type { Chart } from "../lib/charts/types";
 import type { Setlist } from "../lib/setlist";
@@ -50,11 +50,13 @@ describe("SetlistPage", () => {
     expect(out.toLowerCase()).not.toContain("paste");
   });
 
-  it("has one search box, for finding a song", () => {
-    const out = page(list("2026-12-27", ...TWO));
-    expect(out).toContain('aria-label="Find a song"');
-    expect(out).toContain('placeholder="Type a title"');
-    expect(out.match(/type="search"/g)).toHaveLength(1);
+  // Nothing is added to the list, so nothing needs typing: the songbook is one tap away.
+  it("has no search box", () => {
+    for (const out of [page(list("2026-12-27", ...TWO)), page(list(null))]) {
+      for (const gone of ['type="search"', "Find a song", "Type a title", "setlist-find"]) {
+        expect(out, gone).not.toContain(gone);
+      }
+    }
   });
 
   it("skips an entry whose chart is gone, without crashing", () => {
@@ -63,17 +65,16 @@ describe("SetlistPage", () => {
     expect(out.match(/class="setlist-row"/g)).toHaveLength(1);
   });
 
-  it("says there is no list yet, and still has the search box, when the list is empty", () => {
+  it("says there is no list yet, and points to the songs, when the list is empty", () => {
     const out = page(list(null));
-    expect(out).toContain("No list yet. Search or browse for a song.");
-    expect(out).toContain('aria-label="Find a song"');
+    expect(out).toContain("No list yet. Browse for a song.");
+    expect(out).toContain("Browse all songs");
     expect(out).not.toContain('class="setlist-row"');
   });
 
-  // A song called mid-jam: the box is where the eye lands, not below the list.
-  it("puts the search box above the songs, with no results until asked", () => {
+  // A song called that is not on the list: the whole songbook, but only when asked.
+  it("lists every song to open only when asked", () => {
     const out = page(list("2026-12-27", ...TWO));
-    expect(out.indexOf('type="search"')).toBeLessThan(out.indexOf('class="setlist-rows"'));
     expect(out).not.toContain("setlist-result-open");
     expect(out).toContain(
       '<button type="button" class="setlist-browse" aria-expanded="false">Browse all songs</button>',
@@ -102,29 +103,26 @@ describe("SetlistRows", () => {
   });
 });
 
-describe("FindResults", () => {
-  const html = (query: string, inList: string[] = [], charts: readonly Chart[] = CHARTS) =>
-    renderToStaticMarkup(<FindResults query={query} charts={charts} inList={new Set(inList)} onOpen={noop} />);
+describe("AllSongs", () => {
+  const html = (inList: string[] = [], charts: readonly Chart[] = CHARTS) =>
+    renderToStaticMarkup(<AllSongs charts={charts} inList={new Set(inList)} onOpen={noop} />);
 
-  it("offers each match to open, and no way to add it", () => {
-    const out = html("ill fly");
-    expect(out).toContain(`class="setlist-result-open">${escapeHtml("I'll Fly Away")}</button>`);
+  it("offers every song to open, and no way to add one", () => {
+    const out = html();
+    for (const title of ["Angeline the Baker", "Shady Grove", escapeHtml("I'll Fly Away")]) {
+      expect(out).toContain(`class="setlist-result-open">${title}</button>`);
+    }
     expect(out).not.toContain(">+</button>");
-    expect(out).not.toContain("Angeline");
   });
 
-  // Mid-jam the called song may already be there: "no match" would be wrong.
-  it("still finds a song already in the list, to open it, and says it is in the list", () => {
-    const out = html("angeline", ["chart:angeline-the-baker"]);
+  // Mid-jam the called song may already be on the list: say so, still open it.
+  it("marks a song already in the list", () => {
+    const out = html(["chart:angeline-the-baker"]);
     expect(out).toContain('class="setlist-result-open">Angeline the Baker</button>');
-    expect(out).toContain('<span class="setlist-inlist">In list</span>');
+    expect(out.match(/<span class="setlist-inlist">In list<\/span>/g)).toHaveLength(1);
   });
 
   it("says there are no songs yet when the catalogue is empty", () => {
-    expect(html("", [], [])).toContain("No songs are available yet");
-  });
-
-  it("says so when nothing matches", () => {
-    expect(html("zzz")).toContain("No songs match");
+    expect(html([], [])).toContain("No songs are available yet");
   });
 });

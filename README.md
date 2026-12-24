@@ -9,7 +9,7 @@ key you change on a song, light or dark) stay in your own browser.
 - **Songbook** (`#/songbook`): find a song by its first letter or any word of its title.
 - **Setlist** (`#/setlist`): the week's list, set by the maintainer after the jam
   leader posts it, in the leader's order and keys, with Prev and Next on each song.
-  The search box finds any other song.
+  Any other song is one tap away, in the Songbook.
 - **A song**: the chart as letters and as numbers (I, IV, V), the key, and a tappable
   capo card listing the ways to play that key, with the one you picked kept per key.
 

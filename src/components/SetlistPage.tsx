@@ -1,9 +1,9 @@
 /**
  * The setlist list screen. Used with a guitar in hand: the week's list is
- * already there, set by the maintainer, so a player has nothing to build. The
- * search box is on top for a song the circle calls that is not on it, and each
- * row is one big link. Plain anchors to hash routes, so the browser's back
- * button works.
+ * already there, set by the maintainer, so a player has nothing to build and
+ * nothing to type: each row is one big link, and the songbook is a tap away for
+ * a song the circle calls that is not on it. Plain anchors to hash routes, so
+ * the browser's back button works.
  */
 import { useState } from "react";
 import { chartId, findCharts } from "../lib/charts";
@@ -14,14 +14,13 @@ import { formatRoute } from "../lib/route";
 import type { Setlist, SetlistEntry } from "../lib/setlist";
 
 /**
- * The songs matching `query`, each a button that opens it. A song already in
- * the list is still found: mid-jam the song called may well be there. Opening a
- * song never adds it to the list.
+ * Every song, each a button that opens it. A song already in the list is marked
+ * but still opens: mid-jam the song called may well be there. Opening a song
+ * never adds it to the list.
  */
-export function FindResults({
-  query, charts, inList, onOpen,
+export function AllSongs({
+  charts, inList, onOpen,
 }: {
-  query: string;
   charts: readonly Chart[];
   inList: ReadonlySet<string>;
   onOpen(id: string): void;
@@ -29,13 +28,9 @@ export function FindResults({
   if (charts.length === 0) {
     return <p className="setlist-note">No songs are available yet.</p>;
   }
-  const matches = findCharts(query, charts);
-  if (matches.length === 0) {
-    return <p className="setlist-note">No songs match.</p>;
-  }
   return (
     <ul className="setlist-results">
-      {matches.map((c) => {
+      {findCharts("", charts).map((c) => {
         const id = chartId(c.slug);
         return (
           <li key={c.slug}>
@@ -72,7 +67,6 @@ export function SetlistPage({
   charts: readonly Chart[];
   onOpen(id: string): void;
 }) {
-  const [query, setQuery] = useState("");
   const [browsing, setBrowsing] = useState(false);
   const byId = new Map(charts.map((c) => [chartId(c.slug), c]));
   // An entry whose chart has left the manifest is skipped, not an error: the
@@ -81,15 +75,6 @@ export function SetlistPage({
     const chart = byId.get(entry.id);
     return chart ? [{ entry, chart }] : [];
   });
-  const searching = query.trim() !== "" || charts.length === 0;
-  const results = (
-    <FindResults
-      query={query}
-      charts={charts}
-      inList={new Set(setlist.entries.map((e) => e.id))}
-      onOpen={onOpen}
-    />
-  );
 
   return (
     <section className="setlist">
@@ -103,21 +88,8 @@ export function SetlistPage({
       </div>
       {setlist.jam !== null && <p className="setlist-jam">{jamLabel(setlist.jam)}</p>}
 
-      <div className="setlist-find">
-        <input
-          type="search"
-          aria-label="Find a song"
-          placeholder="Type a title"
-          autoComplete="off"
-          autoCapitalize="none"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        {searching && results}
-      </div>
-
       {rows.length === 0 ? (
-        <p className="setlist-note">No list yet. Search or browse for a song.</p>
+        <p className="setlist-note">No list yet. Browse for a song.</p>
       ) : (
         <SetlistRows rows={rows} />
       )}
@@ -130,7 +102,9 @@ export function SetlistPage({
       >
         Browse all songs
       </button>
-      {browsing && !searching && results}
+      {(browsing || charts.length === 0) && (
+        <AllSongs charts={charts} inList={new Set(setlist.entries.map((e) => e.id))} onOpen={onOpen} />
+      )}
     </section>
   );
 }

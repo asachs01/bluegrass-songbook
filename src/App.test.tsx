@@ -17,7 +17,7 @@ function at(hash: string): string {
 }
 
 const SONGBOOK = 'aria-label="Search songs"';
-const SETLIST_LIST = 'aria-label="Find a song"';
+const SETLIST_LIST = "<h1>Setlist</h1>";
 
 describe("App with no window", () => {
   // That is also what makes it safe to prerender.

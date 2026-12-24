@@ -17,8 +17,8 @@ nothing. The page cannot fetch a list, because it makes no network calls
 
 The maintainer sets the week's list once the leader has posted it. The list is a content
 file, `content/setlist.json`, shipped with the app the way the charts are, and the Setlist
-screen shows it read-only under the jam's date. A search result opens a song and never adds
-it. `npm run setlist` writes the file from the post, and a CI check keeps a bad file from
+screen shows it read-only under the jam's date, with no search box. A song opened from the
+Songbook or the full song list never joins it. `npm run setlist` writes the file from the post, and a CI check keeps a bad file from
 merging.
 
 Each update is a list-only release: a pull request, a date tag as
