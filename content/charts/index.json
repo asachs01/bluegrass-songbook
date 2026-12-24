@@ -10043,6 +10043,187 @@
     "slug": "king-of-the-road"
   },
   {
+    "title": "Leaning on the Everlasting Arms",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "leaning-on-the-everlasting-arms"
+  },
+  {
+    "title": "Let's All Go Down to the River",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "lets-all-go-down-to-the-river"
+  },
+  {
+    "title": "Life's Railway to Heaven",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "lifes-railway-to-heaven"
+  },
+  {
+    "title": "Listening to the Rain",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV",
+            "bVII"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "listening-to-the-rain"
+  },
+  {
     "title": "Little Cabin Home on the Hill",
     "defaultKey": "G",
     "mode": "major",
@@ -10422,6 +10603,72 @@
       }
     ],
     "slug": "little-maggie"
+  },
+  {
+    "title": "Little Old Log Cabin in the Lane",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "little-old-log-cabin-in-the-lane"
   },
   {
     "title": "Lonesome Road Blues",
