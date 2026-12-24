@@ -294,33 +294,6 @@ button:disabled {
   color: var(--text-h);
   font: inherit;
 }
-.setlist-results {
-  list-style: none;
-  padding: 0;
-  margin: 0.5rem 0 0;
-  display: grid;
-  gap: 0.4rem;
-}
-.setlist-results li {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.setlist-result-open {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 48px;
-  text-align: left;
-  border-radius: var(--radius);
-  font-weight: 700;
-}
-.setlist-inlist {
-  flex: none;
-  min-width: 48px;
-  text-align: center;
-  color: var(--text);
-  font-size: 0.8rem;
-}
 .setlist-rows {
   list-style: none;
   padding: 0;
@@ -356,10 +329,6 @@ button:disabled {
   flex: none;
   color: var(--accent-ink);
   font: 700 1rem var(--mono);
-}
-.setlist-browse {
-  width: 100%;
-  margin-top: 1rem;
 }
 .setlist-note {
   color: var(--text);

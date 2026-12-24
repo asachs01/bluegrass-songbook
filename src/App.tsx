@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { formatRoute, type Route } from "./lib/route";
+import type { Route } from "./lib/route";
 import { shouldResetScroll } from "./lib/scrollReset";
 import { AppShell } from "./components/AppShell";
 import { SetlistPage } from "./components/SetlistPage";
@@ -10,7 +10,7 @@ import { useCapoPrefs } from "./hooks/useCapoPrefs";
 import { useHashRoute } from "./hooks/useHashRoute";
 import { useSetlist } from "./hooks/useSetlist";
 import { useWakeLock } from "./hooks/useWakeLock";
-import { CHARTS, chartById, chartBySlug } from "./lib/charts";
+import { CHARTS, chartBySlug } from "./lib/charts";
 
 /**
  * Two places, each a list and a song: the Songbook and the setlist. A slug that
@@ -64,16 +64,7 @@ function App() {
           onPrefs={setCapoPrefs}
         />
       ) : route.kind === "setlist" ? (
-        <SetlistPage
-          setlist={setlist}
-          charts={CHARTS}
-          // A song called mid-jam: one tap puts it on screen. The list is the
-          // maintainer's, so opening a song never adds it.
-          onOpen={(id) => {
-            const chart = chartById(id);
-            if (chart) location.hash = formatRoute({ kind: "setlist", slug: chart.slug });
-          }}
-        />
+        <SetlistPage setlist={setlist} charts={CHARTS} />
       ) : (
         <SongbookPage charts={CHARTS} />
       )}

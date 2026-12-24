@@ -47,7 +47,6 @@ describe("touch targets", () => {
     "button",
     ".setlist-open",
     ".setlist-back,\n.setlist-songbook,\n.setlist-pager-link",
-    ".setlist-result-open",
     ".setlist-jamkey,\n.setlist-capo",
     ".sheet-levels button",
     // Opened on purpose, not mid-song, and four of them must fit a 640 px screen.
