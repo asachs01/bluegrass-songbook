@@ -2892,6 +2892,170 @@
     "slug": "cripple-creek"
   },
   {
+    "title": "Crying Holy",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "crying-holy"
+  },
+  {
+    "title": "Crying My Heart Out over You",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I7"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I7"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I7"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "crying-my-heart-out-over-you"
+  },
+  {
+    "title": "Cumberland Gap",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I",
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "cumberland-gap"
+  },
+  {
     "title": "Cumberland River",
     "defaultKey": "G",
     "mode": "major",
@@ -2929,6 +3093,114 @@
       }
     ],
     "slug": "cumberland-river"
+  },
+  {
+    "title": "Daniel Prayed",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "daniel-prayed"
+  },
+  {
+    "title": "Dark as a Dungeon",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "dark-as-a-dungeon"
   },
   {
     "title": "Dark Hollow",
