@@ -5162,6 +5162,298 @@
     "slug": "fox-on-the-run"
   },
   {
+    "title": "Free Born Man",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "free-born-man"
+  },
+  {
+    "title": "Georgia on My Mind",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "III"
+          ],
+          [
+            "III"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "iv"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "II"
+          ],
+          [
+            "I"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "VII"
+          ],
+          [
+            "III"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "georgia-on-my-mind"
+  },
+  {
+    "title": "Ghost Chickens in the Sky",
+    "defaultKey": "A",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ]
+        ]
+      }
+    ],
+    "slug": "ghost-chickens-in-the-sky"
+  },
+  {
+    "title": "Glendale Train",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "glendale-train"
+  },
+  {
+    "title": "God Loves His Children",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "god-loves-his-children"
+  },
+  {
     "title": "Head Over Heels",
     "defaultKey": "G",
     "mode": "major",
