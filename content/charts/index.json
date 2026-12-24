@@ -12941,6 +12941,128 @@
     "slug": "over-in-the-glory-land"
   },
   {
+    "title": "Pain in My Heart",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V",
+            "IV"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "pain-in-my-heart"
+  },
+  {
+    "title": "Paradise",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "paradise"
+  },
+  {
     "title": "Pig in a Pen",
     "defaultKey": "G",
     "mode": "major",
@@ -12965,6 +13087,151 @@
       }
     ],
     "slug": "pig-in-a-pen"
+  },
+  {
+    "title": "Pike County Breakdown",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V",
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II",
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "pike-county-breakdown"
+  },
+  {
+    "title": "Prayer Bells of Heaven",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "prayer-bells-of-heaven"
+  },
+  {
+    "title": "Preachin' Prayin' Singin'",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "preachin-prayin-singin"
   },
   {
     "title": "Pretty Polly",
