@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  buildJamList, checkJamList, isJamDate, jamLabel, listId, refusal, type JamList,
+  buildJamList, checkJamList, dateWarning, isJamDate, jamLabel, listId, refusal, type JamList,
 } from "./jamList";
 import { ANGELINE, MINOR_SONG } from "./charts/fixtures";
 import type { Chart } from "./charts/types";
@@ -206,5 +206,44 @@ describe("refusal", () => {
 
   it("lets a clean post through", () => {
     expect(refusal(ok, false)).toBeNull();
+  });
+});
+
+describe("dateWarning", () => {
+  const TODAY = "2026-12-23";
+
+  it.each([
+    ["today", "2026-12-23"],
+    ["tomorrow", "2026-12-24"],
+    ["next week", "2026-12-30"],
+    ["the last day of the window, 60 days ahead", "2027-02-21"],
+  ])("says nothing for %s", (_name, jam) => {
+    expect(dateWarning(jam, TODAY)).toBeNull();
+  });
+
+  it("warns about a date in the past, in days", () => {
+    expect(dateWarning("2026-12-22", TODAY)).toBe("2026-12-22 is 1 day ago. Check it is the jam's date.");
+    expect(dateWarning("2026-12-13", TODAY)).toBe("2026-12-13 is 10 days ago. Check it is the jam's date.");
+  });
+
+  it("warns about a date more than 60 days ahead, in days", () => {
+    expect(dateWarning("2027-02-22", TODAY)).toBe("2027-02-22 is 61 days ahead. Check it is the jam's date.");
+  });
+
+  // The usual typo: the wrong year.
+  it("catches a year that is off by one", () => {
+    expect(dateWarning("2025-12-29", TODAY)).toContain("days ago");
+    expect(dateWarning("2027-12-29", TODAY)).toContain("days ahead");
+  });
+
+  // Days are counted through UTC, so a change of clocks cannot add one or drop one.
+  it("counts whole days across a change of clocks", () => {
+    expect(dateWarning("2027-03-15", "2027-03-14")).toBeNull();
+    expect(dateWarning("2027-05-14", "2027-03-14")).toBe("2027-05-14 is 61 days ahead. Check it is the jam's date.");
+  });
+
+  it("says nothing when it cannot tell, rather than get in the way of a list", () => {
+    expect(dateWarning("Dec 27", TODAY)).toBeNull();
+    expect(dateWarning("2026-12-27", "not a day")).toBeNull();
   });
 });

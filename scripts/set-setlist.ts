@@ -12,7 +12,8 @@
  * names a song listed twice, and lists every line it read as talk (a real song
  * written in an odd shape reads as talk, and this is where it shows). A title
  * the post gave a key to that has no chart stops the run (`--allow-missing`
- * writes the rest anyway), so a list is never quietly short.
+ * writes the rest anyway), so a list is never quietly short. A date in the past
+ * or more than 60 days ahead is warned about, not refused.
  *
  * Exit 0: written. Exit 1: refused, nothing written. Exit 2: bad usage.
  */
@@ -21,7 +22,8 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { Chart } from "../src/lib/charts/types";
 import { chartKeyLabel } from "../src/lib/charts/inKey";
-import { buildJamList, checkJamList, isJamDate, jamLabel, refusal } from "../src/lib/jamList";
+import { buildJamList, checkJamList, dateWarning, isJamDate, jamLabel, refusal } from "../src/lib/jamList";
+import { readAll } from "./readStream.ts";
 
 const MANIFEST = join(process.cwd(), "content", "charts", "index.json");
 const TARGET = join(process.cwd(), "content", "setlist.json");
@@ -52,10 +54,17 @@ function parse(): { date?: string; file?: string; "allow-missing"?: boolean } {
   }
 }
 
-function readPost(file: string | undefined): string {
+/** The maintainer's own day, as `YYYY-MM-DD`: the jam is a day on their calendar, not in UTC. */
+function today(): string {
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+async function readPost(file: string | undefined): Promise<string> {
   if (file === undefined) {
     if (process.stdin.isTTY) return usage("Give the post with --file, or pipe it in.");
-    return readFileSync(0, "utf8");
+    return readAll(process.stdin);
   }
   try {
     return readFileSync(file, "utf8");
@@ -64,10 +73,10 @@ function readPost(file: string | undefined): string {
   }
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const { date, file, "allow-missing": allowMissing = false } = parse();
   if (date === undefined || !isJamDate(date)) usage("--date is required, as a real day written YYYY-MM-DD.");
-  const post = readPost(file);
+  const post = await readPost(file);
   if (post.trim() === "") usage("The post is empty.");
 
   const charts = JSON.parse(readFileSync(MANIFEST, "utf8")) as Chart[];
@@ -78,6 +87,9 @@ function main(): void {
   // The key is shown as the app shows it ("Am" for a minor-mode song), and a key the post
   // never gave is marked, so nothing in this list looks more certain than it is.
   console.log(`${jamLabel(date)} (${date})`);
+  // A date in the past or far ahead is almost always a typo. It is said, not refused: the date is the jam's.
+  const dateNote = dateWarning(date, today());
+  if (dateNote !== null) console.log(`Warning: ${dateNote}`);
   built.list.songs.forEach((song, i) => {
     const chart = bySlug.get(song.slug);
     const key = chart ? chartKeyLabel(chart, song.key) : song.key;
@@ -108,4 +120,4 @@ function main(): void {
   console.log("\nWritten: content/setlist.json");
 }
 
-main();
+await main();

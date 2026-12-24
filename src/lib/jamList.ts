@@ -38,6 +38,30 @@ export function jamLabel(jam: string): string {
   return `Jam of ${MONTHS[Number(jam.slice(5, 7)) - 1]} ${Number(jam.slice(8, 10))}`;
 }
 
+/** A jam further ahead than this is almost always a typo, not a plan. */
+export const FAR_AHEAD_DAYS = 60;
+
+/** Whole days from one real day to another, counted through UTC so a change of clocks cannot add or drop one. */
+function daysBetween(from: string, to: string): number {
+  const at = (day: string) => Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8, 10)));
+  return Math.round((at(to) - at(from)) / 86_400_000);
+}
+
+/**
+ * One line for the maintainer when the jam's date is in the past or more than
+ * `FAR_AHEAD_DAYS` ahead, else `null`. It is a warning, never a refusal: the date
+ * is the jam's, and only the maintainer knows it. Both days are `YYYY-MM-DD`;
+ * anything else says nothing, because `isJamDate` is the check that refuses.
+ */
+export function dateWarning(jam: string, today: string): string | null {
+  if (!isJamDate(jam) || !isJamDate(today)) return null;
+  const days = daysBetween(today, jam);
+  const plural = (n: number) => `${n} day${n === 1 ? "" : "s"}`;
+  if (days < 0) return `${jam} is ${plural(-days)} ago. Check it is the jam's date.`;
+  if (days > FAR_AHEAD_DAYS) return `${jam} is ${plural(days)} ahead. Check it is the jam's date.`;
+  return null;
+}
+
 /** What makes a list this list: its date, and its songs, keys and order. */
 export function listId(list: JamList): string {
   return `${list.jam ?? ""}|${list.songs.map((s) => `${s.slug}:${s.key}`).join(",")}`;
