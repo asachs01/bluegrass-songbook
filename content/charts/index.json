@@ -4233,6 +4233,201 @@
     "slug": "east-virginia-blues"
   },
   {
+    "title": "Eight More Miles to Louisville",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "eight-more-miles-to-louisville"
+  },
+  {
+    "title": "End of the Road",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "iii",
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "end-of-the-road"
+  },
+  {
+    "title": "Faded Love",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "faded-love"
+  },
+  {
     "title": "Farther Along",
     "defaultKey": "G",
     "mode": "major",
@@ -4337,6 +4532,68 @@
     "slug": "farther-along"
   },
   {
+    "title": "Fire on the Mountain",
+    "defaultKey": "E",
+    "mode": "aeolian",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "bIII"
+          ],
+          [
+            "bVII"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "iv"
+          ],
+          [
+            "bVI",
+            "i"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ]
+        ]
+      }
+    ],
+    "slug": "fire-on-the-mountain"
+  },
+  {
     "title": "Fireball Mail",
     "defaultKey": "G",
     "mode": "major",
@@ -4373,6 +4630,47 @@
       }
     ],
     "slug": "fireball-mail"
+  },
+  {
+    "title": "Five Pounds of Possum",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "five-pounds-of-possum"
   },
   {
     "title": "Footprints in the Snow",
