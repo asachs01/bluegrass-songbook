@@ -1,6 +1,6 @@
 /**
- * Reads the jam leader's pasted post into songs. A song line is "Title — Key";
- * anything else around it is talk. No network: the text is whatever the
+ * Reads the jam leader's pasted post into songs. A song line is "Title — Key"
+ * or "Title (Key)"; anything else around it is talk. No network: the text is whatever the
  * maintainer gives `npm run setlist`, and the page never reads it.
  */
 import { squash, tuneSortKey } from "../text";
@@ -35,21 +35,37 @@ function readKey(text: string): Key | undefined {
   return KEYS[(SEMITONE[letter.toUpperCase() as Key] + step + 12) % 12];
 }
 
+/**
+ * A key written in brackets after the title: "(G)", "(F#m)". Only a capital A to G
+ * that stands as a key counts, so "(slow)", "(Dave sings)" and "(a)" are notes.
+ */
+function bracketKey(text: string): Key | undefined {
+  for (const [, inner] of text.matchAll(/\(([^)]*)\)/g)) {
+    const written = inner.trim();
+    const key = /^[A-G]/.test(written) ? readKey(written) : undefined;
+    if (key) return key;
+  }
+  return undefined;
+}
+
 export function readPastedList(text: string, charts: readonly Chart[]): PastedList {
   const byTitle = new Map(charts.map((c) => [titleKey(c.title), c]));
   const songs = new Map<string, { chart: Chart; key?: Key }>();
   const missing = new Map<string, string>();
 
   for (const line of text.split("\n")) {
-    const [title, ...rest] = plain(line).split(SEPARATOR);
-    const id = titleKey(title);
+    const [whole, ...rest] = plain(line).split(SEPARATOR);
+    // A title may carry a bracketed key or note ("Title (G) (slow)"): it is read without them,
+    // unless a chart is titled with them.
+    const bare = whole.split("(")[0];
+    const id = titleKey(bare);
     if (id === "") continue;
-    const key = rest.map(readKey).find((k) => k !== undefined);
-    const chart = byTitle.get(id);
+    const key = rest.map(readKey).find((k) => k !== undefined) ?? bracketKey(whole);
+    const chart = byTitle.get(titleKey(whole)) ?? byTitle.get(id);
     if (chart) {
-      if (!songs.has(id)) songs.set(id, { chart, key });
+      if (!songs.has(chart.slug)) songs.set(chart.slug, { chart, key });
     } else if (key) {
-      if (!missing.has(id)) missing.set(id, title.trim());
+      if (!missing.has(id)) missing.set(id, bare.trim());
     }
   }
   return { songs: [...songs.values()], missing: [...missing.values()] };

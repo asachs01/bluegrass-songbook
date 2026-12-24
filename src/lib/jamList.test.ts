@@ -166,9 +166,20 @@ describe("buildJamList", () => {
     });
 
     it("reads a real title in an odd shape as talk, and says so", () => {
-      const built = buildJamList("Shady Grove — A\nAngeline the Baker (D)\n", "2026-12-27", CHARTS);
+      const built = buildJamList("Shady Grove — A\nAngeline the Baker in D\n", "2026-12-27", CHARTS);
       expect(built.list.songs).toHaveLength(1);
-      expect(built.talk).toEqual(["Angeline the Baker (D)"]);
+      expect(built.talk).toEqual(["Angeline the Baker in D"]);
+    });
+
+    it("reads a numbered post that keys each song in brackets, with nothing assumed", () => {
+      const post = "The list for the jam on 12/29/26.\n\n1. Shady Grove (A)\n2. Angeline the Baker (D) (slow)\n";
+      const built = buildJamList(post, "2026-12-29", CHARTS);
+      expect(built.list.songs).toEqual([
+        { slug: "shady-grove", key: "A" },
+        { slug: "angeline-the-baker", key: "D" },
+      ]);
+      expect([built.assumed, built.repeated, built.missing]).toEqual([[], [], []]);
+      expect(built.talk).toEqual(["The list for the jam on 12/29/26."]);
     });
 
     it("has nothing to report for a clean post", () => {

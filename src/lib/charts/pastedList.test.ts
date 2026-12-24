@@ -71,6 +71,46 @@ describe("readPastedList", () => {
     expect(found(`Old Home Place — ${written}`)).toEqual([["old-home-place", key]]);
   });
 
+  // A later post wrote the key in brackets after the title, with a note after it: "7. Title (G) (slow)".
+  describe("a key in brackets after the title", () => {
+    it("reads the key, whatever else comes before or after it", () => {
+      expect(found("1. Old Home Place (G)\n2. **Big Eyed Rabbit** (A) (slow)\n- Hot Corn, Cold Corn (C)")).toEqual([
+        ["old-home-place", "G"],
+        ["big-eyed-rabbit", "A"],
+        ["hot-corn-cold-corn", "C"],
+      ]);
+    });
+
+    it.each([
+      ["Bb", "Bb"],
+      ["F#m", "F#"],
+      ["E minor", "E"],
+    ])("reads the bracketed key %j as %s", (written, key) => {
+      expect(found(`Old Home Place (${written})`)).toEqual([["old-home-place", key]]);
+    });
+
+    // Only a capital A to G that stands as a key is one: a note, a name or a lone small letter is not.
+    it("leaves a bracketed note that is not a key to the caller", () => {
+      expect(found("Old Home Place (slow)\nBig Eyed Rabbit (Fine)\nBlue Ridge Cabin Home (Dave sings)\nHot Corn, Cold Corn (a)")).toEqual([
+        ["old-home-place", undefined],
+        ["big-eyed-rabbit", undefined],
+        ["blue-ridge-cabin-home", undefined],
+        ["hot-corn-cold-corn", undefined],
+      ]);
+    });
+
+    it("names a keyed title it has no chart for, once, and matches a whole title only", () => {
+      expect(read("Salt Creek (A)\nSalt Creek (A)\nCabin Home (G)")).toEqual({
+        songs: [],
+        missing: ["Salt Creek", "Cabin Home"],
+      });
+    });
+
+    it("lets a key after a dash win over one in brackets", () => {
+      expect(found("Old Home Place — G (A)")).toEqual([["old-home-place", "G"]]);
+    });
+  });
+
   it("sheds list numbers, bullets and Discord's bold", () => {
     expect(found("1. **Old Home Place** — G\n- Big Eyed Rabbit — A\n• __Blue Ridge Cabin Home__ — D")).toEqual([
       ["old-home-place", "G"],
