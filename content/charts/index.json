@@ -7891,6 +7891,139 @@
     "slug": "i-dreamed-of-an-old-love-affair"
   },
   {
+    "title": "I Feel Closer to Heaven Everyday",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi",
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-feel-closer-to-heaven-everyday"
+  },
+  {
+    "title": "I Heard My Mother Call My Name",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-heard-my-mother-call-my-name"
+  },
+  {
     "title": "I Saw the Light",
     "defaultKey": "G",
     "mode": "major",
@@ -7928,6 +8061,112 @@
       }
     ],
     "slug": "i-saw-the-light"
+  },
+  {
+    "title": "I Still Carry You Around",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-still-carry-you-around"
+  },
+  {
+    "title": "I Tell It Like It Used to Be",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-tell-it-like-it-used-to-be"
+  },
+  {
+    "title": "I Washed My Hands in Muddy",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-washed-my-hands-in-muddy"
   },
   {
     "title": "I'll Fly Away",
