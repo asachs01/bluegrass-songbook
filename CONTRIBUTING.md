@@ -14,9 +14,11 @@ Nobody is obliged to contribute, and nothing here is a promise to reply by a dat
 
 ## Rules a contribution follows
 
-- **Chords only.** A chart has no lyrics and no melody, and the chords are your own
-  arrangement. The chart format rejects any other field, and `npm run validate:charts`
-  checks every chart.
+- **Chords only.** A chart has no lyrics and no melody. The chords are your own
+  arrangement, or come from a source whose terms allow them to be copied and shared; say
+  which in the issue
+  ([decision 0013](docs/decisions/0013-charts-may-come-from-a-permitted-source.md)). The
+  chart format rejects any other field, and `npm run validate:charts` checks every chart.
 - **No network calls and no accounts.** The page tells the browser to block the usual ways
   of sending data out, and tests check for them.
 - Every pull request passes CI and the checklist in the pull-request template.
