@@ -67,7 +67,8 @@ pbpaste | npm run setlist -- --date 2026-12-27
 It reads the post, prints the date and each song with its key, and writes the file. It
 also lists what it assumed or set aside: a key taken from the chart because the post gave
 none, a song listed twice, and lines it read as talk. It stops on a title the post gave a
-key to that the app has no chart for. `--file` takes a path instead; keep the file outside
+key to that the app has no chart for. It warns, without stopping, when the date is in the
+past or more than 60 days ahead, which is almost always a typo. `--file` takes a path instead; keep the file outside
 the repository, because the post is the leader's wording. The steps around it are in
 [docs/how-we-work.md](docs/how-we-work.md).
 

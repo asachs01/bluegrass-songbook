@@ -7,7 +7,7 @@
  * falls back to memory when the browser blocks storage, and reading `window`
  * waits for the first render.
  */
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import jamFile from "../../content/setlist.json";
 import { listId, type JamList } from "../lib/jamList";
 import {
@@ -22,15 +22,14 @@ const LIST_ID = listId(LIST);
 
 export function useSetlist(): { setlist: Setlist; setKey: (id: string, key: Key) => void } {
   const storage = useMemo(() => browserStorage(KEY_PICKS_STORAGE_KEY), []);
-  const [picks, setPicks] = useState<KeyPicks>(() => parseKeyPicks(storage.read(), LIST_ID));
+  const [saved] = useState<KeyPicks>(() => parseKeyPicks(storage.read(), LIST_ID));
+  const [picks, setPicks] = useState<KeyPicks>(saved);
   const setlist = useMemo(() => setlistFrom(LIST, picks), [picks]);
-  const setKey = useCallback(
-    (id: string, key: Key) => {
-      const next = { ...picks, [id]: key };
-      setPicks(next);
-      storage.write(serializeKeyPicks(LIST_ID, next));
-    },
-    [picks, storage],
-  );
+  // Each change is made on the latest picks, so two in a row both land.
+  const setKey = useCallback((id: string, key: Key) => setPicks((previous) => ({ ...previous, [id]: key })), []);
+  // Saved once the picks differ from what was read, so a phone that never changes a key writes nothing.
+  useEffect(() => {
+    if (picks !== saved) storage.write(serializeKeyPicks(LIST_ID, picks));
+  }, [picks, saved, storage]);
   return { setlist, setKey };
 }

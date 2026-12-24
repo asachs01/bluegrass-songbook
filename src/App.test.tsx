@@ -1,6 +1,8 @@
 import { afterEach, describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import jamFile from "../content/setlist.json";
 import App from "./App";
+import type { JamList } from "./lib/jamList";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -9,8 +11,8 @@ afterEach(() => vi.unstubAllGlobals());
  * window, so one is stubbed with just the hash; effects do not run in a static
  * render, so this is the first paint, which is what a bookmark gets.
  */
-function at(hash: string): string {
-  vi.stubGlobal("window", { location: { hash } });
+function at(hash: string, localStorage?: { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }): string {
+  vi.stubGlobal("window", { location: { hash }, localStorage });
   const html = renderToStaticMarkup(<App />);
   vi.unstubAllGlobals();
   return html;
@@ -76,8 +78,35 @@ describe("App at an address", () => {
     expect(html).toContain('data-route="setlist-song"');
   });
 
-  // The Songbook is given no setlist: opening a song there must not add it.
-  it("does not put a song in the setlist by showing it from the songbook", () => {
-    expect(at("#/songbook/old-home-place")).not.toContain("In list");
+  // Phones that used the app before the maintainer set the week's list still hold a
+  // `songbook.setlist.v1` record, the list they built. It is left where it is: not
+  // read into this week's list, and not deleted, so the key it was kept under is not
+  // reused and nothing is lost if the record is ever wanted again.
+  it("ignores a setlist an earlier version saved, and does not delete it", () => {
+    const OLD_KEY = "songbook.setlist.v1";
+    const shipped = (jamFile as unknown as JamList).songs[0];
+    const old = JSON.stringify({
+      schemaVersion: 1,
+      entries: [
+        { id: "chart:old-home-place", key: "A" },
+        // A song that is in this week's list, in a key other than the leader's.
+        { id: `chart:${shipped.slug}`, key: shipped.key === "A" ? "B" : "A" },
+      ],
+    });
+    const store = new Map([[OLD_KEY, old]]);
+    const reads: string[] = [];
+    const writes: string[] = [];
+    const html = at("#/setlist", {
+      getItem: (key) => (reads.push(key), store.get(key) ?? null),
+      setItem: (key, value) => (writes.push(key), void store.set(key, value)),
+      removeItem: (key) => (writes.push(key), void store.delete(key)),
+    });
+
+    // Nothing of it is shown: the page is what a phone with no saved record gets.
+    expect(html).toBe(at("#/setlist", { getItem: () => null, setItem: () => {}, removeItem: () => {} }));
+    // It is never read, written over or removed, and it is still what it was.
+    expect(reads).not.toContain(OLD_KEY);
+    expect(writes).toEqual([]);
+    expect(store.get(OLD_KEY)).toBe(old);
   });
 });

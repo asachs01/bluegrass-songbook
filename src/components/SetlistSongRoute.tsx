@@ -1,10 +1,12 @@
 /**
- * Wires one song's screen to the setlist. A song in the list keeps its chosen
- * key in the list, so a key picked ahead of the jam survives. A song opened
- * from a link but not in the list keeps its key in local state and shows no
- * Prev/Next. The decisions live in tested pure functions (`songNeighbours`,
- * `resolveWay`); this file only joins them. Keyed on the slug by its caller, so
- * a new song starts from its own key.
+ * Wires one song's screen to the week's list. A song in the list starts in the
+ * list's key for it: the leader's, or this phone's own change to it, which is
+ * kept for that list (`keyPicks.ts`, in `songbook.keyPicks.v1`), so a key picked
+ * ahead of the jam survives. The list itself is never written to. A song opened
+ * from a link but not in the list keeps its key in local state, gone when the
+ * screen closes, and shows no Prev/Next. The decisions live in tested pure
+ * functions (`songNeighbours`, `resolveWay`); this file only joins them. Keyed
+ * on the slug by its caller, so a new song starts from its own key.
  */
 import { useState } from "react";
 import { chartId, songNeighbours } from "../lib/charts";

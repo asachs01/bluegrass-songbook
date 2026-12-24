@@ -69,7 +69,7 @@ not, change, measure). A script is worth writing at the third release, not befor
 
 Each week, once the leader posts, the maintainer runs `pbpaste | npm run setlist -- --date
 YYYY-MM-DD`, alone or with the assistant ([decision 0012](decisions/0012-the-weeks-list-ships-with-the-app.md)).
-Check the printed songs, assumed keys and lines read as talk against the post, then
+Check the printed songs, assumed keys, lines read as talk and any warning about the date against the post, then
 a pull request, CI, and the merge and release at the maintainer's word. No release record is needed.
 
 ## Labels
