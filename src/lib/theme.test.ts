@@ -1,7 +1,24 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { THEME_KEY, nextTheme, readTheme, writeTheme } from "./theme";
+import { THEME_KEY, applyTheme, nextTheme, readTheme, writeTheme } from "./theme";
+import { THEME_COLOR } from "./themeColor";
 
 afterEach(() => vi.unstubAllGlobals());
+
+/** A stand-in page: the root element, and the theme-color tag when `withTag`. */
+function stubPage(withTag: boolean) {
+  const root = { dataset: {} as Record<string, string> };
+  const bar: { color: string } = { color: THEME_COLOR.dark };
+  const tag = {
+    setAttribute: (name: string, value: string) => {
+      if (name === "content") bar.color = value;
+    },
+  };
+  vi.stubGlobal("document", {
+    documentElement: root,
+    querySelector: (selector: string) => (withTag && selector === 'meta[name="theme-color"]' ? tag : null),
+  });
+  return { root, bar };
+}
 
 function stubStorage(store: Record<string, string>) {
   vi.stubGlobal("localStorage", {
@@ -58,5 +75,23 @@ describe("theme", () => {
   it("flips between the two themes", () => {
     expect(nextTheme("dark")).toBe("light");
     expect(nextTheme("light")).toBe("dark");
+  });
+});
+
+describe("applyTheme", () => {
+  it("sets the attribute the stylesheet keys on and the browser bar's colour together", () => {
+    const { root, bar } = stubPage(true);
+    applyTheme("light");
+    expect(root.dataset.theme).toBe("light");
+    expect(bar.color).toBe(THEME_COLOR.light);
+    applyTheme("dark");
+    expect(root.dataset.theme).toBe("dark");
+    expect(bar.color).toBe(THEME_COLOR.dark);
+  });
+
+  it("still sets the theme on a page with no theme-color tag", () => {
+    const { root } = stubPage(false);
+    expect(() => applyTheme("light")).not.toThrow();
+    expect(root.dataset.theme).toBe("light");
   });
 });

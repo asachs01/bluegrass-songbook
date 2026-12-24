@@ -7,6 +7,7 @@
 export type Theme = "dark" | "light";
 
 import { THEME_KEY } from "./themeKey";
+import { THEME_COLOR } from "./themeColor";
 
 export { THEME_KEY };
 
@@ -30,7 +31,12 @@ export function nextTheme(theme: Theme): Theme {
   return theme === "dark" ? "light" : "dark";
 }
 
-/** Sets the attribute the stylesheet keys on. Browser only. */
+/**
+ * Sets the attribute the stylesheet keys on, and the colour the browser paints
+ * its own bar with, so the two change together. Browser only. A page with no
+ * `theme-color` tag keeps its theme and loses only the bar.
+ */
 export function applyTheme(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[theme]);
 }
