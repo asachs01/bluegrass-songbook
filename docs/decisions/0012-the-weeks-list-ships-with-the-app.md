@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date recorded: 2026-12-23
-Carried by: [issue #53](https://github.com/pmconnolly80/bluegrass-songbook/issues/53), delivered by its pull request
+Carried by: [issue #53](https://github.com/pmconnolly80/bluegrass-songbook/issues/53), delivered by [pull request #54](https://github.com/pmconnolly80/bluegrass-songbook/pull/54)
 
 ## Context
 
