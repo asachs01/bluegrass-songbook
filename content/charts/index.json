@@ -11603,6 +11603,247 @@
     "slug": "mountain-dew"
   },
   {
+    "title": "Muddy Waters",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "muddy-waters"
+  },
+  {
+    "title": "My Cabin in Caroline",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "my-cabin-in-caroline"
+  },
+  {
+    "title": "My Little Girl in Tennessee",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "my-little-girl-in-tennessee"
+  },
+  {
     "title": "My Rose of Old Kentucky",
     "defaultKey": "G",
     "mode": "major",
@@ -11715,6 +11956,82 @@
       }
     ],
     "slug": "my-rose-of-old-kentucky"
+  },
+  {
+    "title": "My Sweet Blue-Eyed Darling",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "my-sweet-blue-eyed-darling"
+  },
+  {
+    "title": "My Walking Shoes",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "my-walking-shoes"
   },
   {
     "title": "New River Train",
