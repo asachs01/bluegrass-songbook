@@ -1,0 +1,38 @@
+{
+  "title": "Head over Heels in Love",
+  "defaultKey": "D",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        [
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "I",
+          "V"
+        ],
+        [
+          "I"
+        ],
+        [
+          "IV"
+        ],
+        [
+          "I"
+        ],
+        [
+          "I",
+          "V"
+        ],
+        [
+          "I"
+        ]
+      ]
+    }
+  ]
+}
