@@ -1,0 +1,33 @@
+{
+  "title": "White Freight Liner Blues",
+  "defaultKey": "C",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        [
+          "IV"
+        ],
+        [
+          "IV",
+          "I"
+        ],
+        [
+          "IV"
+        ],
+        [
+          "IV",
+          "I"
+        ],
+        [
+          "V",
+          "IV"
+        ],
+        [
+          "I"
+        ]
+      ]
+    }
+  ]
+}
