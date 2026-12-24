@@ -13,7 +13,8 @@ item below is an outcome that one or more issues deliver.
 **A player is never fooled by the screen on a phone at the jam.** Remove the rough edges
 a player meets:
 
-- The browser bar staying dark when the page is in light mode
+- Delivered in [release 2026.12.24.3](releases/2026.12.24.3.md): the browser bar staying
+  dark when the page is in light mode
   ([#8](https://github.com/pmconnolly80/bluegrass-songbook/issues/8)).
 - The key a player picks on a song opened from the Songbook being lost when they move
   to the next song ([#9](https://github.com/pmconnolly80/bluegrass-songbook/issues/9)).
