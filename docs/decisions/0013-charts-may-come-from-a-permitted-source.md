@@ -9,15 +9,14 @@ Amended: 2026-12-24, on the maintainer's word, to take the rest of that member's
 
 [Decision 0001](0001-charts-hold-chords-only.md) keeps lyrics and melody out and calls a
 chart written in numbers the project's own arrangement. [CONTRIBUTING.md](../../CONTRIBUTING.md)
-said the chords of a chart are the contributor's own. A jam member keeps a songbook of 326
-songs for another jam. All 50 of this project's songs are in it, and about 275 are not. They
-wrote a converter to the project's numeral format, and 267 charts pass the validator. Most
-of those charts were taken from a 2018 songbook PDF that a folk society published and gives
-away free. The member asked whether that fits the "own arrangement" rule, and said they
-would send nothing without checking it by hand in small batches, and bring over chords only.
+said the chords of a chart are the contributor's own. A jam member offered about 275 charts
+that this project does not have. They wrote a converter to the project's numeral format, and
+267 charts pass the validator. The member asked whether that fits the "own arrangement" rule,
+and said they would send nothing without checking it by hand in small batches, and bring over
+chords only.
 
-The maintainer's view is that a songbook its publisher gives away free to the public is a
-fair source for chords, so the rule need not require that every chord be someone's own.
+The maintainer's view is that a source whose terms allow its chords to be copied and shared is
+a fair source for chords, so the rule need not require that every chord be someone's own.
 
 On 2026-12-24 the first 25 charts went live ([release 2026.12.24.2](https://github.com/pmconnolly80/bluegrass-songbook/releases/tag/2026.12.24.2)),
 and a person had looked at two of them. The maintainer chose to take the rest of the member's
@@ -26,10 +25,10 @@ reading each one: the jam will say if a chart is wrong, and it can be fixed then
 
 ## Decision
 
-A chart may be taken from a source, such as a songbook its publisher makes freely available,
-as long as that source's terms allow its chords to be copied and shared. A chart is still
-chords and section labels only: no lyrics and no melody, and the chart format and
-`npm run validate:charts` still reject anything else. The maintainer does not have to read
+A chart may be taken from a source as long as that source's terms allow its chords to be
+copied and shared. A chart is still chords and section labels only: no lyrics and no melody,
+and the chart format and `npm run validate:charts` still reject anything else. The
+maintainer does not have to read
 every chart before it goes live: a batch goes out when the automated checks pass (the
 validator, the tests and the one-screen probe), and a chart that turns out to be wrong is
 fixed, or taken out, when someone reports it. Each batch's issue says that its chords come
@@ -47,8 +46,8 @@ its decision as it was.
 - A chart taken from a source keeps whatever terms that source puts on it. The project's
   noncommercial licence ([0006](0006-noncommercial-licence.md)) covers the project's own
   work and nothing more than the maintainer can license.
-- **Checked by the maintainer:** on 2026-12-23 the maintainer read the terms printed in
-  the songbook and found them good: the chords may be copied and shared. This record
+- **Checked by the maintainer:** on 2026-12-23 the maintainer read the source's printed
+  terms and found them good: the chords may be copied and shared. This record
   rests on that reading and does not quote the wording.
 - **Not named:** by the maintainer's choice a batch does not name its source. The cost is
   that the repository does not record which chart came from where, so taking a chart out
