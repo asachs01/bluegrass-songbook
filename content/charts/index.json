@@ -17886,6 +17886,40 @@
     "slug": "white-dove"
   },
   {
+    "title": "White Freight Liner Blues",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "IV"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V",
+            "IV"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "white-freight-liner-blues"
+  },
+  {
     "title": "White Freightliner",
     "defaultKey": "E",
     "mode": "major",
@@ -17969,6 +18003,200 @@
       }
     ],
     "slug": "white-freightliner"
+  },
+  {
+    "title": "Who Will Sing for Me",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "who-will-sing-for-me"
+  },
+  {
+    "title": "Why Don't You Tell Me So",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "why-dont-you-tell-me-so"
+  },
+  {
+    "title": "Wildwood Flower",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II",
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "wildwood-flower"
   },
   {
     "title": "Will the Circle Be Unbroken",
@@ -18068,6 +18296,59 @@
       }
     ],
     "slug": "will-the-roses-bloom-again"
+  },
+  {
+    "title": "Winter's Come and Gone",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "winters-come-and-gone"
   },
   {
     "title": "Worried Man Blues",
