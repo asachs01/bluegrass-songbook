@@ -38,9 +38,10 @@ its decision as it was.
 - A chart taken from a source keeps whatever terms that source puts on it. The project's
   noncommercial licence ([0006](0006-noncommercial-licence.md)) covers the project's own
   work and nothing more than the maintainer can license.
-- **Not yet checked:** the terms printed in the songbook have not been read for this
-  record. The decision rests on the maintainer's understanding that it was published free.
-  The first batch's issue records what the terms say.
+- **Checked by the maintainer:** on 2026-12-23 the maintainer read the terms printed in
+  the songbook and found them good: the chords may be copied and shared. This record
+  rests on that reading and does not quote the wording. The first batch's issue names the
+  source and its terms.
 - A chart comes out at once if its publisher or any rights holder asks.
 - Charts arrive in small batches through an issue first, with the one-screen check run on
   each batch, as the contributor offered. A helper for the steps of adding a chart
