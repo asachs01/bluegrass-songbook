@@ -10,7 +10,7 @@ risk is understood and left as it is).
 
 | Risk | Likelihood | Impact | Mitigation | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| Copyright exposure in charts | Low | High | The chart format rejects lyrics and melody, [CONTRIBUTING.md](../CONTRIBUTING.md) says chords only, and the maintainer reviews every chart | Maintainer | Mitigated |
+| Copyright exposure in charts | Medium | High | The chart format rejects lyrics and melody, [CONTRIBUTING.md](../CONTRIBUTING.md) says chords only and where they may come from ([decision 0013](decisions/0013-charts-may-come-from-a-permitted-source.md)), the maintainer reviews every chart, each batch names its source, and a chart comes out if a rights holder asks. The terms of the first source are not yet recorded | Maintainer | Open |
 | Takeover of the GitHub or Vercel account | Low | High | Secret scanning and push protection are on, and the maintainer has confirmed two-factor sign-in on GitHub, Vercel and the domain registrar | Maintainer | Mitigated |
 | Compromised dependency or Action | Medium | High | Actions are pinned to exact commits, Dependabot checks weekly with a 7-day cooldown on new releases, and the page's security policy blocks outbound requests | Maintainer | Mitigated |
 | One-person dependency | High | Medium | How the project is run lives in the repository and the templates would serve others (see [how we work](how-we-work.md)) | Maintainer | Accepted |

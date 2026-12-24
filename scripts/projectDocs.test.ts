@@ -365,3 +365,21 @@ describe("the weekly list, as the public pages describe it", () => {
     expect(flat("docs/risks.md")).not.toContain("refuses a title with no chart");
   });
 });
+
+// Where a chart's chords may come from is decided in one record. The two pages a
+// contributor and a reviewer read must say so and point to it, or the old
+// "your own arrangement" wording would quietly contradict it.
+describe("where a chart's chords may come from", () => {
+  const flat = (page: string): string => read(page).replace(/\s+/g, " ");
+
+  it("is told to contributors, with a link to decision 0013", () => {
+    expect(flat("CONTRIBUTING.md")).toContain("(docs/decisions/0013-charts-may-come-from-a-permitted-source.md)");
+    expect(flat("CONTRIBUTING.md")).toMatch(/source whose terms allow/i);
+  });
+
+  it("is in the copyright risk's mitigation, with a link to the same decision", () => {
+    const row = read("docs/risks.md").split("\n").find((line) => line.startsWith("| Copyright exposure in charts"));
+    expect(row, "the copyright risk row is missing").toBeDefined();
+    expect(row).toContain("decisions/0013-charts-may-come-from-a-permitted-source.md");
+  });
+});
