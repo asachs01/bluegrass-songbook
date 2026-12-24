@@ -10,7 +10,7 @@ import type { Setlist } from "../lib/setlist";
 const song = chartBySlug("old-home-place")!;
 const html = (entries: [string, Key][], prefs: CapoPrefs = NO_PREFS) => {
   const setlist: Setlist = {
-    schemaVersion: 1,
+    jam: null,
     entries: entries.map(([slug, key]) => ({ id: chartId(slug), key })),
   };
   return renderToStaticMarkup(

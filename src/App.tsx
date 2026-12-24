@@ -11,7 +11,6 @@ import { useHashRoute } from "./hooks/useHashRoute";
 import { useSetlist } from "./hooks/useSetlist";
 import { useWakeLock } from "./hooks/useWakeLock";
 import { CHARTS, chartById, chartBySlug } from "./lib/charts";
-import { addSong, mergeSongs, moveSong, removeSong, replaceSongs, setSongKey } from "./lib/setlist";
 
 /**
  * Two places, each a list and a song: the Songbook and the setlist. A slug that
@@ -26,7 +25,7 @@ function App() {
     if (shouldResetScroll(prevRoute.current, route)) window.scrollTo(0, 0);
     prevRoute.current = route;
   }, [route]);
-  const { setlist, update: updateSetlist } = useSetlist();
+  const { setlist, setKey } = useSetlist();
   // The capo pick is per key, not per song: both song screens share it.
   const [capoPrefs, setCapoPrefs] = useCapoPrefs();
 
@@ -52,7 +51,7 @@ function App() {
           key={setlistChart.slug}
           chart={setlistChart}
           setlist={setlist}
-          onSetKey={(id, key) => updateSetlist((s) => setSongKey(s, id, key))}
+          onSetKey={setKey}
           prefs={capoPrefs}
           onPrefs={setCapoPrefs}
         />
@@ -68,22 +67,12 @@ function App() {
         <SetlistPage
           setlist={setlist}
           charts={CHARTS}
-          // A song called mid-jam: one tap puts it in the list and on screen.
+          // A song called mid-jam: one tap puts it on screen. The list is the
+          // maintainer's, so opening a song never adds it.
           onOpen={(id) => {
             const chart = chartById(id);
-            if (!chart) return;
-            updateSetlist((s) => addSong(s, id, chart.defaultKey));
-            location.hash = formatRoute({ kind: "setlist", slug: chart.slug });
+            if (chart) location.hash = formatRoute({ kind: "setlist", slug: chart.slug });
           }}
-          onAdd={(id) => {
-            const chart = chartById(id);
-            if (chart) updateSetlist((s) => addSong(s, id, chart.defaultKey));
-          }}
-          onRemove={(id) => updateSetlist((s) => removeSong(s, id))}
-          onMove={(id, delta) => updateSetlist((s) => moveSong(s, id, delta))}
-          onPaste={(songs, how) =>
-            updateSetlist((s) => (how === "replace" ? replaceSongs(s, songs) : mergeSongs(s, songs)))
-          }
         />
       ) : (
         <SongbookPage charts={CHARTS} />

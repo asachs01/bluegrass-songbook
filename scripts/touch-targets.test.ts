@@ -33,7 +33,7 @@ describe("touch targets", () => {
     ".shell-nav a",
     ".theme-toggle",
     ".shell-logo",
-    ".setlist-add input,\n.tune-search",
+    ".setlist-find input,\n.tune-search",
     // The songbook is used in the seconds before a song starts.
     ".songbook-letters button",
     ".songbook-title",
@@ -48,12 +48,10 @@ describe("touch targets", () => {
     ".setlist-open",
     ".setlist-back,\n.setlist-songbook,\n.setlist-pager-link",
     ".setlist-result-open",
-    ".setlist-result-add",
     ".setlist-jamkey,\n.setlist-capo",
     ".sheet-levels button",
     // Opened on purpose, not mid-song, and four of them must fit a 640 px screen.
     ".sheet-ways button",
-    ".paste-use,\n.paste-add,\n.paste-clear",
   ])("setlist control %j is at least 44 px high", (selector) => {
     expect(px(rule(selector), "min-height"), selector).toBeGreaterThanOrEqual(44);
   });
@@ -86,7 +84,7 @@ describe("touch targets", () => {
     );
   });
 
-  it.each([".setlist-row button", ".setlist-result-add", ".songbook-letters button"])(
+  it.each([".songbook-letters button"])(
     "button %s is at least 44 px wide",
     (selector) => {
       expect(px(rule(selector), "min-width"), selector).toBeGreaterThanOrEqual(44);

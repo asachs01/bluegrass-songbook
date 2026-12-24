@@ -17,7 +17,7 @@ function at(hash: string): string {
 }
 
 const SONGBOOK = 'aria-label="Search songs"';
-const SETLIST_LIST = 'aria-label="Add a song"';
+const SETLIST_LIST = 'aria-label="Find a song"';
 
 describe("App with no window", () => {
   // That is also what makes it safe to prerender.
@@ -79,6 +79,5 @@ describe("App at an address", () => {
   // The Songbook is given no setlist: opening a song there must not add it.
   it("does not put a song in the setlist by showing it from the songbook", () => {
     expect(at("#/songbook/old-home-place")).not.toContain("In list");
-    expect(at("#/setlist")).toContain("No songs yet");
   });
 });

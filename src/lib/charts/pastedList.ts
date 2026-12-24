@@ -1,7 +1,7 @@
 /**
  * Reads the jam leader's pasted post into songs. A song line is "Title — Key";
- * anything else around it is talk. No network: the text is whatever the player
- * copied.
+ * anything else around it is talk. No network: the text is whatever the
+ * maintainer gives `npm run setlist`, and the page never reads it.
  */
 import { squash, tuneSortKey } from "../text";
 import { KEYS, SEMITONE, type Key } from "../pitch";
@@ -33,19 +33,6 @@ function readKey(text: string): Key | undefined {
   const [, letter, accidental] = match;
   const step = !accidental ? 0 : /#|♯|harp/.test(accidental) ? 1 : -1;
   return KEYS[(SEMITONE[letter.toUpperCase() as Key] + step + 12) % 12];
-}
-
-/**
- * Whether pasted text is the week's list and not a title being looked for: more
- * than one line with something on it (the leader's post is a message and then the
- * songs), or a single line that reads "Title — Key". Asked of a paste only; typed
- * text is always a search.
- */
-export function looksLikeList(text: string): boolean {
-  const lines = text.split("\n").filter((line) => line.trim() !== "");
-  if (lines.length !== 1) return lines.length > 1;
-  const [, ...afterTitle] = plain(lines[0]).split(SEPARATOR);
-  return afterTitle.some((part) => readKey(part) !== undefined);
 }
 
 export function readPastedList(text: string, charts: readonly Chart[]): PastedList {
