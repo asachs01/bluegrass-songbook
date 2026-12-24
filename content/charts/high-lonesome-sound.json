@@ -1,0 +1,39 @@
+{
+  "title": "High Lonesome Sound",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        [
+          "I",
+          "IV"
+        ],
+        [
+          "I"
+        ],
+        [
+          "IV"
+        ],
+        [
+          "I"
+        ],
+        [
+          "I",
+          "IV"
+        ],
+        [
+          "I"
+        ],
+        [
+          "bVII",
+          "IV"
+        ],
+        [
+          "I"
+        ]
+      ]
+    }
+  ]
+}
