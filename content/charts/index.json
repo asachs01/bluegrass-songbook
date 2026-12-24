@@ -8538,6 +8538,252 @@
     "slug": "ill-go-to-my-grave-loving-you"
   },
   {
+    "title": "I'll Just Pretend",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "ill-just-pretend"
+  },
+  {
+    "title": "I'll Never Love Another",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "ill-never-love-another"
+  },
+  {
+    "title": "I'll Never Shed Another Tear",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "ill-never-shed-another-tear"
+  },
+  {
+    "title": "I'll Stay Around",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "ill-stay-around"
+  },
+  {
+    "title": "I'm Going Back to Old Kentucky",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "im-going-back-to-old-kentucky"
+  },
+  {
     "title": "In the Pines",
     "defaultKey": "E",
     "mode": "major",
