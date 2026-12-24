@@ -40,8 +40,8 @@ checks:
 
 - Do not add network calls (`fetch`, `XMLHttpRequest`, `WebSocket` and so on),
   trackers or scripts from another site.
-- The one inline script in `index.html` (it sets the theme before the first
-  paint) is allowed by a hash in `vercel.json`. If you edit that script, the
+- The one inline script in `index.html` (it sets the theme, and the colour of
+  the browser's own bar, before the first paint) is allowed by a hash in `vercel.json`. If you edit that script, the
   test in `scripts/securityHeaders.test.ts` fails and tells you the new hash to
   put in the policy.
 - If a change genuinely needs a looser policy, say why in the pull request.
