@@ -10671,6 +10671,45 @@
     "slug": "little-old-log-cabin-in-the-lane"
   },
   {
+    "title": "Lonesome Pine",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "lonesome-pine"
+  },
+  {
     "title": "Lonesome Road Blues",
     "defaultKey": "G",
     "mode": "major",
@@ -10732,6 +10771,140 @@
     "slug": "lonesome-road-blues"
   },
   {
+    "title": "Lonesome Ruben",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II",
+            "VI"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II",
+            "VI"
+          ],
+          [
+            "II"
+          ]
+        ]
+      }
+    ],
+    "slug": "lonesome-ruben"
+  },
+  {
+    "title": "Long Black Veil",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "long-black-veil"
+  },
+  {
     "title": "Long Journey Home",
     "defaultKey": "C",
     "mode": "major",
@@ -10791,6 +10964,88 @@
       }
     ],
     "slug": "long-journey-home"
+  },
+  {
+    "title": "Looking Out My Backdoor",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V",
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V7",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "looking-out-my-backdoor"
+  },
+  {
+    "title": "Love of the Mountains",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "IV"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "love-of-the-mountains"
   },
   {
     "title": "Love Please Come Home",
