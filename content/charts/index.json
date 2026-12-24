@@ -955,6 +955,43 @@
     "slug": "down-in-the-willow-garden"
   },
   {
+    "title": "East Virginia Blues",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "east-virginia-blues"
+  },
+  {
     "title": "Farther Along",
     "defaultKey": "G",
     "mode": "major",
@@ -2404,6 +2441,44 @@
     "slug": "more-pretty-girls-than-one"
   },
   {
+    "title": "Mountain Dew",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "mountain-dew"
+  },
+  {
     "title": "My Rose of Old Kentucky",
     "defaultKey": "G",
     "mode": "major",
@@ -2577,6 +2652,32 @@
       }
     ],
     "slug": "new-river-train"
+  },
+  {
+    "title": "Nine-Pound Hammer",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "nine-pound-hammer"
   },
   {
     "title": "Old Home Place",
@@ -2814,6 +2915,32 @@
       }
     ],
     "slug": "ole-slew-foot"
+  },
+  {
+    "title": "Pig In A Pen",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "pig-in-a-pen"
   },
   {
     "title": "Rabbit in the Log",
@@ -3750,6 +3877,44 @@
       }
     ],
     "slug": "will-the-circle-be-unbroken"
+  },
+  {
+    "title": "Worried Man Blues",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "worried-man-blues"
   },
   {
     "title": "Your Love Is Like a Flower",
