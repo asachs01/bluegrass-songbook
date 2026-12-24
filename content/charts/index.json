@@ -7519,6 +7519,49 @@
     "slug": "home-sweet-home"
   },
   {
+    "title": "Honey You Don't Know My Mind",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "honey-you-dont-know-my-mind"
+  },
+  {
     "title": "Hot Corn, Cold Corn",
     "defaultKey": "C",
     "mode": "major",
@@ -7629,6 +7672,223 @@
       }
     ],
     "slug": "how-mountain-girls-can-love"
+  },
+  {
+    "title": "Hundred Years from Now",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "hundred-years-from-now"
+  },
+  {
+    "title": "I Am a Pilgrim",
+    "defaultKey": "D",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-am-a-pilgrim"
+  },
+  {
+    "title": "I Can't Stop Loving You (A)",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-cant-stop-loving-you-a"
+  },
+  {
+    "title": "I Dreamed of an Old Love Affair",
+    "defaultKey": "D",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II7"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II7"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-dreamed-of-an-old-love-affair"
   },
   {
     "title": "I Saw the Light",
