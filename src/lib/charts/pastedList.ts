@@ -1,7 +1,7 @@
 /**
- * Reads the jam leader's pasted post into songs. A song line is "Title — Key";
- * anything else around it is talk. No network: the text is whatever the player
- * copied.
+ * Reads the jam leader's pasted post into songs. A song line is "Title — Key"
+ * or "Title (Key)"; anything else around it is talk. No network: the text is whatever the
+ * maintainer gives `npm run setlist`, and the page never reads it.
  */
 import { squash, tuneSortKey } from "../text";
 import { KEYS, SEMITONE, type Key } from "../pitch";
@@ -36,16 +36,16 @@ function readKey(text: string): Key | undefined {
 }
 
 /**
- * Whether pasted text is the week's list and not a title being looked for: more
- * than one line with something on it (the leader's post is a message and then the
- * songs), or a single line that reads "Title — Key". Asked of a paste only; typed
- * text is always a search.
+ * A key written in brackets after the title: "(G)", "(F#m)". Only a capital A to G
+ * that stands as a key counts, so "(slow)", "(Dave sings)" and "(a)" are notes.
  */
-export function looksLikeList(text: string): boolean {
-  const lines = text.split("\n").filter((line) => line.trim() !== "");
-  if (lines.length !== 1) return lines.length > 1;
-  const [, ...afterTitle] = plain(lines[0]).split(SEPARATOR);
-  return afterTitle.some((part) => readKey(part) !== undefined);
+function bracketKey(text: string): Key | undefined {
+  for (const [, inner] of text.matchAll(/\(([^)]*)\)/g)) {
+    const written = inner.trim();
+    const key = /^[A-G]/.test(written) ? readKey(written) : undefined;
+    if (key) return key;
+  }
+  return undefined;
 }
 
 export function readPastedList(text: string, charts: readonly Chart[]): PastedList {
@@ -54,15 +54,18 @@ export function readPastedList(text: string, charts: readonly Chart[]): PastedLi
   const missing = new Map<string, string>();
 
   for (const line of text.split("\n")) {
-    const [title, ...rest] = plain(line).split(SEPARATOR);
-    const id = titleKey(title);
+    const [whole, ...rest] = plain(line).split(SEPARATOR);
+    // A title may carry a bracketed key or note ("Title (G) (slow)"): it is read without them,
+    // unless a chart is titled with them.
+    const bare = whole.split("(")[0];
+    const id = titleKey(bare);
     if (id === "") continue;
-    const key = rest.map(readKey).find((k) => k !== undefined);
-    const chart = byTitle.get(id);
+    const key = rest.map(readKey).find((k) => k !== undefined) ?? bracketKey(whole);
+    const chart = byTitle.get(titleKey(whole)) ?? byTitle.get(id);
     if (chart) {
-      if (!songs.has(id)) songs.set(id, { chart, key });
+      if (!songs.has(chart.slug)) songs.set(chart.slug, { chart, key });
     } else if (key) {
-      if (!missing.has(id)) missing.set(id, title.trim());
+      if (!missing.has(id)) missing.set(id, bare.trim());
     }
   }
   return { songs: [...songs.values()], missing: [...missing.values()] };

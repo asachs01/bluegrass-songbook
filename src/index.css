@@ -223,7 +223,7 @@ button:disabled {
     animation: none !important;
   }
 }
-/* The Songbook's search box; it shares its look with the setlist's add box. */
+/* The Songbook's search box. */
 .tune-search {
   margin-top: 0.75rem;
 }
@@ -277,10 +277,12 @@ button:disabled {
 .setlist-head h1 {
   margin: 0;
 }
-.setlist-add {
-  margin-top: 0.75rem;
+/* The week's jam, one muted line under the heading: a player can tell a stale list. */
+.setlist-jam {
+  margin: 0.25rem 0 0;
+  color: var(--text);
+  font-size: 0.9rem;
 }
-.setlist-add input,
 .tune-search {
   box-sizing: border-box;
   width: 100%;
@@ -291,40 +293,6 @@ button:disabled {
   background: var(--surface);
   color: var(--text-h);
   font: inherit;
-}
-.setlist-results {
-  list-style: none;
-  padding: 0;
-  margin: 0.5rem 0 0;
-  display: grid;
-  gap: 0.4rem;
-}
-.setlist-results li {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.setlist-result-open {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 48px;
-  text-align: left;
-  border-radius: var(--radius);
-  font-weight: 700;
-}
-.setlist-result-add {
-  flex: none;
-  min-width: 48px;
-  min-height: 48px;
-  border-radius: var(--radius);
-  font-size: 1.4rem;
-}
-.setlist-inlist {
-  flex: none;
-  min-width: 48px;
-  text-align: center;
-  color: var(--text);
-  font-size: 0.8rem;
 }
 .setlist-rows {
   list-style: none;
@@ -361,61 +329,6 @@ button:disabled {
   flex: none;
   color: var(--accent-ink);
   font: 700 1rem var(--mono);
-}
-.setlist-row button {
-  flex: none;
-  min-width: 44px;
-  padding: 0 0.6rem;
-}
-.setlist-browse {
-  width: 100%;
-  margin-top: 1rem;
-}
-/* A pasted list, under the Add a song box: what was found, then the ways to use it. */
-.paste-inline {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin-top: 0.75rem;
-}
-.paste-note,
-.paste-found {
-  margin: 0;
-  text-align: center;
-}
-.paste-note {
-  font-size: 0.85rem;
-}
-.paste-found {
-  color: var(--text-h);
-  font-weight: 700;
-}
-.paste-songs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.paste-songs li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.1rem 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-h);
-}
-.paste-use,
-.paste-add,
-.paste-clear {
-  flex: none;
-  min-height: 48px;
-  border-radius: var(--radius);
-}
-.paste-use {
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
-  font-weight: 700;
 }
 .setlist-note {
   color: var(--text);

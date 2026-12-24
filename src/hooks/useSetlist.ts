@@ -1,36 +1,36 @@
 /**
- * The saved setlist as React state. A ref keeps the newest value so two updates
- * in one tick both build on it, and every write goes through `update`, so state
- * and storage cannot diverge. Reading `window` is deferred to the first render's
- * initialiser, not module scope.
+ * The setlist as React state: the list that shipped with the app, with this
+ * phone's key changes laid over it. The list is imported at build time, as the
+ * charts are, so nothing is fetched; it is read by cast because
+ * `scripts/setlistFile.test.ts` checks it in CI. Only the key changes are saved,
+ * against the list's identity, so a new list starts clean. `browserStorage`
+ * falls back to memory when the browser blocks storage, and reading `window`
+ * waits for the first render.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CHARTS, chartId } from "../lib/charts";
-import { browserStorage } from "../lib/storage";
+import { useCallback, useMemo, useState } from "react";
+import jamFile from "../../content/setlist.json";
+import { listId, type JamList } from "../lib/jamList";
 import {
-  parseSetlist, serializeSetlist, SETLIST_STORAGE_KEY, type Setlist,
-} from "../lib/setlist";
+  KEY_PICKS_STORAGE_KEY, parseKeyPicks, serializeKeyPicks, type KeyPicks,
+} from "../lib/keyPicks";
+import type { Key } from "../lib/pitch";
+import { setlistFrom, type Setlist } from "../lib/setlist";
+import { browserStorage } from "../lib/storage";
 
-const KNOWN_IDS: ReadonlySet<string> = new Set(CHARTS.map((c) => chartId(c.slug)));
+const LIST = jamFile as unknown as JamList;
+const LIST_ID = listId(LIST);
 
-export function useSetlist(): { setlist: Setlist; update: (fn: (s: Setlist) => Setlist) => void } {
-  const storage = useMemo(() => browserStorage(SETLIST_STORAGE_KEY), []);
-  const [setlist, setSetlist] = useState<Setlist>(() => parseSetlist(storage.read(), KNOWN_IDS));
-  const latest = useRef(setlist);
-  useEffect(() => {
-    latest.current = setlist;
-  }, [setlist]);
-
-  const update = useCallback(
-    (fn: (s: Setlist) => Setlist) => {
-      const next = fn(latest.current);
-      if (next === latest.current) return;
-      latest.current = next;
-      setSetlist(next);
-      storage.write(serializeSetlist(next));
+export function useSetlist(): { setlist: Setlist; setKey: (id: string, key: Key) => void } {
+  const storage = useMemo(() => browserStorage(KEY_PICKS_STORAGE_KEY), []);
+  const [picks, setPicks] = useState<KeyPicks>(() => parseKeyPicks(storage.read(), LIST_ID));
+  const setlist = useMemo(() => setlistFrom(LIST, picks), [picks]);
+  const setKey = useCallback(
+    (id: string, key: Key) => {
+      const next = { ...picks, [id]: key };
+      setPicks(next);
+      storage.write(serializeKeyPicks(LIST_ID, next));
     },
-    [storage],
+    [picks, storage],
   );
-
-  return { setlist, update };
+  return { setlist, setKey };
 }

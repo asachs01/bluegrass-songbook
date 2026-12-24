@@ -2,13 +2,14 @@
 
 Chord charts for a bluegrass jam, one screen per song. Open a song, pick the key
 the leader called, and the app shows where to put the capo and which chords to
-play. It has no accounts and makes no network calls: the charts are in the page,
-and the only thing it remembers (your setlist, a capo choice per key, light or
-dark) stays in your own browser.
+play. It has no accounts and makes no network calls: the charts and the week's
+list are in the page, and the only things it remembers (a capo choice per key, a
+key you change on a song, light or dark) stay in your own browser.
 
 - **Songbook** (`#/songbook`): find a song by its first letter or any word of its title.
-- **Setlist** (`#/setlist`): the songs you expect to play, in order, with Prev and
-  Next on each song. The leader's "Title — Key" post pastes straight in.
+- **Setlist** (`#/setlist`): the week's list, set by the maintainer after the jam
+  leader posts it, in the leader's order and keys, with Prev and Next on each song.
+  Any other song is one tap away, in the Songbook.
 - **A song**: the chart as letters and as numbers (I, IV, V), the key, and a tappable
   capo card listing the ways to play that key, with the one you picked kept per key.
 
@@ -54,12 +55,28 @@ After editing a chart, run `npm run validate:charts`. It checks every file, prin
 each chart as a grid in its own key so a slip is visible, and rebuilds the manifest
 `content/charts/index.json` only if everything passes.
 
+## How the week's list is set
+
+The list lives in `content/setlist.json` and ships with the app. After the jam leader
+posts it, the maintainer copies the post and runs:
+
+```
+pbpaste | npm run setlist -- --date 2026-12-27
+```
+
+It reads the post, prints the date and each song with its key, and writes the file. It
+also lists what it assumed or set aside: a key taken from the chart because the post gave
+none, a song listed twice, and lines it read as talk. It stops on a title the post gave a
+key to that the app has no chart for. `--file` takes a path instead; keep the file outside
+the repository, because the post is the leader's wording. The steps around it are in
+[docs/how-we-work.md](docs/how-we-work.md).
+
 ## Privacy and security
 
 No accounts, cookies, analytics or third-party scripts. Nothing is sent anywhere
 in the background: the page's Content-Security-Policy (in `vercel.json`) tells
 the browser to block the usual ways a page sends data out, and tests check for
-it. Your setlist, capo choices and theme stay in your own browser's local
+it. Your capo choices, key changes and theme stay in your own browser's local
 storage. The host (Vercel) serves the files and handles ordinary web request
 data under its own privacy policy. To report a vulnerability, see
 [SECURITY.md](SECURITY.md).

@@ -1,0 +1,37 @@
+{
+  "jam": "2026-12-29",
+  "songs": [
+    {
+      "slug": "wabash-cannonball",
+      "key": "G"
+    },
+    {
+      "slug": "in-the-pines",
+      "key": "G"
+    },
+    {
+      "slug": "little-maggie",
+      "key": "A"
+    },
+    {
+      "slug": "your-love-is-like-a-flower",
+      "key": "C"
+    },
+    {
+      "slug": "long-journey-home",
+      "key": "C"
+    },
+    {
+      "slug": "angeline-the-baker",
+      "key": "D"
+    },
+    {
+      "slug": "bringing-in-the-georgia-mail",
+      "key": "G"
+    },
+    {
+      "slug": "keep-on-the-sunny-side",
+      "key": "G"
+    }
+  ]
+}

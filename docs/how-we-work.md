@@ -65,6 +65,13 @@ After each release, by hand from `gh` and git: a snapshot (lead time of the pull
 merge to live, releases to date, CI pass rate, open risks) and a five-line retro (shipped, went well, did
 not, change, measure). A script is worth writing at the third release, not before.
 
+## The weekly list
+
+Each week, once the leader posts, the maintainer runs `pbpaste | npm run setlist -- --date
+YYYY-MM-DD`, alone or with the assistant ([decision 0012](decisions/0012-the-weeks-list-ships-with-the-app.md)).
+Check the printed songs, assumed keys and lines read as talk against the post, then
+a pull request, CI, and the merge and release at the maintainer's word. No release record is needed.
+
 ## Labels
 
 | Label | Use |
