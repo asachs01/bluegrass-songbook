@@ -1,0 +1,37 @@
+{
+  "title": "Sittin' on Top of the World",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        [
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "IV"
+        ],
+        [
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "vi"
+        ],
+        [
+          "I",
+          "V"
+        ],
+        [
+          "I"
+        ]
+      ]
+    }
+  ]
+}
