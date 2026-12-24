@@ -303,6 +303,70 @@
     "slug": "big-eyed-rabbit"
   },
   {
+    "title": "Big Spike Hammer",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I",
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "big-spike-hammer"
+  },
+  {
     "title": "Blue Moon of Kentucky",
     "defaultKey": "C",
     "mode": "major",
@@ -1024,6 +1088,45 @@
       }
     ],
     "slug": "columbus-stockade-blues"
+  },
+  {
+    "title": "Cumberland River",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "cumberland-river"
   },
   {
     "title": "Dark Hollow",
@@ -2969,6 +3072,55 @@
     "slug": "martha-white"
   },
   {
+    "title": "Molly And Tenbrooks",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "molly-and-tenbrooks"
+  },
+  {
     "title": "More Pretty Girls Than One",
     "defaultKey": "C",
     "mode": "major",
@@ -4538,6 +4690,44 @@
     "slug": "will-the-circle-be-unbroken"
   },
   {
+    "title": "Will The Roses Bloom Again",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "will-the-roses-bloom-again"
+  },
+  {
     "title": "Worried Man Blues",
     "defaultKey": "G",
     "mode": "major",
@@ -4612,6 +4802,44 @@
       }
     ],
     "slug": "wreck-of-the-old-97"
+  },
+  {
+    "title": "You Are My Sunshine",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "you-are-my-sunshine"
   },
   {
     "title": "Your Love Is Like a Flower",
