@@ -14,31 +14,34 @@ const OWN = [
 const read = (text: string, charts: readonly Chart[] = OWN) => readPastedList(text, charts);
 const found = (text: string) => read(text).songs.map((s) => [s.chart.slug, s.key]);
 
-/** The shape of the jam leader's post: a greeting, then "Title — Key". */
-const POST = `Here’s the upcoming setlist for the 6:30 jam on 1/5/27. If you want to sing any of these, please let me know or comment below.
+/**
+ * The shape of a jam leader's post: a greeting, then "Title — Key". Invented, not
+ * copied: the leader's own words stay out of this public repository.
+ */
+const POST = `Jam on Sunday at 6, and bring a capo if you have one. Songs are below, tell me if you want one.
 
-Blue Ridge Cabin Home — G
-Stay All Night — G
-Old Home Place — G
-Little Georgia Rose — A
-Katy Daly — A
-Rabbit in the Log — D
-Big Eyed Rabbit — A
-Hot Corn, Cold Corn — C
+Dark Hollow — G
+Blue Night — E
+Cabin in Caroline — D
+Blue Moon of Kentucky — Bb
+A Hundred Years From Now — A
+Are You Missing Me — C
+Bury Me Beneath the Willow — G
+Blues Stay Away From Me — D
 `;
 
 describe("readPastedList", () => {
-  it("reads a real post against the shipped charts, in its order and keys", () => {
+  it("reads a post against the shipped charts, in its order and keys", () => {
     const { songs, missing } = read(POST, CHARTS);
     expect(songs.map((s) => `${s.chart.title} ${s.key}`)).toEqual([
-      "Blue Ridge Cabin Home G",
-      "Stay All Night G",
-      "Old Home Place G",
-      "Little Georgia Rose A",
-      "Katy Daly A",
-      "Rabbit in the Log D",
-      "Big Eyed Rabbit A",
-      "Hot Corn, Cold Corn C",
+      "Dark Hollow G",
+      "Blue Night E",
+      "Cabin in Caroline D",
+      "Blue Moon of Kentucky Bb",
+      "A Hundred Years From Now A",
+      "Are You Missing Me C",
+      "Bury Me Beneath the Willow G",
+      "Blues Stay Away From Me D",
     ]);
     expect(missing).toEqual([]);
   });
