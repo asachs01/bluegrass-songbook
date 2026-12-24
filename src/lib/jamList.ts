@@ -76,19 +76,50 @@ export function checkJamList(
   return { ok: true, list: { jam: jam as string | null, songs: valid } };
 }
 
-export type BuiltJamList = { list: JamList; missing: string[] };
+export type BuiltJamList = {
+  list: JamList;
+  /** Titles the post gave a key to that the app has no chart for. */
+  missing: string[];
+  /** Slugs of songs the post gave no key, which took their chart's own. */
+  assumed: string[];
+  /** Titles of songs the post listed more than once; only the first listing counts. */
+  repeated: string[];
+  /** Lines that were neither a song nor a missing title, as the post wrote them. */
+  talk: string[];
+};
 
 /**
  * The list a post makes, read the way the app once read a pasted post. A song
  * the post gave no key takes its chart's own. `missing` names the titles the
  * post gave a key to that the app has no chart for; a title with neither a key
- * nor a chart reads as talk and is not reported.
+ * nor a chart reads as talk. That also means a real song written in an odd
+ * shape ("Title (D)") reads as talk, so the lines read as talk are returned
+ * too, for the maintainer to check against the post.
  */
 export function buildJamList(post: string, jam: string, charts: readonly Chart[]): BuiltJamList {
   const { songs, missing } = readPastedList(post, charts);
+
+  // Each line is read alone, the way the whole post is: lines never depend on each other.
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  const talk: string[] = [];
+  for (const line of post.split("\n").map((l) => l.trim()).filter((l) => l !== "")) {
+    const read = readPastedList(line, charts);
+    const song = read.songs[0];
+    if (song) {
+      if (seen.has(song.chart.slug)) repeated.add(song.chart.title);
+      seen.add(song.chart.slug);
+    } else if (read.missing.length === 0) {
+      talk.push(line);
+    }
+  }
+
   return {
     list: { jam, songs: songs.map(({ chart, key }) => ({ slug: chart.slug, key: key ?? chart.defaultKey })) },
     missing,
+    assumed: songs.filter(({ key }) => key === undefined).map(({ chart }) => chart.slug),
+    repeated: [...repeated],
+    talk,
   };
 }
 

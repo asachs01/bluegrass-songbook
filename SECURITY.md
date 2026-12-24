@@ -9,10 +9,12 @@
   sends data out (`fetch`, `XMLHttpRequest`, WebSocket, beacons) and to refuse
   scripts, styles and images from other sites. So the browser holds that line,
   not only the code.
-- **Three things are kept, in your own browser's local storage:** your setlist,
-  your capo choices (including the "no capo" switch), and light or dark. They
-  never leave your device. Clearing the site's data in your browser deletes
-  them. Text you paste to build a setlist is read on the spot and not stored.
+- **Three things are kept, in your own browser's local storage:** your capo
+  choices (including the "no capo" switch), a key you change on a song of the
+  week's list, and light or dark. They never leave your device. Clearing the
+  site's data in your browser deletes them. The week's list is part of the app
+  itself, so you send nothing to get it. A setlist saved by an earlier version
+  stays in your browser, unread, until you clear the site's data.
 - **The host.** The files are served by Vercel, which, like any web host,
   handles ordinary request data such as IP addresses under its own privacy
   policy. The app adds no tracking of its own.

@@ -58,14 +58,17 @@ each chart as a grid in its own key so a slip is visible, and rebuilds the manif
 ## How the week's list is set
 
 The list lives in `content/setlist.json` and ships with the app. After the jam leader
-posts it, the maintainer runs:
+posts it, the maintainer copies the post and runs:
 
 ```
-npm run setlist -- --date 2026-12-27 --file post.txt
+pbpaste | npm run setlist -- --date 2026-12-27
 ```
 
 It reads the post, prints the date and each song with its key, and writes the file. It
-stops on a song the app has no chart for. The steps around it are in
+also lists what it assumed or set aside: a key taken from the chart because the post gave
+none, a song listed twice, and lines it read as talk. It stops on a title the post gave a
+key to that the app has no chart for. `--file` takes a path instead; keep the file outside
+the repository, because the post is the leader's wording. The steps around it are in
 [docs/how-we-work.md](docs/how-we-work.md).
 
 ## Privacy and security

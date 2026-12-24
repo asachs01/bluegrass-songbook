@@ -339,3 +339,29 @@ describe("links to the live work", () => {
     expect(links("docs/releases/2026.12.20.md")).toContain(`${repo}/releases/tag/2026.12.20`);
   });
 });
+
+// The weekly list is set by a script, not pasted by a player, and the post it reads is
+// the leader's own wording. These guards keep the public pages true to that.
+describe("the weekly list, as the public pages describe it", () => {
+  it("tells players what the browser keeps now: capo, a key change, light or dark, and no pasting", () => {
+    const security = read("SECURITY.md");
+    expect(security, "SECURITY.md still describes a player's pasted or own setlist").not.toMatch(/\bpaste\b|your setlist/i);
+    expect(security).toMatch(/key you change|key change/i);
+  });
+
+  it("keeps the leader's post out of the repository tree", () => {
+    expect(read(".gitignore").split("\n")).toContain("/post.txt");
+    for (const page of ["README.md", "docs/how-we-work.md"]) {
+      expect(read(page).replace(/\s+/g, " "), `${page} tells the maintainer to save the post inside the repository`).not.toContain(
+        "--file post.txt",
+      );
+    }
+  });
+
+  it("says only what the script does about a title with no chart", () => {
+    // It refuses a title the post gave a key to. A bare title with no chart reads as talk.
+    const flat = (page: string): string => read(page).replace(/\s+/g, " ");
+    expect(flat("README.md")).not.toContain("stops on a song the app has no chart for");
+    expect(flat("docs/risks.md")).not.toContain("refuses a title with no chart");
+  });
+});

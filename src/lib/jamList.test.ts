@@ -140,6 +140,42 @@ describe("buildJamList", () => {
     expect(built.missing).toEqual([]);
     expect(built.list.songs).toHaveLength(1);
   });
+
+  // What the maintainer is shown beside the list, so a short or odd list is never a quiet one.
+  describe("what it assumed or set aside", () => {
+    it("names the songs whose key the post did not give", () => {
+      expect(buildJamList(POST, "2026-12-27", CHARTS).assumed).toEqual(["angeline-the-baker"]);
+    });
+
+    it("names a song listed twice, once, and keeps its first listing", () => {
+      const post = "Shady Grove — A\nAngeline the Baker — D\nShady Grove — G\nshady grove — E\n";
+      const built = buildJamList(post, "2026-12-27", CHARTS);
+      expect(built.repeated).toEqual(["Shady Grove"]);
+      expect(built.list.songs).toEqual([
+        { slug: "shady-grove", key: "A" },
+        { slug: "angeline-the-baker", key: "D" },
+      ]);
+    });
+
+    it("returns the lines read as talk, trimmed, in the post's order, without blank lines or songs", () => {
+      // The missing-chart line and both songs are read as something, so none of them is talk.
+      expect(buildJamList(POST, "2026-12-27", CHARTS).talk).toEqual([
+        "Plans for Sunday, bring a capo.",
+        "see you there",
+      ]);
+    });
+
+    it("reads a real title in an odd shape as talk, and says so", () => {
+      const built = buildJamList("Shady Grove — A\nAngeline the Baker (D)\n", "2026-12-27", CHARTS);
+      expect(built.list.songs).toHaveLength(1);
+      expect(built.talk).toEqual(["Angeline the Baker (D)"]);
+    });
+
+    it("has nothing to report for a clean post", () => {
+      const built = buildJamList("Shady Grove — A\nAngeline the Baker — D\n", "2026-12-27", CHARTS);
+      expect([built.assumed, built.repeated, built.talk]).toEqual([[], [], []]);
+    });
+  });
 });
 
 describe("refusal", () => {

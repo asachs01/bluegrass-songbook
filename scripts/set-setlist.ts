@@ -1,17 +1,18 @@
 /**
  * Sets the week's list from the jam leader's post.
  *
- *   npm run setlist -- --date 2026-12-27 --file post.txt
  *   pbpaste | npm run setlist -- --date 2026-12-27
+ *   npm run setlist -- --date 2026-12-27 --file <a path outside the repository>
  *
  * The date is the jam's and is required: this never guesses a day. The post is
  * read with the same reader the app once used for pasted lists
  * (`readPastedList`), so a "Title — Key" line is a song and everything else is
  * talk. It prints what it read, so the maintainer can check it against the
- * post, then writes content/setlist.json. A title the post gave a key to that
- * has no chart stops the run (`--allow-missing` writes the rest anyway), so a
- * list is never quietly short. A title with no key and no chart reads as talk
- * and cannot be reported: the printed list is the check for that.
+ * post, then writes content/setlist.json. It marks a key the post never gave,
+ * names a song listed twice, and lists every line it read as talk (a real song
+ * written in an odd shape reads as talk, and this is where it shows). A title
+ * the post gave a key to that has no chart stops the run (`--allow-missing`
+ * writes the rest anyway), so a list is never quietly short.
  *
  * Exit 0: written. Exit 1: refused, nothing written. Exit 2: bad usage.
  */
@@ -19,14 +20,16 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { Chart } from "../src/lib/charts/types";
+import { chartKeyLabel } from "../src/lib/charts/inKey";
 import { buildJamList, checkJamList, isJamDate, jamLabel, refusal } from "../src/lib/jamList";
 
 const MANIFEST = join(process.cwd(), "content", "charts", "index.json");
 const TARGET = join(process.cwd(), "content", "setlist.json");
-const USAGE = `Usage: npm run setlist -- --date YYYY-MM-DD [--file post.txt] [--allow-missing]
+const USAGE = `Usage: pbpaste | npm run setlist -- --date YYYY-MM-DD [--allow-missing]
+       npm run setlist -- --date YYYY-MM-DD --file <path> [--allow-missing]
 
   --date           the jam's date (required)
-  --file           the leader's post; without it the post is read from standard input
+  --file           the leader's post, kept outside the repository; without it the post is read from standard input
   --allow-missing  write the list even if the post names a song the app has no chart for`;
 
 function usage(message: string): never {
@@ -69,10 +72,25 @@ function main(): void {
 
   const charts = JSON.parse(readFileSync(MANIFEST, "utf8")) as Chart[];
   const built = buildJamList(post, date, charts);
-  const titles = new Map(charts.map((c) => [c.slug, c.title]));
+  const bySlug = new Map(charts.map((c) => [c.slug, c]));
+  const assumed = new Set(built.assumed);
 
-  console.log(jamLabel(date));
-  built.list.songs.forEach((song, i) => console.log(`${i + 1}. ${titles.get(song.slug)} — ${song.key}`));
+  // The key is shown as the app shows it ("Am" for a minor-mode song), and a key the post
+  // never gave is marked, so nothing in this list looks more certain than it is.
+  console.log(`${jamLabel(date)} (${date})`);
+  built.list.songs.forEach((song, i) => {
+    const chart = bySlug.get(song.slug);
+    const key = chart ? chartKeyLabel(chart, song.key) : song.key;
+    const note = assumed.has(song.slug) ? " (the chart's key; the post gave none)" : "";
+    console.log(`${i + 1}. ${chart?.title ?? song.slug} — ${key}${note}`);
+  });
+  if (built.repeated.length > 0) {
+    console.log(`\nListed twice, kept once (the first listing counts): ${built.repeated.join("; ")}`);
+  }
+  if (built.talk.length > 0) {
+    console.log("\nRead as talk, not as songs. Check that none of these is a song:");
+    for (const line of built.talk) console.log(`  ${line.length > 80 ? `${line.slice(0, 79)}…` : line}`);
+  }
 
   const why = refusal(built, allowMissing);
   if (why !== null) {
