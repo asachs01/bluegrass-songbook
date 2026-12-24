@@ -24,8 +24,9 @@ A chart may be taken from a source, such as a songbook its publisher makes freel
 as long as that source's terms allow its chords to be copied and shared. A chart is still
 chords and section labels only: no lyrics and no melody, and the chart format and
 `npm run validate:charts` still reject anything else. The maintainer still reviews every
-chart. The source of each batch is named on the issue and in the pull request that brings
-it in, because the chart format has no field for it.
+chart. Each batch's issue says that its chords come from a source whose terms allow it. The
+source itself is not named on the issue, in the pull request or in the app, and the chart
+format has no field for it.
 
 This changes one premise of 0001 (the chords need not be the contributor's own) and leaves
 its decision as it was.
@@ -40,8 +41,10 @@ its decision as it was.
   work and nothing more than the maintainer can license.
 - **Checked by the maintainer:** on 2026-12-23 the maintainer read the terms printed in
   the songbook and found them good: the chords may be copied and shared. This record
-  rests on that reading and does not quote the wording. The first batch's issue names the
-  source and its terms.
+  rests on that reading and does not quote the wording.
+- **Not named:** by the maintainer's choice a batch does not name its source. The cost is
+  that the repository does not record which chart came from where, so taking a chart out
+  on request rests on the maintainer's own knowledge of the batch.
 - A chart comes out at once if its publisher or any rights holder asks.
 - Charts arrive in small batches through an issue first, with the one-screen check run on
   each batch, as the contributor offered. A helper for the steps of adding a chart
@@ -51,5 +54,5 @@ its decision as it was.
 ## Revisit when
 
 The terms of the source turn out not to allow copying or sharing, or its publisher or a
-rights holder objects. Also when a batch cannot name its source, or when the number of
-imported charts is more than one reviewer can check.
+rights holder objects. Also when the repository needs to show where a chart came from, or
+when the number of imported charts is more than one reviewer can check.
