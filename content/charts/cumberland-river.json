@@ -1,0 +1,38 @@
+{
+  "title": "Cumberland River",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        [
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "IV"
+        ],
+        [
+          "IV",
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "V",
+          "I"
+        ]
+      ]
+    }
+  ]
+}
