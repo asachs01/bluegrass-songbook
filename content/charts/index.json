@@ -1009,6 +1009,72 @@
     "slug": "ballad-of-jed-clampett"
   },
   {
+    "title": "Ballad of Jesse James",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "ballad-of-jesse-james"
+  },
+  {
     "title": "Big Eyed Rabbit",
     "defaultKey": "G",
     "mode": "major",
@@ -1131,6 +1197,215 @@
       }
     ],
     "slug": "big-spike-hammer"
+  },
+  {
+    "title": "Blue Collar Dreams",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "III"
+          ],
+          [
+            "III"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "blue-collar-dreams"
+  },
+  {
+    "title": "Blue Eyes Crying in the Rain",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "blue-eyes-crying-in-the-rain"
   },
   {
     "title": "Blue Moon of Kentucky",
@@ -1519,6 +1794,130 @@
       }
     ],
     "slug": "blues-stay-away-from-me"
+  },
+  {
+    "title": "Borrowed Love",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "borrowed-love"
+  },
+  {
+    "title": "Bouquet in Heaven",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "bouquet-in-heaven"
   },
   {
     "title": "Bringing in the Georgia Mail",
