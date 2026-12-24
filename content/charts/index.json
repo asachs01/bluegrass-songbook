@@ -3587,6 +3587,44 @@
     "slug": "do-lord"
   },
   {
+    "title": "Doin' My Time",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "doin-my-time"
+  },
+  {
     "title": "Don't Get Above Your Raising",
     "defaultKey": "G",
     "mode": "major",
@@ -3622,6 +3660,119 @@
       }
     ],
     "slug": "dont-get-above-your-raising"
+  },
+  {
+    "title": "Don't Let Your Deal Go Down",
+    "defaultKey": "A",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ]
+        ]
+      }
+    ],
+    "slug": "dont-let-your-deal-go-down"
+  },
+  {
+    "title": "Don't Let Your Sweet Love Die",
+    "defaultKey": "D",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "dont-let-your-sweet-love-die"
+  },
+  {
+    "title": "Don't This Road Look Rough",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "dont-this-road-look-rough"
   },
   {
     "title": "Dooley",
@@ -3707,6 +3858,47 @@
       }
     ],
     "slug": "dooley"
+  },
+  {
+    "title": "Down in the Gravel Yard",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "down-in-the-gravel-yard"
   },
   {
     "title": "Down in the Willow Garden",
