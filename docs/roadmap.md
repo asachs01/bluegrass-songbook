@@ -18,6 +18,12 @@ a player meets:
 - The key a player picks on a song opened from the Songbook being lost when they move
   to the next song ([#9](https://github.com/pmconnolly80/bluegrass-songbook/issues/9)).
 
+**The week's list is already in the app when a player opens it.** The maintainer sets it
+once the leader has posted, and players do nothing:
+
+- The Setlist screen showing the jam's list, read-only, set with `npm run setlist`
+  ([#53](https://github.com/pmconnolly80/bluegrass-songbook/issues/53)).
+
 ## Next
 
 **Adding a chart and installing the app are easy.**
