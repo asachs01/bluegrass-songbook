@@ -1,0 +1,42 @@
+{
+  "title": "Martha White",
+  "defaultKey": "G",
+  "mode": "major",
+  "sections": [
+    {
+      "label": "Song",
+      "bars": [
+        [
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "I"
+        ],
+        [
+          "V"
+        ],
+        [
+          "I"
+        ],
+        [
+          "IV"
+        ],
+        [
+          "V"
+        ],
+        [
+          "V"
+        ],
+        [
+          "V"
+        ],
+        [
+          "I"
+        ]
+      ]
+    }
+  ]
+}

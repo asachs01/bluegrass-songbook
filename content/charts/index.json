@@ -1087,6 +1087,43 @@
     "slug": "dark-hollow"
   },
   {
+    "title": "Don't Get Above Your Raising",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "dont-get-above-your-raising"
+  },
+  {
     "title": "Dooley",
     "defaultKey": "G",
     "mode": "major",
@@ -1805,6 +1842,45 @@
     "slug": "how-mountain-girls-can-love"
   },
   {
+    "title": "I Saw the Light",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "i-saw-the-light"
+  },
+  {
     "title": "I'll Fly Away",
     "defaultKey": "G",
     "mode": "major",
@@ -2009,6 +2085,44 @@
       }
     ],
     "slug": "john-henry"
+  },
+  {
+    "title": "Katy Cline",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "katy-cline"
   },
   {
     "title": "Katy Daly",
@@ -2810,6 +2924,49 @@
       }
     ],
     "slug": "man-of-constant-sorrow"
+  },
+  {
+    "title": "Martha White",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "martha-white"
   },
   {
     "title": "More Pretty Girls Than One",
@@ -4417,6 +4574,44 @@
       }
     ],
     "slug": "worried-man-blues"
+  },
+  {
+    "title": "Wreck of the Old 97",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "wreck-of-the-old-97"
   },
   {
     "title": "Your Love Is Like a Flower",
