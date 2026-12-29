@@ -4333,6 +4333,44 @@
     "slug": "end-of-the-road"
   },
   {
+    "title": "Faded Love",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "faded-love"
+  },
+  {
     "title": "Farther Along",
     "defaultKey": "G",
     "mode": "major",
@@ -4437,6 +4475,68 @@
     "slug": "farther-along"
   },
   {
+    "title": "Fire on the Mountain",
+    "defaultKey": "E",
+    "mode": "aeolian",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "bIII"
+          ],
+          [
+            "bVII"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "iv"
+          ],
+          [
+            "bVI",
+            "i"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ],
+          [
+            "i"
+          ],
+          [
+            "bVI"
+          ]
+        ]
+      }
+    ],
+    "slug": "fire-on-the-mountain"
+  },
+  {
     "title": "Fireball Mail",
     "defaultKey": "G",
     "mode": "major",
@@ -4473,6 +4573,157 @@
       }
     ],
     "slug": "fireball-mail"
+  },
+  {
+    "title": "Five Pounds of Possum",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "five-pounds-of-possum"
+  },
+  {
+    "title": "Foggy Mountain Breakdown",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "V"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "foggy-mountain-breakdown"
+  },
+  {
+    "title": "Foggy Mountain Special",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "foggy-mountain-special"
   },
   {
     "title": "Footprints in the Snow",
