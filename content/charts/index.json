@@ -4726,6 +4726,83 @@
     "slug": "foggy-mountain-special"
   },
   {
+    "title": "Foggy Mountain Top",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "foggy-mountain-top"
+  },
+  {
+    "title": "Folsom Prison Blues",
+    "defaultKey": "E",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "folsom-prison-blues"
+  },
+  {
     "title": "Footprints in the Snow",
     "defaultKey": "C",
     "mode": "major",
@@ -4789,6 +4866,101 @@
       }
     ],
     "slug": "footprints-in-the-snow"
+  },
+  {
+    "title": "Forever and Ever, Amen",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "II"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "forever-and-ever-amen"
   },
   {
     "title": "Fox on the Run",
@@ -4933,6 +5105,152 @@
       }
     ],
     "slug": "fox-on-the-run"
+  },
+  {
+    "title": "Free Born Man",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "free-born-man"
+  },
+  {
+    "title": "Georgia on My Mind",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "III"
+          ],
+          [
+            "III"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "iv"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "II"
+          ],
+          [
+            "I"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "VII"
+          ],
+          [
+            "III"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "georgia-on-my-mind"
   },
   {
     "title": "Head Over Heels",
