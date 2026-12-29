@@ -15529,6 +15529,286 @@
     "slug": "tennessee-1949"
   },
   {
+    "title": "Thank God",
+    "defaultKey": "D",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "thank-god"
+  },
+  {
+    "title": "The Bottle Let Me Down",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V7"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "the-bottle-let-me-down"
+  },
+  {
+    "title": "The Whisky Ain't Working Any More",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "VI",
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "the-whisky-aint-working-any-more"
+  },
+  {
+    "title": "Theme Time",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "II"
+          ],
+          [
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "theme-time"
+  },
+  {
+    "title": "There Is a Time",
+    "defaultKey": "A",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "vi"
+          ]
+        ]
+      }
+    ],
+    "slug": "there-is-a-time"
+  },
+  {
     "title": "Wabash Cannonball",
     "defaultKey": "G",
     "mode": "major",
