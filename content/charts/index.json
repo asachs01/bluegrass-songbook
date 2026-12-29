@@ -17582,6 +17582,104 @@
     "slug": "winters-come-and-gone"
   },
   {
+    "title": "Wonderful Time Up There",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "ii"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "VI"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "ii"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "wonderful-time-up-there"
+  },
+  {
+    "title": "Working Man Blues",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V",
+            "IV"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "working-man-blues"
+  },
+  {
     "title": "Worried Man Blues",
     "defaultKey": "G",
     "mode": "major",
@@ -17658,6 +17756,37 @@
     "slug": "wreck-of-the-old-97"
   },
   {
+    "title": "You Are My Flower",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "you-are-my-flower"
+  },
+  {
     "title": "You Are My Sunshine",
     "defaultKey": "G",
     "mode": "major",
@@ -17694,6 +17823,44 @@
       }
     ],
     "slug": "you-are-my-sunshine"
+  },
+  {
+    "title": "You Can Have Her",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "you-can-have-her"
   },
   {
     "title": "Your Love Is Like a Flower",
