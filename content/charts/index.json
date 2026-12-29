@@ -5253,6 +5253,311 @@
     "slug": "georgia-on-my-mind"
   },
   {
+    "title": "Ghost Chickens in the Sky",
+    "defaultKey": "A",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "I"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ],
+          [
+            "vi"
+          ]
+        ]
+      }
+    ],
+    "slug": "ghost-chickens-in-the-sky"
+  },
+  {
+    "title": "Glendale Train",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "glendale-train"
+  },
+  {
+    "title": "God Loves His Children",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "god-loves-his-children"
+  },
+  {
+    "title": "Gold Rush",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "VI",
+            "II"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "III",
+            "VI"
+          ],
+          [
+            "VI",
+            "II"
+          ],
+          [
+            "III",
+            "VI"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "VI",
+            "II"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "VI"
+          ],
+          [
+            "III",
+            "VI"
+          ],
+          [
+            "VI",
+            "II"
+          ],
+          [
+            "III",
+            "VI"
+          ]
+        ]
+      }
+    ],
+    "slug": "gold-rush"
+  },
+  {
+    "title": "Gold Watch and Chain",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "gold-watch-and-chain"
+  },
+  {
     "title": "Head Over Heels",
     "defaultKey": "G",
     "mode": "major",
