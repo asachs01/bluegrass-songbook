@@ -14097,6 +14097,214 @@
     "slug": "shenandoah-breakdown"
   },
   {
+    "title": "Shouting on the Hills",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "shouting-on-the-hills"
+  },
+  {
+    "title": "Shuckin' the Corn",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "IV"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V",
+            "II"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V",
+            "II"
+          ],
+          [
+            "II"
+          ]
+        ]
+      }
+    ],
+    "slug": "shuckin-the-corn"
+  },
+  {
+    "title": "Sing Me Back Home",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "sing-me-back-home"
+  },
+  {
     "title": "Sitting Alone in the Moonlight",
     "defaultKey": "A",
     "mode": "major",
@@ -14226,6 +14434,151 @@
       }
     ],
     "slug": "sitting-on-top-of-the-world"
+  },
+  {
+    "title": "Sledd Ridin'",
+    "defaultKey": "A",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "I7"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "ii",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "ii",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ],
+          [
+            "V"
+          ]
+        ]
+      }
+    ],
+    "slug": "sledd-ridin"
+  },
+  {
+    "title": "Sleep with One Eye Open",
+    "defaultKey": "D",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "sleep-with-one-eye-open"
   },
   {
     "title": "Stay All Night",
