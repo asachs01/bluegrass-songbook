@@ -9877,6 +9877,72 @@
     "slug": "lets-all-go-down-to-the-river"
   },
   {
+    "title": "Life's Railway to Heaven",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "lifes-railway-to-heaven"
+  },
+  {
     "title": "Little Cabin Home on the Hill",
     "defaultKey": "G",
     "mode": "major",
@@ -10258,6 +10324,111 @@
     "slug": "little-maggie"
   },
   {
+    "title": "Little Old Log Cabin in the Lane",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "little-old-log-cabin-in-the-lane"
+  },
+  {
+    "title": "Lonesome Pine",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "ii"
+          ],
+          [
+            "iii"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "lonesome-pine"
+  },
+  {
     "title": "Lonesome Road Blues",
     "defaultKey": "G",
     "mode": "major",
@@ -10317,6 +10488,140 @@
       }
     ],
     "slug": "lonesome-road-blues"
+  },
+  {
+    "title": "Lonesome Ruben",
+    "defaultKey": "C",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I",
+            "V"
+          ],
+          [
+            "I"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II",
+            "VI"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II"
+          ],
+          [
+            "II",
+            "VI"
+          ],
+          [
+            "II"
+          ]
+        ]
+      }
+    ],
+    "slug": "lonesome-ruben"
+  },
+  {
+    "title": "Long Black Veil",
+    "defaultKey": "G",
+    "mode": "major",
+    "sections": [
+      {
+        "label": "Song",
+        "bars": [
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "I"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "V"
+          ],
+          [
+            "IV",
+            "I"
+          ],
+          [
+            "IV",
+            "V"
+          ],
+          [
+            "I"
+          ]
+        ]
+      }
+    ],
+    "slug": "long-black-veil"
   },
   {
     "title": "Long Journey Home",
